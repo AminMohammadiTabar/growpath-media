@@ -1,0 +1,84 @@
+{{! Revised phase-one dashboard. All numbers and messages are illustrative, not live records. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content dashboard-v2">
+      <div class="welcome"><div><h2>سلام، مدیر محترم</h2><p>به پنل مدیریت Growthpath خوش آمدید.</p></div><span class="demo-tag">پیش‌نمایش با داده‌های نمونه</span></div>
+      {{! Four summary cards follow the approved dashboard; booking metrics are out of scope. }}
+      <section class="metrics" aria-label="شاخص‌های مدیریتی">
+        {{#metrics}}
+        <article class="metric metric-{{color}}"><div class="metric-main"><div class="metric-icon"><svg class="icon"><use href="#i-{{icon}}"/></svg></div><div><h2>{{label}}</h2><strong{{#contactMetric}} id="dashboard-contact-total"{{/contactMetric}}{{#userMetric}} id="dashboard-user-total"{{/userMetric}}>{{value}}</strong></div></div><p{{#contactMetric}} id="dashboard-contact-breakdown"{{/contactMetric}}{{#userMetric}} id="dashboard-user-breakdown"{{/userMetric}}>{{detail}}</p></article>
+        {{/metrics}}
+      </section>
+      {{! Static 30-day illustration avoids implying actual analytics collection. }}
+      <section class="overview-grid" aria-label="نمای کلی دیدگاه‌ها و بازدید">
+        <article class="panel distribution-panel"><div class="panel-heading"><h2>وضعیت دیدگاه‌ها</h2><svg class="icon"><use href="#i-comment"/></svg></div><div class="distribution-body"><div class="donut" role="img" aria-label="۱۰۲ تأیید شده، ۲۸ در انتظار، ۶ رد شده"><div><strong>{{commentTotal}}</strong><small>دیدگاه</small></div></div><div class="legend">{{#commentStatuses}}<div><span class="legend-dot dot-{{color}}"></span><span>{{label}}</span><strong>{{count}}</strong></div>{{/commentStatuses}}</div></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><h2>بازدید محتوا (۳۰ روز نمونه)</h2><svg class="icon"><use href="#i-activity"/></svg></div>
+          <svg class="line-chart" viewBox="0 0 570 190" role="img" aria-label="نمودار ستونی بازدید نمونه در ۳۰ روز، بدون داده واقعی" direction="ltr">
+            <g stroke="#e1e8ed" stroke-width="1"><path d="M42 28H560M42 54H560M42 80H560M42 106H560M42 132H560M42 158H560"/></g>
+            <g fill="#64748b" font-size="10" text-anchor="end"><text x="33" y="32">۲۵۰۰</text><text x="33" y="58">۲۰۰۰</text><text x="33" y="84">۱۵۰۰</text><text x="33" y="110">۱۰۰۰</text><text x="33" y="136">۵۰۰</text><text x="33" y="162">۰</text></g>
+            <g fill="#35a99d">
+            <rect x="48" y="145.00" width="11" height="13.00" rx="2"><title>روز 1: 250 بازدید نمونه</title></rect>
+            <rect x="65" y="135.64" width="11" height="22.36" rx="2"><title>روز 2: 430 بازدید نمونه</title></rect>
+            <rect x="82" y="139.80" width="11" height="18.20" rx="2"><title>روز 3: 350 بازدید نمونه</title></rect>
+            <rect x="99" y="145.52" width="11" height="12.48" rx="2"><title>روز 4: 240 بازدید نمونه</title></rect>
+            <rect x="116" y="129.40" width="11" height="28.60" rx="2"><title>روز 5: 550 بازدید نمونه</title></rect>
+            <rect x="133" y="125.24" width="11" height="32.76" rx="2"><title>روز 6: 630 بازدید نمونه</title></rect>
+            <rect x="150" y="132.00" width="11" height="26.00" rx="2"><title>روز 7: 500 بازدید نمونه</title></rect>
+            <rect x="167" y="144.48" width="11" height="13.52" rx="2"><title>روز 8: 260 بازدید نمونه</title></rect>
+            <rect x="184" y="126.80" width="11" height="31.20" rx="2"><title>روز 9: 600 بازدید نمونه</title></rect>
+            <rect x="201" y="122.64" width="11" height="35.36" rx="2"><title>روز 10: 680 بازدید نمونه</title></rect>
+            <rect x="218" y="113.80" width="11" height="44.20" rx="2"><title>روز 11: 850 بازدید نمونه</title></rect>
+            <rect x="235" y="103.40" width="11" height="54.60" rx="2"><title>روز 12: 1050 بازدید نمونه</title></rect>
+            <rect x="252" y="116.92" width="11" height="41.08" rx="2"><title>روز 13: 790 بازدید نمونه</title></rect>
+            <rect x="269" y="105.48" width="11" height="52.52" rx="2"><title>روز 14: 1010 بازدید نمونه</title></rect>
+            <rect x="286" y="96.64" width="11" height="61.36" rx="2"><title>روز 15: 1180 بازدید نمونه</title></rect>
+            <rect x="303" y="82.60" width="11" height="75.40" rx="2"><title>روز 16: 1450 بازدید نمونه</title></rect>
+            <rect x="320" y="107.04" width="11" height="50.96" rx="2"><title>روز 17: 980 بازدید نمونه</title></rect>
+            <rect x="337" y="100.80" width="11" height="57.20" rx="2"><title>روز 18: 1100 بازدید نمونه</title></rect>
+            <rect x="354" y="111.20" width="11" height="46.80" rx="2"><title>روز 19: 900 بازدید نمونه</title></rect>
+            <rect x="371" y="121.60" width="11" height="36.40" rx="2"><title>روز 20: 700 بازدید نمونه</title></rect>
+            <rect x="388" y="113.28" width="11" height="44.72" rx="2"><title>روز 21: 860 بازدید نمونه</title></rect>
+            <rect x="405" y="103.40" width="11" height="54.60" rx="2"><title>روز 22: 1050 بازدید نمونه</title></rect>
+            <rect x="422" y="121.60" width="11" height="36.40" rx="2"><title>روز 23: 700 بازدید نمونه</title></rect>
+            <rect x="439" y="75.84" width="11" height="82.16" rx="2"><title>روز 24: 1580 بازدید نمونه</title></rect>
+            <rect x="456" y="58.16" width="11" height="99.84" rx="2"><title>روز 25: 1920 بازدید نمونه</title></rect>
+            <rect x="473" y="100.28" width="11" height="57.72" rx="2"><title>روز 26: 1110 بازدید نمونه</title></rect>
+            <rect x="490" y="91.44" width="11" height="66.56" rx="2"><title>روز 27: 1280 بازدید نمونه</title></rect>
+            <rect x="507" y="78.44" width="11" height="79.56" rx="2"><title>روز 28: 1530 بازدید نمونه</title></rect>
+            <rect x="524" y="95.60" width="11" height="62.40" rx="2"><title>روز 29: 1200 بازدید نمونه</title></rect>
+            <rect x="541" y="87.80" width="11" height="70.20" rx="2"><title>روز 30: 1350 بازدید نمونه</title></rect>
+            </g>
+            <g font-size="10" fill="#64748b" text-anchor="middle"><text x="54" y="178">روز ۱</text><text x="122" y="178">۵</text><text x="207" y="178">۱۰</text><text x="292" y="178">۱۵</text><text x="377" y="178">۲۰</text><text x="462" y="178">۲۵</text><text x="547" y="178">۳۰</text></g>
+          </svg>
+        </article>
+      </section>
+      {{! No real personal information; contact inbox uses fictional tab-local records. }}
+      <section class="details-grid" aria-label="دیدگاه‌ها، پیام‌ها و فعالیت‌های اخیر">
+        <article class="panel comments-panel" id="recent-comments"><div class="panel-heading"><h2>دیدگاه‌های اخیر</h2><a class="outline-button" href="/admin/comments">مشاهده همه</a></div><div class="comment-list">{{#comments}}<div class="recent-row" data-search-row><div class="activity-icon tint-teal"><svg class="icon"><use href="#i-comment"/></svg></div><div class="activity-text"><strong>{{name}}</strong><span>{{subject}}</span></div><span class="status status-{{state}}">{{status}}</span><small>{{time}}</small></div>{{/comments}}</div><p class="empty-search" hidden>موردی پیدا نشد.</p></article>
+        <article class="panel messages-panel" id="recent-messages"><div class="panel-heading"><h2>پیام‌های اخیر مراجعین</h2><a class="outline-button" href="/admin/contacts">مشاهده همه</a></div><div class="comment-list">{{#messages}}<div class="recent-row" data-search-row data-contact-summary><div class="activity-icon tint-violet"><svg class="icon"><use href="#i-users"/></svg></div><div class="activity-text"><strong>{{name}}</strong><span>{{subject}}</span></div><span class="status status-{{state}}">{{status}}</span><small>{{time}}</small></div>{{/messages}}</div><p class="empty-search" hidden>موردی پیدا نشد.</p></article>
+        {{! Preserve the previously approved recent activity feature without a new ActivityLog table. }}
+        <article class="panel activities-panel"><div class="panel-heading"><h2>آخرین فعالیت‌ها</h2><svg class="icon"><use href="#i-activity"/></svg></div><div class="activity-list">{{#activities}}<div class="activity-row" data-search-row><div class="activity-icon tint-{{color}}"><svg class="icon"><use href="#i-{{icon}}"/></svg></div><div class="activity-text"><strong>{{title}}</strong><span>{{detail}}</span><small>{{time}}</small></div></div>{{/activities}}</div><p class="empty-search" hidden>موردی پیدا نشد.</p></article>
+      </section>
+      <article class="panel quick-panel"><div class="panel-heading"><h2>دسترسی سریع</h2><svg class="icon"><use href="#i-plus"/></svg></div><div class="quick-list">
+        <a class="quick quick-primary" href="/admin/articles/create"><svg class="icon"><use href="#i-plus"/></svg>مقاله جدید</a>
+        <a class="quick" href="/admin/articles"><svg class="icon"><use href="#i-file"/></svg>اخبار و مقالات</a>
+        <a class="quick" href="/admin/videos/create"><svg class="icon"><use href="#i-video"/></svg>افزودن ویدئو</a>
+        <a class="quick" href="/admin/media"><svg class="icon"><use href="#i-image"/></svg>کتابخانه رسانه</a>
+        <a class="quick" href="/admin/comments"><svg class="icon"><use href="#i-comment"/></svg>مدیریت دیدگاه‌ها</a>
+        <a class="quick" href="/admin/users"><svg class="icon"><use href="#i-users"/></svg>مدیریت کاربران</a>
+        <a class="quick" href="/admin/contacts"><svg class="icon"><use href="#i-mail"/></svg>ارتباط با مراجعین</a>
+        <a class="quick" href="/admin/settings" data-tooltip="مدیریت تنظیمات وب‌سایت"><svg class="icon"><use href="#i-settings"/></svg>تنظیمات سایت</a>
+      </div></article>
+      <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

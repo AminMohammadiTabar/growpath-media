@@ -1,0 +1,9 @@
+test_video_navigation_and_list (test_ui.BrowserRegressionTest.test_video_navigation_and_list)
+Follow dashboard/sidebar routes, verify active navigation and text-only video columns. ... ok
+test_video_picker_and_cover (test_ui.BrowserRegressionTest.test_video_picker_and_cover)
+Restrict selection to the caller's media type and preserve the other field. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 7.096s
+
+OK

@@ -1,0 +1,19 @@
+{{! Shared public navigation; active flags are supplied by PageController. }}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="مسیر رشد، صفحه اصلی">
+      <span class="brand-rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>مسیر رشد<small>رشد، یادگیری، آرامش</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
+    <nav class="main-nav" data-menu>
+      <a {{#isHome}}class="active" aria-current="page"{{/isHome}} href="/">صفحه اصلی</a>
+      <a {{#isServices}}class="active" aria-current="page"{{/isServices}} href="/services">خدمات ما</a>
+      <a {{#isArticles}}class="active" aria-current="page"{{/isArticles}} href="/articles">خبرها و مقالات</a>
+      <a {{#isMedia}}class="active" aria-current="page"{{/isMedia}} href="/media">بلاگ ویدئویی</a>
+      <a href="/#about">درباره ما</a>
+      <a {{#isContact}}class="active" aria-current="page"{{/isContact}} href="/contact">تماس با ما</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="/contact#contact-form">ارتباط با ما <span aria-hidden="true">↗</span></a>
+  </div>
+</header>

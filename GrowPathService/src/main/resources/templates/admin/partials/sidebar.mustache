@@ -1,0 +1,22 @@
+{{! Shared admin navigation; unimplemented sections use explicit planned actions. }}
+<aside class="sidebar" id="admin-sidebar" aria-label="منوی مدیریت">
+  <a class="admin-brand" href="/admin/dashboard">
+    <svg viewBox="0 0 72 56" width="68" height="53" aria-hidden="true"><path fill="#0f766e" d="M36 49C24 34 12 28 1 29c4 15 18 23 35 20zm0 0c12-15 24-21 35-20-4 15-18 23-35 20z"/><path fill="#26a69a" d="M36 36C25 35 16 27 18 17c12-2 21 5 18 19z"/><path fill="#f5a623" d="M37 24C30 16 33 5 41 1c8 7 7 17-4 23zm2 0C48 13 56 13 62 16c-3 9-12 13-23 8z"/></svg>
+    <strong>مسیر رشد</strong><span>پنل مدیریت Growthpath</span>
+  </a>
+  <nav class="admin-nav">
+    <a class="nav-item{{#dashboardActive}} active{{/dashboardActive}}" href="/admin/dashboard" {{#dashboardActive}}aria-current="page"{{/dashboardActive}}><svg class="icon"><use href="#i-home"/></svg>داشبورد</a>
+    <a class="nav-item{{#articlesActive}} active{{/articlesActive}}" href="/admin/articles" {{#articlesActive}}aria-current="page"{{/articlesActive}}><svg class="icon"><use href="#i-file"/></svg>اخبار و مقالات</a>
+    <a class="nav-item{{#videosActive}} active{{/videosActive}}" href="/admin/videos" {{#videosActive}}aria-current="page"{{/videosActive}}><svg class="icon"><use href="#i-video"/></svg>بلاگ چندرسانه‌ای</a>
+    <a class="nav-item{{#mediaActive}} active{{/mediaActive}}" href="/admin/media" {{#mediaActive}}aria-current="page"{{/mediaActive}}><svg class="icon"><use href="#i-image"/></svg>کتابخانه رسانه</a>
+    <a class="nav-item{{#commentsActive}} active{{/commentsActive}}" href="/admin/comments" {{#commentsActive}}aria-current="page"{{/commentsActive}}><svg class="icon"><use href="#i-comment"/></svg>دیدگاه‌ها</a>
+    <a class="nav-item{{#usersActive}} active{{/usersActive}}" href="/admin/users" {{#usersActive}}aria-current="page"{{/usersActive}}><svg class="icon"><use href="#i-users"/></svg>کاربران</a>
+    <a class="nav-item{{#contactsActive}} active{{/contactsActive}}" href="/admin/contacts" {{#contactsActive}}aria-current="page"{{/contactsActive}}><svg class="icon"><use href="#i-mail"/></svg>ارتباط با مراجعین</a>
+    <a class="nav-item{{#settingsActive}} active{{/settingsActive}}" href="/admin/settings" {{#settingsActive}}aria-current="page"{{/settingsActive}} data-tooltip="مدیریت تنظیمات وب‌سایت"><svg class="icon"><use href="#i-settings"/></svg>تنظیمات سایت</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <svg class="sidebar-art" viewBox="0 0 240 155" aria-hidden="true"><path fill="#e6f4f1" d="M0 123C55 93 86 143 147 100s73-40 93-31v86H0z"/><ellipse cx="121" cy="137" rx="95" ry="8" fill="#c9e6df"/><rect x="25" y="111" width="119" height="24" rx="9" fill="#eda83e"/><path d="M50 116h94v14H50a7 7 0 0 1 0-14z" fill="#fff9e9"/><rect x="37" y="87" width="115" height="24" rx="8" fill="#218879"/><path d="M66 92h86v14H66a7 7 0 0 1 0-14z" fill="#fff"/><path d="M171 111Q168 61 184 25M170 83Q150 48 129 44M174 75Q194 48 213 47" fill="none" stroke="#237d68" stroke-width="3"/><path d="M181 57q-15-31 6-47 15 30-6 47zM162 75q-32-3-35-32 31 2 35 32zM181 83q7-33 34-36-2 27-34 36z" fill="#419f83"/><path d="M153 104h38l-5 32h-28z" fill="#e99f35"/><rect x="149" y="101" width="46" height="8" rx="3" fill="#f5b64e"/></svg>
+    <a class="site-link" href="/"><svg class="icon"><use href="#i-external"/></svg> مشاهده وب‌سایت</a>
+    <small>نسخه طراحی · Growthpath</small>
+  </div>
+</aside>

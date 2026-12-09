@@ -1,0 +1,29 @@
+test_canonical_manifest (test_skills.SkillPackageTest.test_canonical_manifest)
+Catch accidental loss or changes to copied and adapted skill files. ... ok
+test_documentation (test_skills.SkillPackageTest.test_documentation)
+Keep usage, attribution and the mandatory quality gate discoverable. ... ok
+test_inventory (test_skills.SkillPackageTest.test_inventory)
+Both agents must receive exactly the documented skill set. ... ok
+test_mirror (test_skills.SkillPackageTest.test_mirror)
+Prevent incompatible versions of the same skill across coding tools. ... ok
+test_scope_and_adaptations (test_skills.SkillPackageTest.test_scope_and_adaptations)
+Exclude the previous project's workflow and require the four adapted skills. ... ok
+test_skill_headers (test_skills.SkillPackageTest.test_skill_headers)
+Every entry point needs matching name metadata and a nonempty description. ... 
+  test_skill_headers (test_skills.SkillPackageTest.test_skill_headers) (skill='jspecify')
+Every entry point needs matching name metadata and a nonempty description. ... FAIL
+
+======================================================================
+FAIL: test_skill_headers (test_skills.SkillPackageTest.test_skill_headers) (skill='jspecify')
+Every entry point needs matching name metadata and a nonempty description.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/gp-skills-work/Growth-Path/tests/test_skills.py", line 46, in test_skill_headers
+    self.assertRegex(parts[1], rf'(?m)^name:\s*[\"\']?{re.escape(name)}[\"\']?\s*$')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^name:\\s*[\\"\\\']?jspecify[\\"\\\']?\\s*$' not found in '\nname: jspecify-skill\ndescription: >\n  Use this skill when asked to perform any of the following actions in a Java project:\n    - To add jspecify support\n    - To prevent NullPointerExceptions\n    - To better handle Nullability\n\n  This skill will add jspecify dependency, configure Maven or Gradle build to automatically use jspecify for checking Nullability issues.\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.009s
+
+FAILED (failures=1)

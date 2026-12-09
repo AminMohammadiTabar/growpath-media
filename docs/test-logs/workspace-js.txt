@@ -1,0 +1,10 @@
+GrowPathService/src/main/resources/static/js/admin-articles.js
+GrowPathService/src/main/resources/static/js/admin-comments.js
+GrowPathService/src/main/resources/static/js/admin-contacts.js
+GrowPathService/src/main/resources/static/js/admin-media.js
+GrowPathService/src/main/resources/static/js/admin-settings.js
+GrowPathService/src/main/resources/static/js/admin-users.js
+GrowPathService/src/main/resources/static/js/admin-videos.js
+GrowPathService/src/main/resources/static/js/admin.js
+GrowPathService/src/main/resources/static/js/script.js
+GrowPathService/src/main/resources/static/js/tooltips.js

@@ -1,0 +1,19 @@
+test_video_actions (test_ui.BrowserRegressionTest.test_video_actions)
+Short actions target the selected ID with POST, and categories use their own route. ... ok
+test_video_editor_validation_and_dirty_navigation (test_ui.BrowserRegressionTest.test_video_editor_validation_and_dirty_navigation)
+Verify publish validation, escaped preview and discard-confirmation destination. ... ok
+test_video_filters_and_pagination (test_ui.BrowserRegressionTest.test_video_filters_and_pagination)
+Combined category/state filtering and page restoration mirror the article UX. ... ok
+test_video_local_file_and_missing_saved_media (test_ui.BrowserRegressionTest.test_video_local_file_and_missing_saved_media)
+Local input stays browser-only; invalid type is rejected and saved filename has no URL. ... ok
+test_video_mobile_picker (test_ui.BrowserRegressionTest.test_video_mobile_picker)
+Check the standalone editor and media modal fit a phone viewport. ... ok
+test_video_navigation_and_list (test_ui.BrowserRegressionTest.test_video_navigation_and_list)
+Follow dashboard/sidebar routes, verify active navigation and text-only video columns. ... ok
+test_video_picker_and_cover (test_ui.BrowserRegressionTest.test_video_picker_and_cover)
+Restrict selection to the caller's media type and preserve the other field. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.083s
+
+OK

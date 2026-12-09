@@ -1,0 +1,19 @@
+target/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+.env.*
+
+# Local Python browser test environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Independent service runtime data and secrets
+/Auth/data/
+/Auth/logs/
+/DMS/data/
+/DMS/logs/
+/DMS/storage/

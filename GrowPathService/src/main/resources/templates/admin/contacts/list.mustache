@@ -1,0 +1,54 @@
+{{! Local prototype: fictional messages only; no real contact submission or reply. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content contacts-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a> / ارتباط با مراجعین</div>
+      <section class="article-heading">
+        <div><h2>مدیریت ارتباط با مراجعین</h2><p>مشاهده و پیگیری پیام‌های دریافتی از فرم ارتباط با ما</p></div>
+        <button id="contact-new-only" type="button" class="article-primary"><svg class="icon"><use href="#i-mail"/></svg> بررسی پیام‌های جدید</button>
+      </section>
+      <p class="article-demo">نسخه طراحی · پیام‌ها فرضی هستند؛ تغییرات فقط در همین نشست مرورگر ثبت می‌شوند.</p>
+      <section class="article-kpis" aria-label="آمار پیام‌ها">
+        <div class="article-kpi kpi-green"><div class="kpi-icon"><svg class="icon"><use href="#i-mail"/></svg></div><div>مجموع پیام‌ها<strong id="contact-count-all">۰</strong></div></div>
+        <div class="article-kpi kpi-blue"><div class="kpi-icon"><svg class="icon"><use href="#i-mail"/></svg></div><div>پیام‌های جدید<strong id="contact-count-new">۰</strong></div></div>
+        <div class="article-kpi kpi-amber"><div class="kpi-icon">◷</div><div>در حال پیگیری<strong id="contact-count-in_progress">۰</strong></div></div>
+        <div class="article-kpi kpi-purple"><div class="kpi-icon"><svg class="icon"><use href="#i-check"/></svg></div><div>رسیدگی‌شده<strong id="contact-count-resolved">۰</strong></div></div>
+      </section>
+      <section class="panel contacts-panel" aria-label="صندوق پیام‌ها">
+        <div class="article-filters">
+          <label class="search-box article-search"><svg class="icon"><use href="#i-search"/></svg><input id="contact-search" type="search" placeholder="جست‌وجو در نام، ایمیل، موضوع یا متن پیام…" aria-label="جست‌وجوی پیام‌ها"></label>
+          <select id="contact-status" aria-label="وضعیت پیام"><option value="">همه وضعیت‌ها</option><option value="NEW">جدید</option><option value="IN_PROGRESS">در حال پیگیری</option><option value="RESOLVED">رسیدگی‌شده</option></select>
+          <select id="contact-sort" aria-label="ترتیب پیام‌ها"><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option></select>
+        </div>
+        <div class="contacts-workspace">
+          {{! Keep the full message and personal fields out of the list. }}
+          <div class="contacts-list">
+            <div class="table-scroll"><table class="contacts-table"><thead><tr><th scope="col">فرستنده</th><th scope="col">موضوع</th><th scope="col">تاریخ دریافت</th><th scope="col">وضعیت</th><th scope="col">عملیات</th></tr></thead><tbody id="contact-rows"></tbody></table></div>
+            <p id="contact-empty" class="contacts-empty" hidden>پیامی با این فیلترها پیدا نشد.</p>
+            <div class="contacts-pagination"><button type="button" id="contact-prev" class="article-secondary">قبلی</button><span id="contact-page" aria-live="polite"></span><button type="button" id="contact-next" class="article-secondary">بعدی</button></div>
+          </div>
+          <aside id="contact-detail" class="contact-detail" aria-label="جزئیات پیام" hidden>
+            <div class="panel-heading"><h3>جزئیات پیام</h3><button type="button" id="contact-close" class="article-secondary" aria-label="بستن جزئیات">×</button></div>
+            <div class="contact-sender"><strong id="contact-name"></strong><span id="contact-email" dir="ltr"></span><span id="contact-phone" dir="ltr"></span></div>
+            <dl class="contact-meta"><dt>موضوع</dt><dd id="contact-subject"></dd><dt>تاریخ دریافت</dt><dd id="contact-date"></dd><dt>متن پیام</dt><dd id="contact-message"></dd></dl>
+            <form id="contact-review-form">
+              <label class="editor-field" for="contact-edit-status">وضعیت رسیدگی<select id="contact-edit-status" required><option value="NEW">جدید</option><option value="IN_PROGRESS">در حال پیگیری</option><option value="RESOLVED">رسیدگی‌شده</option></select></label>
+              <label class="editor-field" for="contact-note">یادداشت داخلی (اختیاری)<textarea id="contact-note" maxlength="1000" rows="4" placeholder="یادداشت پیگیری داخلی…" aria-describedby="contact-note-hint"></textarea></label>
+              <small id="contact-note-hint" class="field-hint">صرفاً داده آزمایشی؛ اطلاعات واقعی مراجعین را وارد نکنید. حداکثر ۱۰۰۰ نویسه.</small>
+              <div class="contact-buttons"><button type="submit" class="article-primary">ذخیره تغییرات</button><button type="button" id="contact-reset" class="article-secondary">انصراف</button></div>
+            </form>
+          </aside>
+        </div>
+      </section>
+      <p id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+</div>
+<div class="toast" role="status" hidden></div>
+</body></html>

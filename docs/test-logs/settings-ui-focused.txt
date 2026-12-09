@@ -1,0 +1,11 @@
+test_settings_mobile_layout_and_keyboard_tabs (test_ui.BrowserRegressionTest.test_settings_mobile_layout_and_keyboard_tabs)
+Settings tabs remain keyboard accessible and the compact form has no mobile overflow. ... ok
+test_settings_navigation_tabs_and_restricted_fields (test_ui.BrowserRegressionTest.test_settings_navigation_tabs_and_restricted_fields)
+The approved settings scope contains only the four simple configuration groups. ... ok
+test_settings_validation_preview_and_session_save (test_ui.BrowserRegressionTest.test_settings_validation_preview_and_session_save)
+Validate optional email/social settings, preview local assets and save only session data. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.408s
+
+OK

@@ -1,0 +1,23 @@
+{{! Session-only preview; never infer a playable URL from a user filename. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a><span>/</span><a href="/admin/videos">بلاگ چندرسانه‌ای</a><span>/</span><span>پیش‌نمایش</span></div>
+      {{#item}}<section class="article-heading"><div><h2>پیش‌نمایش ویدئو</h2><p>نمایش نسخه ذخیره‌شده؛ این صفحه عمومی نیست.</p></div><div class="article-buttons"><a class="article-secondary" href="/admin/videos">بازگشت به فهرست</a><a class="article-primary" href="/admin/videos/{{id}}/edit"><svg class="icon"><use href="#i-edit"/></svg>ویرایش ویدئو</a></div></section>
+      <article class="panel article-preview-page"><div class="preview-meta"><span class="article-category">{{category}}</span><span class="article-status state-{{status}}">{{statusLabel}}</span><span class="article-date" dir="ltr">{{date}}</span><span dir="ltr">{{durationLabel}}</span></div><h1>{{title}}</h1><p class="preview-summary">{{summary}}</p>
+        {{#videoUrl}}<video id="saved-video" class="saved-video" controls playsinline preload="metadata" src="{{videoUrl}}" {{#coverUrl}}poster="{{coverUrl}}"{{/coverUrl}}></video><p class="field-hint">کلیپ کوتاه آزمایشی؛ محتوای آموزشی واقعی نیست.</p>{{/videoUrl}}
+        {{^videoUrl}}<div class="video-unavailable">{{#coverUrl}}<img src="{{coverUrl}}" alt="تصویر کاور">{{/coverUrl}}<svg class="icon"><use href="#i-video"/></svg><p>فایل ویدئو برای پخش پس از ذخیره در دسترس نیست.</p><small>{{videoName}} · فایل محلی بارگذاری نشده است.</small></div>{{/videoUrl}}
+        <div id="saved-preview" class="rendered-markdown">{{body}}</div>
+        <div class="video-engagement"><span>بازدید: {{views}}</span><span>لایک: {{likes}}</span><span>دیدگاه: {{comments}}</span></div>
+      </article>{{/item}}
+      <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
+    </div>
+  </main>
+</div><div class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

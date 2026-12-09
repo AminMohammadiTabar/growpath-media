@@ -1,0 +1,1 @@
+bash: line 10: mvn: command not found

@@ -1,0 +1,11 @@
+test_contact_inbox_filters_and_pagination (test_ui.BrowserRegressionTest.test_contact_inbox_filters_and_pagination)
+Check shared dashboard links, text-only table, counts, filters, sort and empty state. ... ok
+test_contact_inbox_mobile_and_session_isolation (test_ui.BrowserRegressionTest.test_contact_inbox_mobile_and_session_isolation)
+Keep the detail form usable on a narrow screen and discard forged personal fields. ... ok
+test_contact_inbox_save_cancel_and_dashboard_sync (test_ui.BrowserRegressionTest.test_contact_inbox_save_cancel_and_dashboard_sync)
+Save only fictional status/note; protect edits and render plain text; sync dashboard. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.457s
+
+OK

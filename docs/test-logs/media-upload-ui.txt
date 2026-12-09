@@ -1,0 +1,9 @@
+test_upload_drop_limits_and_mobile (test_ui.BrowserRegressionTest.test_upload_drop_limits_and_mobile)
+Mobile layout and drag/drop use the same bounded validation without allocating huge files. ... ok
+test_upload_queue_validation_and_no_fake_transfer (test_ui.BrowserRegressionTest.test_upload_queue_validation_and_no_fake_transfer)
+Validate allowed files, reject invalid/empty files, and never claim an upload. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.569s
+
+OK

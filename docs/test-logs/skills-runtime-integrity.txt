@@ -1,0 +1,4 @@
+PASS: all 51 src files, pom.xml, existing browser tests and requirements unchanged.
+PASS: no runtime source or asset additions/deletions.
+PASS: 40 general skill files match the source (with one documented metadata normalization).
+Source skill directories: 25; delivered distinct skills: 23.

@@ -1,0 +1,6 @@
+auth original 96 changed ['src/test/java/com/example/videokyc/auth/AuthH2FlywayIntegrationTest.java', 'src/test/java/com/example/videokyc/auth/domain/UserEntityTest.java', 'src/main/java/com/example/videokyc/auth/domain/UserEntity.java'] added ['README.md', 'src/main/resources/db/migration-h2/V7__add_optional_profile_fields.sql', 'src/main/resources/db/migration/V7__add_optional_profile_fields.sql'] missing []
+dms original 74 changed [] added ['README.md'] missing []
+XML OK pom.xml
+XML OK auth/pom.xml
+XML OK dms/pom.xml
+No workflow module; root prototype loopback only.

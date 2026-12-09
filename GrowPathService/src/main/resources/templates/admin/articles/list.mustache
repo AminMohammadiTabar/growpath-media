@@ -1,0 +1,49 @@
+{{! Hybrid article list; use dedicated editor/preview routes and dialogs for short actions. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a><span>/</span><span>اخبار و مقالات</span></div>
+      <section class="article-heading"><div><h2>مدیریت اخبار و مقالات</h2><p>ایجاد، ویرایش و مدیریت مقالات و اخبار سایت</p></div><div class="article-buttons"><button type="button" class="article-secondary" id="new-category"><svg class="icon"><use href="#i-plus"/></svg>دسته‌بندی جدید</button><a class="article-primary" href="/admin/articles/create"><svg class="icon"><use href="#i-plus"/></svg>ایجاد مقاله جدید</a></div></section>
+      <p class="article-demo">نسخه طراحی · داده‌های نمونه؛ تغییرات فقط در نشست فعلی ذخیره می‌شوند.</p>
+      {{#notice}}<div class="article-notice" role="status">{{notice}}</div>{{/notice}}
+      {{! Compute visible statistics from the session dataset. }}
+      <section class="article-kpis" aria-label="آمار محتوا">
+        <div class="article-kpi kpi-green"><div class="kpi-icon"><svg class="icon"><use href="#i-file"/></svg></div><div><span>مقالات</span><strong id="count-articles">—</strong></div></div>
+        <div class="article-kpi kpi-blue"><div class="kpi-icon"><svg class="icon"><use href="#i-news"/></svg></div><div><span>اخبار</span><strong id="count-news">—</strong></div></div>
+        <div class="article-kpi kpi-purple"><div class="kpi-icon"><svg class="icon"><use href="#i-check"/></svg></div><div><span>منتشر شده</span><strong id="count-published">—</strong></div></div>
+        <div class="article-kpi kpi-amber"><div class="kpi-icon"><svg class="icon"><use href="#i-edit"/></svg></div><div><span>پیش‌نویس‌ها</span><strong id="count-drafts">—</strong></div></div>
+      </section>
+      <section class="panel articles-panel" aria-label="فهرست محتوا">
+        {{! Search, combined filters and client-side pagination. }}
+      <div class="article-filters">
+          <label class="search-box article-search"><svg class="icon"><use href="#i-search"/></svg><input id="article-search" type="search" placeholder="جست‌وجو در عنوان یا خلاصه محتوا..." aria-label="جست‌وجو در محتوا"></label>
+          <select id="filter-type" aria-label="نوع محتوا"><option value="">همه انواع محتوا</option><option value="ARTICLE">مقاله</option><option value="NEWS">خبر</option></select>
+          <select id="filter-category" aria-label="دسته‌بندی"><option value="">همه دسته‌بندی‌ها</option>{{#categories}}<option value="{{value}}">{{label}}</option>{{/categories}}</select>
+          <select id="filter-status" aria-label="وضعیت انتشار"><option value="">همه وضعیت‌ها</option><option value="PUBLISHED">منتشر شده</option><option value="DRAFT">پیش‌نویس</option><option value="ARCHIVED">بایگانی شده</option></select>
+          <button type="button" class="article-secondary" id="reset-filters">پاک کردن فیلترها</button>
+        </div>
+        <div class="table-scroll article-table-scroll"><table class="article-table"><thead><tr><th>عنوان</th><th>نوع</th><th>دسته‌بندی</th><th>وضعیت</th><th>تاریخ انتشار</th><th><svg class="icon"><use href="#i-eye"/></svg> بازدید</th><th><svg class="icon"><use href="#i-heart"/></svg> لایک</th><th><svg class="icon"><use href="#i-comment"/></svg> دیدگاه</th><th>عملیات</th></tr></thead><tbody>
+          {{#articleRows}}<tr data-article-row data-id="{{id}}" data-type="{{type}}" data-category="{{category}}" data-status="{{status}}" data-summary="{{summary}}">
+            <td class="article-title-cell"><a href="/admin/articles/{{id}}/preview" class="article-row-title">{{title}}</a></td><td><span class="article-type type-{{type}}">{{typeLabel}}</span></td><td><span class="article-category">{{category}}</span></td><td><span class="article-status state-{{status}}">{{statusLabel}}</span></td><td class="article-date" dir="ltr">{{date}}</td><td class="article-number" data-number="{{views}}">{{views}}</td><td class="article-number" data-number="{{likes}}">{{likes}}</td><td class="article-number" data-number="{{comments}}">{{comments}}</td>
+            <td><div class="article-row-actions"><a class="article-icon-button" href="/admin/articles/{{id}}/preview" aria-label="مشاهده {{title}}" title="پیش‌نمایش"><svg class="icon"><use href="#i-eye"/></svg></a><a class="article-icon-button edit-button" href="/admin/articles/{{id}}/edit" aria-label="ویرایش {{title}}" title="ویرایش"><svg class="icon"><use href="#i-edit"/></svg></a><button type="button" class="article-icon-button more-button" aria-label="عملیات بیشتر برای {{title}}" title="عملیات بیشتر"><svg class="icon"><use href="#i-more"/></svg></button></div></td>
+          </tr>{{/articleRows}}
+        </tbody></table></div>
+        <div class="article-empty" id="article-empty" hidden>محتوایی با این فیلترها پیدا نشد.</div>
+        <div class="article-pagination"><label>نمایش <select id="page-size" aria-label="تعداد در صفحه"><option value="5" selected>۵</option><option value="10">۱۰</option><option value="20">۲۰</option></select> مورد</label><span id="page-info" aria-live="polite"></span><nav id="page-buttons" aria-label="صفحه‌بندی"></nav></div>
+      </section>
+      <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
+    </div>
+  </main>
+</div>
+{{! Confirmation flow for delete/archive/status operations. }}
+      <dialog id="action-dialog" class="article-dialog"><div class="dialog-header"><h2>عملیات محتوا</h2><button type="button" class="article-icon-button" data-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button></div><p id="action-item" class="dialog-item"></p><div id="action-choices" class="dialog-choices"><button type="button" class="article-secondary" data-action="status"><svg class="icon"><use href="#i-check"/></svg>تغییر وضعیت انتشار</button><button type="button" class="article-secondary" data-action="archive"><svg class="icon"><use href="#i-archive"/></svg>بایگانی محتوا</button><button type="button" class="article-danger-outline" data-action="delete"><svg class="icon"><use href="#i-trash"/></svg>حذف محتوا</button></div><form id="action-form" method="post" hidden><input type="hidden" name="action" id="action-type"><p id="action-description"></p><label id="status-field" class="editor-field" hidden>وضعیت جدید<select name="status" id="action-status"><option value="DRAFT">پیش‌نویس</option><option value="PUBLISHED">منتشر شده</option><option value="ARCHIVED">بایگانی شده</option></select></label><div class="dialog-footer"><button type="button" class="article-secondary" data-close>انصراف</button><button type="submit" id="action-confirm" class="article-primary">تأیید</button></div></form></dialog>
+{{! Short category creation form. }}
+      <dialog id="category-dialog" class="article-dialog"><div class="dialog-header"><h2>ایجاد دسته‌بندی جدید</h2><button type="button" class="article-icon-button" data-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button></div><form action="/admin/articles/categories" method="post"><label class="editor-field">نام دسته‌بندی <span class="required-mark">*</span><input name="name" required maxlength="60" placeholder="مثلاً مهارت‌های زندگی"></label><div class="dialog-footer"><button type="button" class="article-secondary" data-close>انصراف</button><button type="submit" class="article-primary">ثبت دسته‌بندی</button></div></form></dialog>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

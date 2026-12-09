@@ -1,0 +1,122 @@
+{{! Simplified settings UI: no SEO, domain, language, site title or advanced infrastructure controls. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content settings-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a> / تنظیمات وب‌سایت</div>
+      <section class="article-heading settings-heading">
+        <div><h2>تنظیمات وب‌سایت</h2><p>مدیریت ظاهر، اطلاعات تماس، شبکه‌های اجتماعی و دریافت پیام‌های ایمیلی</p></div>
+        <span class="settings-heading-icon" aria-hidden="true"><svg class="icon"><use href="#i-settings"/></svg></span>
+      </section>
+      <p class="article-demo">نسخه نمایشی · اطلاعات این صفحه فقط در نشست مرورگر ذخیره می‌شوند؛ فایل‌ها هنوز به DMS ارسال نمی‌شوند.</p>
+
+      <nav class="settings-tabs" role="tablist" aria-label="دسته‌بندی تنظیمات">
+        <button class="settings-tab" id="settings-tab-general" type="button" role="tab" aria-selected="true" aria-controls="settings-panel-general" data-settings-tab="general" data-tooltip="تنظیم لوگو، تصویر اصلی و رنگ‌های سایت"><svg class="icon"><use href="#i-info"/></svg>اطلاعات عمومی</button>
+        <button class="settings-tab" id="settings-tab-contact" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-contact" data-settings-tab="contact" tabindex="-1" data-tooltip="ویرایش راه‌های تماس مرکز"><svg class="icon"><use href="#i-phone"/></svg>اطلاعات تماس</button>
+        <button class="settings-tab" id="settings-tab-social" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-social" data-settings-tab="social" tabindex="-1" data-tooltip="ثبت نشانی شبکه‌های اجتماعی"><svg class="icon"><use href="#i-share"/></svg>شبکه‌های اجتماعی</button>
+        <button class="settings-tab" id="settings-tab-email" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-email" data-settings-tab="email" tabindex="-1" data-tooltip="تنظیم اختیاری دریافت پیام‌ها از طریق ایمیل"><svg class="icon"><use href="#i-mail"/></svg>تنظیمات ایمیل</button>
+      </nav>
+
+      <form id="site-settings-form" novalidate>
+        <div class="settings-layout">
+          <div class="settings-main">
+            <section class="panel settings-panel" id="settings-panel-general" role="tabpanel" aria-labelledby="settings-tab-general" data-settings-panel="general">
+              <div class="panel-heading"><h3>هویت بصری وب‌سایت</h3><span class="settings-section-note">اطلاعات عمومی</span></div>
+              <div class="settings-upload-grid">
+                <div class="settings-upload-card">
+                  <div class="settings-upload-title"><strong>لوگوی وب‌سایت</strong><span>PNG، SVG یا WebP · حداکثر ۵ مگابایت</span></div>
+                  <div class="settings-logo-preview" id="settings-logo-preview" aria-label="پیش‌نمایش لوگوی مسیر رشد">
+                    <svg viewBox="0 0 72 56" aria-hidden="true"><path fill="#0f766e" d="M36 49C24 34 12 28 1 29c4 15 18 23 35 20zm0 0c12-15 24-21 35-20-4 15-18 23-35 20z"/><path fill="#26a69a" d="M36 36C25 35 16 27 18 17c12-2 21 5 18 19z"/><path fill="#f5a623" d="M37 24C30 16 33 5 41 1c8 7 7 17-4 23zm2 0C48 13 56 13 62 16c-3 9-12 13-23 8z"/></svg>
+                    <strong>مسیر رشد</strong>
+                  </div>
+                  <label class="settings-file-button" for="settings-logo-file"><svg class="icon"><use href="#i-upload"/></svg>انتخاب لوگو</label>
+                  <input class="settings-file-input" id="settings-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-preview-target="settings-logo-preview" data-max-bytes="5242880" data-tooltip="انتخاب فایل لوگوی وب‌سایت">
+                  <small class="settings-file-name" id="settings-logo-name">لوگوی فعلی</small>
+                </div>
+                <div class="settings-upload-card">
+                  <div class="settings-upload-title"><strong>فاوآیکون (آیکون مرورگر)</strong><span>PNG یا ICO · حداکثر ۱ مگابایت</span></div>
+                  <div class="settings-favicon-preview" id="settings-favicon-preview"><svg class="icon"><use href="#i-image"/></svg></div>
+                  <label class="settings-file-button" for="settings-favicon-file"><svg class="icon"><use href="#i-upload"/></svg>انتخاب فاوآیکون</label>
+                  <input class="settings-file-input" id="settings-favicon-file" type="file" accept="image/png,image/x-icon,image/vnd.microsoft.icon" data-preview-target="settings-favicon-preview" data-max-bytes="1048576" data-tooltip="انتخاب آیکون مرورگر">
+                  <small class="settings-file-name" id="settings-favicon-name">فاوآیکون فعلی</small>
+                </div>
+              </div>
+
+              <div class="settings-subsection">
+                <div class="panel-heading"><h3>تصویر اصلی صفحه نخست</h3><span class="settings-section-note">بنر صفحه اصلی</span></div>
+                <div class="settings-banner-preview" id="settings-banner-preview"><img src="/images/hero-kids.webp" alt="پیش‌نمایش تصویر اصلی صفحه نخست"><span>تصویر فعلی صفحه نخست</span></div>
+                <div class="settings-inline-actions"><label class="settings-file-button" for="settings-banner-file"><svg class="icon"><use href="#i-upload"/></svg>انتخاب تصویر جدید</label><input class="settings-file-input" id="settings-banner-file" type="file" accept="image/png,image/jpeg,image/webp" data-preview-target="settings-banner-preview" data-max-bytes="5242880" data-tooltip="انتخاب تصویر بنر صفحه نخست"><small class="settings-file-name" id="settings-banner-name">hero-kids.webp</small></div>
+              </div>
+
+              <div class="settings-subsection">
+                <div class="panel-heading"><h3>رنگ‌های اصلی سایت</h3><span class="settings-section-note">هماهنگ با هویت بصری مسیر رشد</span></div>
+                <div class="settings-colors">
+                  <label class="settings-color-field"><span>رنگ اصلی</span><span class="settings-color-control"><input id="settings-color-primary" type="color" value="#0f766e" data-color-token="primary" data-tooltip="انتخاب رنگ اصلی سایت"><output for="settings-color-primary">#0F766E</output></span></label>
+                  <label class="settings-color-field"><span>رنگ مکمل</span><span class="settings-color-control"><input id="settings-color-secondary" type="color" value="#2563eb" data-color-token="secondary" data-tooltip="انتخاب رنگ مکمل سایت"><output for="settings-color-secondary">#2563EB</output></span></label>
+                  <label class="settings-color-field"><span>رنگ تأکیدی</span><span class="settings-color-control"><input id="settings-color-accent" type="color" value="#f59e0b" data-color-token="accent" data-tooltip="انتخاب رنگ تأکیدی سایت"><output for="settings-color-accent">#F59E0B</output></span></label>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-panel" id="settings-panel-contact" role="tabpanel" aria-labelledby="settings-tab-contact" data-settings-panel="contact" hidden>
+              <div class="panel-heading"><h3>اطلاعات تماس مرکز</h3><span class="settings-section-note">راه‌های ارتباطی قابل نمایش در وب‌سایت</span></div>
+              <div class="settings-form-grid">
+                <label class="editor-field" for="settings-phone">شماره تماس<input id="settings-phone" name="contactPhone" type="tel" inputmode="tel" maxlength="24" placeholder="مثلاً ۰۲۱-۱۲۳۴۵۶۷۸" data-tooltip="شماره تماس اصلی مرکز"></label>
+                <label class="editor-field" for="settings-contact-email">ایمیل تماس<input id="settings-contact-email" name="contactEmail" type="email" dir="ltr" maxlength="320" placeholder="info@example.com" data-tooltip="ایمیل عمومی برای ارتباط با مرکز"></label>
+                <label class="editor-field settings-field-wide" for="settings-address">نشانی مرکز<textarea id="settings-address" name="contactAddress" rows="3" maxlength="500" placeholder="نشانی فیزیکی مرکز را وارد کنید…" data-tooltip="نشانی فیزیکی مرکز"></textarea></label>
+              </div>
+            </section>
+
+            <section class="panel settings-panel" id="settings-panel-social" role="tabpanel" aria-labelledby="settings-tab-social" data-settings-panel="social" hidden>
+              <div class="panel-heading"><h3>شبکه‌های اجتماعی</h3><span class="settings-section-note">نشانی حساب‌های رسمی مسیر رشد</span></div>
+              <div class="settings-social-list">
+                <label class="settings-social-field" for="settings-whatsapp"><span class="social-mark whatsapp-mark">WA</span><span><strong>واتساپ</strong><small>پیوند حساب یا گفت‌وگوی واتساپ</small></span><input id="settings-whatsapp" type="url" dir="ltr" placeholder="https://wa.me/989…" data-social-hosts="wa.me,whatsapp.com" data-tooltip="نشانی معتبر واتساپ را وارد کنید"></label>
+                <label class="settings-social-field" for="settings-telegram"><span class="social-mark telegram-mark">TG</span><span><strong>تلگرام</strong><small>نشانی کانال یا حساب تلگرام</small></span><input id="settings-telegram" type="url" dir="ltr" placeholder="https://t.me/…" data-social-hosts="t.me,telegram.me" data-tooltip="نشانی معتبر تلگرام را وارد کنید"></label>
+                <label class="settings-social-field" for="settings-instagram"><span class="social-mark instagram-mark">IG</span><span><strong>اینستاگرام</strong><small>نشانی صفحه رسمی اینستاگرام</small></span><input id="settings-instagram" type="url" dir="ltr" placeholder="https://instagram.com/…" data-social-hosts="instagram.com,www.instagram.com" data-tooltip="نشانی معتبر اینستاگرام را وارد کنید"></label>
+              </div>
+            </section>
+
+            <section class="panel settings-panel" id="settings-panel-email" role="tabpanel" aria-labelledby="settings-tab-email" data-settings-panel="email" hidden>
+              <div class="panel-heading"><h3>دریافت پیام‌ها از طریق ایمیل</h3><span class="settings-section-note">ارسال ایمیل اختیاری است</span></div>
+              <div class="settings-email-option">
+                <label class="settings-switch-label" for="settings-email-enabled"><input id="settings-email-enabled" type="checkbox"><span class="settings-switch" aria-hidden="true"></span><span><strong>دریافت پیام‌های فرم تماس از طریق ایمیل فعال باشد</strong><small>در صورت غیرفعال بودن، پیام‌ها فقط در پنل مدیریت قابل پیگیری خواهند بود.</small></span></label>
+              </div>
+              <label class="editor-field settings-recipient" id="settings-recipient-wrap" for="settings-recipient-email">ایمیل دریافت‌کننده پیام‌ها<input id="settings-recipient-email" type="email" dir="ltr" maxlength="320" placeholder="inbox@example.com" disabled data-tooltip="ایمیلی که پیام‌های فرم تماس به آن ارسال می‌شوند"><small class="field-hint">با فعال کردن گزینه بالا، وارد کردن ایمیل دریافت‌کننده الزامی می‌شود.</small></label>
+              <p class="settings-help">این گزینه در نسخه فعلی نمایشی است؛ ارسال واقعی ایمیل پس از اتصال Backend فعال می‌شود.</p>
+            </section>
+
+            <div class="settings-save-row"><p id="settings-feedback" role="status" aria-live="polite"></p><button class="article-primary" id="settings-save" type="submit" data-tooltip="ذخیره نمایشی تنظیمات این نشست"><svg class="icon"><use href="#i-check"/></svg>ذخیره تغییرات</button></div>
+          </div>
+
+          <aside class="settings-aside">
+            <section class="panel settings-preview-card">
+              <div class="panel-heading"><h3>پیش‌نمایش وب‌سایت</h3><svg class="icon"><use href="#i-eye"/></svg></div>
+              <div class="settings-site-preview" id="settings-site-preview">
+                <div class="settings-preview-top"><span class="settings-preview-brand"><svg viewBox="0 0 72 56" aria-hidden="true"><path fill="#0f766e" d="M36 49C24 34 12 28 1 29c4 15 18 23 35 20zm0 0c12-15 24-21 35-20-4 15-18 23-35 20z"/><path fill="#26a69a" d="M36 36C25 35 16 27 18 17c12-2 21 5 18 19z"/><path fill="#f5a623" d="M37 24C30 16 33 5 41 1c8 7 7 17-4 23zm2 0C48 13 56 13 62 16c-3 9-12 13-23 8z"/></svg>مسیر رشد</span><span>☰</span></div>
+                <img class="settings-preview-hero" id="settings-preview-hero" src="/images/hero-kids.webp" alt="تصویر نمونه صفحه نخست مسیر رشد">
+                <div class="settings-preview-content"><strong>مسیر رشد</strong><span>رنگ اصلی و تصویر صفحه نخست در این پیش‌نمایش نمایش داده می‌شوند.</span><span class="settings-preview-cta" id="settings-preview-cta">آشنایی بیشتر</span></div>
+              </div>
+              <p class="settings-help">این پیش‌نمایش صرفاً نمایشی است و تغییرات را در وب‌سایت عمومی منتشر نمی‌کند.</p>
+            </section>
+            <section class="panel settings-status-card">
+              <div class="panel-heading"><h3>یادآوری‌های این بخش</h3><svg class="icon"><use href="#i-check"/></svg></div>
+              <ul>
+                <li>نام برند «مسیر رشد» ثابت است.</li>
+                <li>برای لوگو، فاوآیکون و بنر از DMS استفاده خواهد شد.</li>
+                <li>ایمیل اطلاع‌رسانی اختیاری است.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+PASS src/main/resources/static/js/admin-articles.js
+PASS src/main/resources/static/js/admin-media.js
+PASS src/main/resources/static/js/admin-videos.js
+PASS src/main/resources/static/js/admin.js
+PASS src/main/resources/static/js/script.js

@@ -1,0 +1,36 @@
+test_action_dialogs (__main__.BrowserRegressionTest.test_action_dialogs)
+Check modal form destination and operation values, without faking a POST. ... ok
+test_admin_filters_pagination (__main__.BrowserRegressionTest.test_admin_filters_pagination)
+Combine filters, change page, then return from editing with pagination intact. ... ok
+test_admin_navigation (__main__.BrowserRegressionTest.test_admin_navigation)
+Follow dashboard, create, list, preview, edit and public site links. ... ok
+test_dashboard_search (__main__.BrowserRegressionTest.test_dashboard_search)
+Check sample search and planned-section feedback. ... ok
+test_dirty_navigation (__main__.BrowserRegressionTest.test_dirty_navigation)
+Discard confirmation retains the intended sidebar destination. ... ok
+test_editor_preview_cover (__main__.BrowserRegressionTest.test_editor_preview_cover)
+Check escaped Markdown, cover preview/removal and save form contract. ... ok
+test_internal_links_assets (__main__.BrowserRegressionTest.test_internal_links_assets)
+Check every emitted local anchor, fragment and asset in all current views. ... ok
+test_media_gallery (__main__.BrowserRegressionTest.test_media_gallery)
+Missing video shows its placeholder; Escape closes it and restores focus. ... ok
+test_mobile_layout_navigation (__main__.BrowserRegressionTest.test_mobile_layout_navigation)
+Check page width at 390px and both responsive menus. ... ok
+test_public_articles (__main__.BrowserRegressionTest.test_public_articles)
+Exercise category and text filters, empty state and expandable content. ... ok
+test_public_navigation (__main__.BrowserRegressionTest.test_public_navigation)
+Click each public header link and verify the current navigation flag. ... ok
+test_service_contact_form (__main__.BrowserRegressionTest.test_service_contact_form)
+Follow service links and confirm the selected subject survives demo submission. ... ok
+test_social_placeholders (__main__.BrowserRegressionTest.test_social_placeholders)
+Unconfigured social accounts do not navigate to false destinations. ... ok
+test_video_actions (__main__.BrowserRegressionTest.test_video_actions)
+Short actions target the selected ID with POST, and categories use their own route. ... ok
+test_video_editor_validation_and_dirty_navigation (__main__.BrowserRegressionTest.test_video_editor_validation_and_dirty_navigation)
+Verify publish validation, escaped preview and discard-confirmation destination. ... ok
+test_video_filters_and_pagination (__main__.BrowserRegressionTest.test_video_filters_and_pagination)
+Combined category/state filtering and page restoration mirror the article UX. ... ok
+test_video_local_file_and_missing_saved_media (__main__.BrowserRegressionTest.test_video_local_file_and_missing_saved_media)
+Local input stays browser-only; invalid type is rejected and saved filename has no URL. ... ok
+test_video_mobile_picker (__main__.BrowserRegressionTest.test_video_mobile_picker)
+Check the standalone editor and media modal fit a phone viewport. ... 

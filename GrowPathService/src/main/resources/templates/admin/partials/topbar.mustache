@@ -1,0 +1,13 @@
+{{! Shared heading, mobile navigation and dashboard-only search controls. }}
+<header class="topbar">
+  <div class="topbar-title">
+    <button class="icon-button menu-button" id="sidebar-toggle" type="button" aria-label="باز کردن یا بستن منو" aria-controls="admin-sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <h1>{{heading}}</h1>
+  </div>
+  <div class="topbar-tools">
+    {{#dashboardActive}}<label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="dashboard-search" type="search" placeholder="جست‌وجو در پیام‌ها و فعالیت‌ها..." aria-label="جست‌وجو در پیام‌ها، دیدگاه‌ها و فعالیت‌های داشبورد"></label>
+    <button class="icon-button notification" type="button" data-jump="recent-comments" aria-label="مشاهده دیدگاه‌های جدید"><svg class="icon"><use href="#i-bell"/></svg><span></span></button>
+    <button class="icon-button" type="button" data-jump="recent-messages" aria-label="مشاهده پیام‌های اخیر"><svg class="icon"><use href="#i-mail"/></svg></button>{{/dashboardActive}}
+    <div class="profile"><div class="avatar" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></div><div><strong>{{adminName}}</strong><small>پیش‌نمایش مدیریت</small></div></div>
+  </div>
+</header>

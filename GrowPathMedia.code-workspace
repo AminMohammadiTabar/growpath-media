@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "name": "Auth",
+      "path": "Auth"
+    },
+    {
+      "name": "DMS",
+      "path": "DMS"
+    },
+    {
+      "name": "GrowPathService",
+      "path": "GrowPathService"
+    }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "interactive"
+  }
+}

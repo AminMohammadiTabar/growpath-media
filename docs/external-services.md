@@ -1,0 +1,67 @@
+# Auth و DMS — موجودی سورس و مرز اتصال Growth Path
+
+مبنا: `video-identity-verification-main.zip` ارسالی کاربر. فقط `Auth/` و `DMS/` وارد Workspace شدند؛ ماژول `workflow/`، پیکربندی استقرار KYC و Skillهای اختصاصی آن وارد نشده‌اند. این سند قراردادهای **مشاهده‌شده در سورس** را از قابلیت‌های پیشنهادی جدا می‌کند. هیچ درخواست واقعی به سرویس بیرونی اجرا نشده است.
+
+## ساختار و اجرا
+
+| پروژه Maven | Java | Spring Boot | پورت برای اجرای محلی هم‌زمان |
+|---|---|---|---|
+| `pom.xml` در ریشه (Growth Path) | 25 | 4.2.0 | 8080 |
+| `Auth/pom.xml` | 25 | 4.1.2 (نسخه ارسالی) | 8082 (override؛ پیش‌فرض سورس 8080) |
+| `DMS/pom.xml` | 25 | 4.1.2 (نسخه ارسالی) | 8081 |
+
+پروژه‌ها سه فرایند مستقل‌اند، نه dependency یکدیگر. ماژول وب در `GrowPathService/` مستقل از دو سرویس دیگر است. `GrowPathMedia.code-workspace` یا import جداگانه هر سه POM در IntelliJ. استفاده از H2 برای بررسی محلی اختیاری است؛ PostgreSQL در سورس اصلی حفظ شده است. رمزها باید از محیط تأمین شوند، نه از مخزن. پوشه‌های داده و لاگ نباید وارد Git شوند.
+
+## Auth: قرارداد واقعی
+
+منابع: `Auth/.../web/AuthApiController.java`, `config/AuthSecurityConfiguration.java`, `domain/UserEntity.java`, `service/RegistrationService.java`, `config/AdminBootstrap.java`.
+
+| مسیر واقعی | توضیح |
+|---|---|
+| `GET /api/v1/auth/csrf` | دریافت نام هدر و توکن CSRF متصل به نشست |
+| `POST /api/v1/auth/registrations` | JSON شامل email/password؛ CSRF لازم؛ فقط ROLE_USER |
+| `GET /api/v1/auth/me` | هویت نشست احراز شده؛ id، email و roles |
+| `POST /login`, `POST /logout` | form login/logout مبتنی بر نشست و CSRF؛ login فعلاً به مسیر KYC redirect می‌کند |
+
+`ROLE_USER` و `ROLE_ADMIN` نقش‌های واقعی موجودند. `AdminBootstrap` فقط در صورت تنظیم صریح و نبود مدیر، حساب مدیر اولیه می‌سازد. مسیرهای مدیریتی `/api/v1/auth/admin/**` در security محدود به ADMIN هستند؛ API فهرست، ایجاد/ویرایش و وضعیت حساب عمومی در این سورس وجود ندارد. APIهای KYC به مدیریت کاربران Growth Path مربوط نیستند.
+
+در این تحویل: `UserEntity` سه ستون اختیاری `first_name`, `last_name`, `mobile_number` و متد `updateProfile` دارد. V7 برای PostgreSQL و H2 اضافه شده؛ migrationهای قبلی، login/registration API و جریان KYC دست‌نخورده هستند. اختیاری بودن ستون‌ها برای سازگاری حساب‌های قدیمی است. هنوز ورود این اطلاعات از API یا فرم ثبت‌نام Auth و خواندن آن‌ها از `/me` توسعه داده نشده است.
+
+### نیازهای واقعی قبل از اتصال کاربران
+
+- ثبت‌نام عادی فقط از مسیر عمومی Auth، نه از پنل Growth Path.
+- ایجاد حساب مدیریتی فقط برای مدیر یا عضو پنل، بدون ثبت‌نام عادی از این مسیر. مفهوم `PANEL_USER` در UI آزمایشی نقش Auth نیست؛ لازم است نقش واقعی (مثلاً ROLE_PANEL_USER) و دقیقاً مجوزهای آن تعیین و سپس migration/security/DTO/tests طراحی شود. هیچ مجوز واقعی یا نقش اضافه‌ای فعلاً به Auth داده نشده است.
+- APIهای list/detail/createStaff/updateProfile/updateRole/changeEnabled در Auth باید طراحی شوند؛ نام‌ها صرفاً عملیات پیشنهادی‌اند، نه endpoint موجود. جریان ایجاد رمز اولیه یا دعوت امن باید تعیین شود؛ رمز در Growth Path ذخیره نمی‌شود.
+- حفاظت در برابر self-disable/last-admin removal، privilege escalation، حساب غیرفعال با نشست معتبر قدیمی، CSRF و مجوز سمت سرور ضروری است. کنترل JS فعلی صرفاً نمونه تجربه کاربری است.
+- Auth پس از تطبیق KYC توسط کاربر و توافق قرارداد جدید از طریق HTTP در Backend مصرف خواهد شد. انتقال امن Session و CSRF، تفکیک cookieها و خطاهای upstream باید آزمایش شوند.
+
+## DMS: قرارداد واقعی
+
+منابع: `DMS/.../api/DmsFileController.java`, `config/DmsSecurityConfiguration.java`, `config/DmsSecurityProperties.java`, `config/DmsAccessPolicy.java`, `application.yml`.
+
+| Method | مسیر واقعی | ورودی / خروجی |
+|---|---|---|
+| POST | `/api/v1/dms/files` | multipart: subsystem, ownerType, ownerReference, file؛ 201 + metadata |
+| GET | `/api/v1/dms/files` | subsystem + ownerType + ownerReference اجباری؛ status اختیاری، page و size؛ فهرست صفحه‌بندی شده |
+| GET | `/api/v1/dms/files/{id}` | metadata، UUID |
+| GET | `/api/v1/dms/files/{id}/content` | بایت فایل فعال، attachment و Content-Type واقعی |
+| DELETE | `/api/v1/dms/files/{id}` | حذف منطقی |
+| POST | `/api/v1/dms/files/{id}/purge` | حذف فیزیکی فایل قبلاً حذف منطقی‌شده؛ متادیتا برای Audit باقی می‌ماند |
+
+HTTP Basic برای DMS؛ حساب `AUTH_SERVICE` محدود به AUTH/USER است. `service-clients` برای کلاینت مستقل با scope تعریف شده است. هنگام اتصال، یک client محدود به GROWTH_PATH و نوع مالک لازم تعریف شود؛ نمونه زیر **پیشنهادی و غیر فعال** است، نه تنظیم جاری:
+
+```yaml
+dms:
+  security:
+    service-clients:
+      growth-path:
+        username: growth-path-service
+        password: ${GROWTH_PATH_DMS_PASSWORD}
+        allowed-subsystems: [GROWTH_PATH]
+        allowed-owner-types: [SYSTEM]
+        allow-metadata-read: true
+        allow-delete: false
+        allow-purge: false
+```
+
+مالک ثابت سازمانی `SYSTEM-*` برای رسانه‌های عمومی بررسی شود؛ پوشه‌بندی یا متادیتای اضافه بدون نیاز واقعی افزوده نشود. محدودیت واقعی پیش‌فرض DMS: 50MB و PDF/PNG/JPEG/MP4/WEBM. UI آزمایشی قبلی 500 MiB و WebP دارد؛ پیش از فعال شدن upload واقعی باید همسان شوند. پشتیبانی پخش و Range عملاً هنوز آزمایش نشده؛ کنترل فایل مجاز و streaming سمت سرور ضروری است. هیچ credential، اتصال یا API جدید DMS در این مرحله فعال نشده است.

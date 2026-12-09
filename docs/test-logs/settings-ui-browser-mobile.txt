@@ -1,0 +1,7 @@
+test_mobile_layout_navigation (test_ui.BrowserRegressionTest.test_mobile_layout_navigation)
+Check page width at 390px and both responsive menus. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.289s
+
+OK

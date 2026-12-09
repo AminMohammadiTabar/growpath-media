@@ -1,0 +1,67 @@
+{{! UI-only account management. No credentials, real accounts or Auth requests are collected. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content users-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a> / کاربران</div>
+      <section class="article-heading">
+        <div><h2>مدیریت کاربران</h2><p>مشاهده حساب‌ها و مدیریت دسترسی اعضای پنل</p></div>
+        <button id="user-create" type="button" class="article-primary"><svg class="icon"><use href="#i-plus"/></svg> ایجاد حساب پنل</button>
+      </section>
+      <p class="article-demo">نسخه آزمایشی · فقط داده‌های فرضی وارد کنید. حساب واقعی ایجاد نمی‌شود؛ اتصال Auth هنوز انجام نشده است.</p>
+      <section class="article-kpis" aria-label="آمار کاربران">
+        <div class="article-kpi kpi-green"><div class="kpi-icon"><svg class="icon"><use href="#i-users"/></svg></div><div>مجموع کاربران<strong id="user-count-all">۰</strong></div></div>
+        <div class="article-kpi kpi-blue"><div class="kpi-icon"><svg class="icon"><use href="#i-check"/></svg></div><div>کاربران فعال<strong id="user-count-active">۰</strong></div></div>
+        <div class="article-kpi kpi-amber"><div class="kpi-icon"><svg class="icon"><use href="#i-users"/></svg></div><div>مدیران سایت<strong id="user-count-admin">۰</strong></div></div>
+        <div class="article-kpi kpi-purple"><div class="kpi-icon">⊘</div><div>کاربران غیرفعال<strong id="user-count-inactive">۰</strong></div></div>
+      </section>
+      <section class="panel users-panel" aria-label="فهرست حساب‌ها">
+        <div class="article-filters">
+          <label class="search-box article-search"><svg class="icon"><use href="#i-search"/></svg><input id="user-search" type="search" placeholder="جست‌وجو در نام، ایمیل یا شماره موبایل…" aria-label="جست‌وجوی کاربران"></label>
+          <select id="user-role" aria-label="نقش"><option value="">همه نقش‌ها</option><option value="USER">کاربر سایت</option><option value="ADMIN">مدیر</option><option value="PANEL_USER">کاربر پنل</option></select>
+          <select id="user-status" aria-label="وضعیت"><option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select>
+        </div>
+        <p id="user-feedback" role="status" class="user-feedback"></p>
+        <div class="users-workspace">
+          <div class="users-list">
+            <div class="table-scroll"><table class="users-table"><thead><tr><th scope="col">کاربر</th><th scope="col">ایمیل</th><th scope="col">موبایل</th><th scope="col">نقش</th><th scope="col">وضعیت</th><th scope="col">تاریخ عضویت</th><th scope="col">عملیات</th></tr></thead><tbody id="user-rows"></tbody></table></div>
+            <p id="user-empty" class="users-empty" hidden>کاربری با این فیلترها پیدا نشد.</p>
+            <div class="users-pagination"><button type="button" id="user-prev" class="article-secondary">قبلی</button><span id="user-page" aria-live="polite"></span><button type="button" id="user-next" class="article-secondary">بعدی</button></div>
+          </div>
+          <aside id="user-detail" class="user-detail" aria-label="جزئیات حساب" hidden>
+            <div class="panel-heading"><h3>جزئیات کاربر</h3><button type="button" id="user-close" class="article-secondary" aria-label="بستن جزئیات">×</button></div>
+            <div class="user-identity"><span class="user-avatar large" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span><strong id="user-name"></strong></div>
+            <dl class="user-meta"><dt>ایمیل</dt><dd id="user-email" dir="ltr"></dd><dt>شماره موبایل</dt><dd id="user-mobile" dir="ltr"></dd><dt>نقش کاربری</dt><dd id="user-detail-role"></dd><dt>وضعیت حساب</dt><dd id="user-detail-status"></dd><dt>تاریخ عضویت</dt><dd id="user-date"></dd></dl>
+            <div class="user-actions"><button id="user-edit" type="button" class="article-secondary">ویرایش اطلاعات</button><button id="user-toggle" type="button" class="article-danger-outline">تغییر وضعیت حساب</button></div>
+            <p class="field-hint" id="user-protected" hidden>حساب مدیر جاری قابل تغییر یا غیرفعال‌سازی نیست.</p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+{{! Public accounts are self-registered. This dialog can create only staff accounts in the prototype. }}
+<dialog id="user-editor" class="article-dialog" aria-labelledby="user-editor-title">
+  <div class="dialog-header"><h2 id="user-editor-title">ایجاد حساب پنل</h2><button type="button" id="user-editor-close" class="article-secondary" aria-label="بستن فرم">×</button></div>
+  <form id="user-form" autocomplete="off">
+    <p class="article-demo">فقط حساب مدیر یا کاربر پنل ایجاد می‌شود؛ بدون رمز عبور یا ارسال دعوت واقعی.</p>
+    <div class="user-form-grid">
+      <label class="editor-field">نام <input id="user-first" required maxlength="80"></label>
+      <label class="editor-field">نام خانوادگی <input id="user-last" required maxlength="80"></label>
+      <label class="editor-field">ایمیل <input id="user-form-email" type="email" dir="ltr" required maxlength="320"></label>
+      <label class="editor-field">شماره موبایل <input id="user-form-mobile" type="tel" dir="ltr" required maxlength="16" inputmode="tel"></label>
+      <label class="editor-field">نقش کاربری <select id="user-form-role" required><option value="ADMIN">مدیر</option><option value="PANEL_USER">کاربر پنل</option></select></label>
+    </div>
+    <p id="user-form-error" role="alert" class="user-form-error"></p>
+    <div class="dialog-footer"><button type="button" id="user-cancel" class="article-secondary">انصراف</button><button type="submit" class="article-primary">ذخیره حساب نمونه</button></div>
+  </form>
+</dialog>
+<dialog id="user-confirm" class="article-dialog" aria-labelledby="user-confirm-title"><div class="dialog-header"><h2 id="user-confirm-title">تأیید تغییر وضعیت</h2></div><p id="user-confirm-text"></p><div class="dialog-footer"><button id="user-confirm-cancel" type="button" class="article-secondary">انصراف</button><button id="user-confirm-ok" type="button" class="article-primary">تأیید</button></div></dialog>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

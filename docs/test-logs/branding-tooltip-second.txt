@@ -1,0 +1,21 @@
+test_brand_and_tooltip_assets_all_views (test_ui.BrowserRegressionTest.test_brand_and_tooltip_assets_all_views)
+All implemented view variants inherit the brand and one shared Persian tooltip. ... ok
+test_tooltip_dynamic_rows_and_modal (test_ui.BrowserRegressionTest.test_tooltip_dynamic_rows_and_modal)
+One hint covers dynamic table controls and the native dialog top layer. ... FAIL
+test_tooltip_pointer_keyboard_and_escape (test_ui.BrowserRegressionTest.test_tooltip_pointer_keyboard_and_escape)
+Pointer and keyboard hints are Persian, dismissible and do not move page content. ... ok
+
+======================================================================
+FAIL: test_tooltip_dynamic_rows_and_modal (test_ui.BrowserRegressionTest.test_tooltip_dynamic_rows_and_modal)
+One hint covers dynamic table controls and the native dialog top layer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/gpbrand/Growth-Path/tests/test_ui.py", line 247, in test_tooltip_dynamic_rows_and_modal
+    self.assertIsNotNone(box)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.282s
+
+FAILED (failures=1)

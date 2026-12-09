@@ -1,0 +1,11 @@
+test_brand_and_tooltip_assets_all_views (test_ui.BrowserRegressionTest.test_brand_and_tooltip_assets_all_views)
+All implemented view variants inherit the brand and one shared Persian tooltip. ... ok
+test_tooltip_dynamic_rows_and_modal (test_ui.BrowserRegressionTest.test_tooltip_dynamic_rows_and_modal)
+One hint covers dynamic table controls and the native dialog top layer. ... ok
+test_tooltip_pointer_keyboard_and_escape (test_ui.BrowserRegressionTest.test_tooltip_pointer_keyboard_and_escape)
+Pointer and keyboard hints are Persian, dismissible and do not move page content. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.277s
+
+OK

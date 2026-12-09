@@ -1,0 +1,48 @@
+{{! Read-only shared media catalogue and a local upload-queue prototype. No binary data is sent. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a><span>/</span><span>کتابخانه رسانه</span></div>
+      <section class="article-heading"><div><h2>کتابخانه رسانه</h2><p>مدیریت و مشاهده تصاویر، ویدئوها و فایل‌های مورد استفاده در سایت</p></div><button class="article-primary" type="button" id="open-upload"><svg class="icon"><use href="#i-upload"/></svg>بارگذاری فایل جدید</button></section>
+      <p class="article-demo">نسخه طراحی · رسانه‌های نمونه فقط خواندنی هستند. بارگذاری واقعی پس از اتصال DMS فعال می‌شود.</p>
+      {{! Counts and size reflect the same catalogue used by the video editor. }}
+      <section class="article-kpis" aria-label="آمار رسانه">
+        <div class="article-kpi kpi-green"><div class="kpi-icon"><svg class="icon"><use href="#i-image"/></svg></div><div><span>تصاویر</span><strong id="media-count-image">—</strong></div></div>
+        <div class="article-kpi kpi-blue"><div class="kpi-icon"><svg class="icon"><use href="#i-video"/></svg></div><div><span>ویدئوها</span><strong id="media-count-video">—</strong></div></div>
+        <div class="article-kpi kpi-amber"><div class="kpi-icon"><svg class="icon"><use href="#i-file"/></svg></div><div><span>سایر فایل‌ها</span><strong id="media-count-other">—</strong></div></div>
+        <div class="article-kpi kpi-purple"><div class="kpi-icon"><svg class="icon"><use href="#i-layers"/></svg></div><div><span>حجم کل فایل‌ها</span><strong id="media-size" dir="ltr">—</strong></div></div>
+      </section>
+      <section class="panel library-panel" aria-label="فهرست فایل‌ها">
+        <div class="article-filters library-tools">
+          <label class="search-box article-search"><svg class="icon"><use href="#i-search"/></svg><input id="media-search" type="search" placeholder="جست‌وجو در نام فایل..." aria-label="جست‌وجوی فایل"></label>
+          <select id="media-kind" aria-label="نوع فایل"><option value="">همه نوع فایل‌ها</option><option value="image">تصاویر</option><option value="video">ویدئوها</option><option value="other">سایر فایل‌ها</option></select>
+          <select id="media-sort" aria-label="مرتب‌سازی"><option value="default">ترتیب پیش‌فرض</option><option value="name">نام فایل</option><option value="size">بیشترین حجم</option></select>
+          <div class="view-switch" role="group" aria-label="نوع نمایش"><button type="button" id="grid-view" class="article-secondary" aria-pressed="true" aria-label="نمای شبکه‌ای">▦</button><button type="button" id="list-view" class="article-secondary" aria-pressed="false" aria-label="نمای فهرست">☰</button></div>
+        </div>
+        <div class="library-workspace">
+          {{! These are simple type filters, not a second folder/storage hierarchy. }}
+          <nav class="library-groups" aria-label="گروه‌های رسانه"><h3>گروه‌های فایل</h3><button type="button" data-group="" aria-pressed="true"><svg class="icon"><use href="#i-layers"/></svg>همه فایل‌ها <span id="group-all"></span></button><button type="button" data-group="image" aria-pressed="false"><svg class="icon"><use href="#i-image"/></svg>تصاویر <span id="group-image"></span></button><button type="button" data-group="video" aria-pressed="false"><svg class="icon"><use href="#i-video"/></svg>ویدئوها <span id="group-video"></span></button><button type="button" data-group="other" aria-pressed="false"><svg class="icon"><use href="#i-file"/></svg>سایر فایل‌ها <span id="group-other"></span></button><small class="field-hint">پوشه‌بندی واقعی در صورت پشتیبانی DMS.</small></nav>
+          <div class="library-center">
+            <div class="library-grid" id="media-grid">
+              {{#library}}<button type="button" class="library-card" data-tooltip="مشاهده جزئیات فایل" data-media-key="{{key}}" data-kind="{{kind}}" data-name="{{name}}" data-url="{{url}}" data-seconds="{{seconds}}" data-bytes="{{bytes}}" aria-pressed="false"><span class="library-thumb"><img src="{{thumb}}" alt="" loading="lazy">{{#seconds}}<span class="library-play">▶ ۰۰:۰۳</span>{{/seconds}}</span><span class="library-file"><strong dir="auto">{{name}}</strong><small>{{kindLabel}} · <bdi class="file-size"></bdi></small></span></button>{{/library}}
+            </div>
+            <p class="article-empty" id="media-empty" hidden>فایلی با این فیلترها پیدا نشد.</p>
+          </div>
+          <aside class="library-details" aria-label="پیش‌نمایش و جزئیات"><div class="panel-heading"><h3>پیش‌نمایش و جزئیات</h3><button type="button" class="article-icon-button" id="clear-selection" aria-label="بستن جزئیات"><svg class="icon"><use href="#i-close"/></svg></button></div><p id="detail-empty" class="field-hint">برای مشاهده جزئیات، یک فایل را انتخاب کنید.</p><div id="media-detail" hidden><img id="detail-image" alt="پیش‌نمایش فایل" hidden><video id="detail-video" controls preload="none" playsinline hidden></video><h4 id="detail-name" dir="auto"></h4><dl><div><dt>نوع فایل</dt><dd id="detail-kind"></dd></div><div><dt>حجم</dt><dd id="detail-size" dir="ltr"></dd></div><div id="detail-duration-row" hidden><dt>مدت زمان</dt><dd dir="ltr" id="detail-duration"></dd></div><div><dt>منبع</dt><dd>فایل نمونه پروژه</dd></div></dl><a id="detail-download" class="article-primary" download>دانلود فایل</a><p class="field-hint">حذف، جابه‌جایی و تغییر متادیتا پس از بررسی قرارداد DMS فعال می‌شوند.</p></div></aside>
+        </div>
+        <div class="article-pagination"><label>نمایش <select id="media-page-size" aria-label="تعداد فایل در صفحه"><option value="3">۳</option><option value="6" selected>۶</option><option value="12">۱۲</option><option value="24">۲۴</option></select> مورد</label><span id="media-page-info" aria-live="polite"></span><nav aria-label="صفحه‌بندی فایل‌ها"><button type="button" class="page-btn" id="media-prev" aria-label="صفحه قبل">›</button><button type="button" class="page-btn" id="media-next" aria-label="صفحه بعد">‹</button></nav></div>
+      </section>
+      <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
+    </div>
+  </main>
+</div>
+{{! Local queue validation only: progress and successful uploads must never be fabricated. }}
+<dialog id="upload-dialog" class="article-dialog upload-dialog" aria-labelledby="upload-title"><div class="dialog-header"><h2 id="upload-title">بارگذاری فایل جدید</h2><button type="button" class="article-icon-button" data-upload-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="article-demo">پیش‌نمایش صف بارگذاری؛ هیچ فایلی به سرور ارسال نمی‌شود.</p><label class="cover-drop upload-drop" id="upload-drop"><svg class="icon"><use href="#i-upload"/></svg><strong>فایل‌های خود را اینجا رها کنید</strong><span>یا برای انتخاب فایل‌ها کلیک کنید</span><small>JPG، PNG، WebP، MP4، PDF · حداکثر آزمایشی ۵۰۰ MiB برای هر فایل و ۱۰ فایل در صف</small><input type="file" id="upload-input" multiple accept="image/jpeg,image/png,image/webp,video/mp4,application/pdf" aria-label="انتخاب فایل‌های بارگذاری"></label><div class="queue-heading"><strong id="queue-count" aria-live="polite">صف خالی است</strong><button type="button" class="article-danger-outline" id="queue-clear" disabled>پاک کردن همه</button></div><ul id="upload-queue" class="upload-queue" aria-label="صف فایل‌ها"></ul><p id="upload-feedback" class="field-hint" role="status" aria-live="polite"></p><div class="dialog-footer"><button type="button" class="article-secondary" data-upload-close>انصراف</button><button type="button" class="article-primary" id="upload-prepare" disabled>بررسی فایل‌ها</button></div></dialog>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

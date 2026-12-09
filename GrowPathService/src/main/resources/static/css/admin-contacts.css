@@ -1,0 +1,52 @@
+/* Contact inbox: use the common admin shell and article controls, not a second layout. */
+.contacts-content .article-kpi strong { display: block; }
+.contacts-panel { padding: 16px; }
+.contacts-workspace { display: flex; align-items: flex-start; gap: 16px; }
+.contacts-list { flex: 1; min-width: 0; }
+.contacts-list .table-scroll { overflow-x: auto; }
+.contacts-table { width: 100%; min-width: 570px; border-collapse: collapse; font-size: 13px; }
+.contacts-table th, .contacts-table td { padding: 13px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.contacts-table th { background: #f0f4f8; white-space: nowrap; }
+.contacts-table td:nth-child(2) { overflow-wrap: anywhere; min-width: 130px; }
+.contacts-table td:nth-child(3) { white-space: nowrap; }
+.contacts-table tr.selected { background: #e2f6ef; }
+.contacts-table button { white-space: nowrap; }
+.contact-state { display: inline-block; padding: 4px 10px; border-radius: 20px; white-space: nowrap; font-size: 12px; }
+.contact-state.NEW { color: #155e9b; background: #dceeff; }
+.contact-state.IN_PROGRESS { color: #895309; background: #fff0d4; }
+.contact-state.RESOLVED { color: #146a38; background: #d9f6e5; }
+.contacts-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 17px 0 0; color: var(--muted); font-size: 12px; }
+.contacts-empty { padding: 20px; text-align: center; color: var(--muted); }
+/* Private detail panel stays contextual and stacks below the list on small screens. */
+.contact-detail { flex: 0 0 310px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #f8fafc; overflow-wrap: anywhere; }
+.contact-detail[hidden] { display: none; }
+.contact-detail .panel-heading { margin-bottom: 12px; }
+.contact-detail h3 { margin: 0; font-size: 17px; }
+.contact-sender { display: grid; gap: 6px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.contact-sender strong { font-size: 16px; }
+.contact-sender span { color: var(--muted); font-size: 12px; text-align: right; }
+.contact-meta { margin: 12px 0; display: grid; gap: 7px; }
+.contact-meta dt { font-weight: 700; font-size: 12px; color: #405469; }
+.contact-meta dd { margin: 0; padding: 10px; border-radius: 9px; background: white; font-size: 13px; white-space: pre-wrap; }
+#contact-message { background: #eaf1f9; line-height: 1.9; }
+#contact-review-form { display: grid; gap: 10px; }
+.contact-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-buttons .article-primary { flex: 1; }
+.contact-feedback { color: var(--teal); min-height: 22px; font-size: 13px; }
+@media (max-width: 1300px) { .contacts-workspace { flex-direction: column; } .contacts-list, .contact-detail { width: 100%; flex: auto; } }
+@media (max-width: 700px) { .contacts-panel { padding: 10px; } .contact-detail { padding: 12px; } }
+/* Match the approved right-side detail panel on desktop; keep list-first reading order on phones. */
+@media (min-width: 1301px) { .contact-detail { order: -1; } }
+/* Narrow screens expose the status and action without sideways scrolling. */
+@media (max-width: 700px) {
+  .contacts-table { min-width: 0; }
+  .contacts-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .contacts-table tbody { display: grid; gap: 8px; }
+  .contacts-table tr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; }
+  .contacts-table td { border: 0; padding: 2px; min-width: 0; }
+  .contacts-table td:nth-child(1) { font-weight: 700; }
+  .contacts-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  .contacts-table td:nth-child(3) { grid-column: 1; grid-row: 3; color: var(--muted); }
+  .contacts-table td:nth-child(4) { grid-column: 2; grid-row: 1; }
+  .contacts-table td:nth-child(5) { grid-column: 2; grid-row: 3; }
+}

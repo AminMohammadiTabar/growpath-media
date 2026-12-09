@@ -1,0 +1,36 @@
+{{! Service catalogue; links pass the selected service to the contact form. }}
+{{>partials/head}}
+<body>
+{{>partials/header}}
+<main>
+    {{! Services introduction. }}
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div class="page-hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> همراه شما در مسیر یادگیری</span><h1>خدمات <span class="text-gradient">ما</span></h1><p>مجموعه‌ای از خدمات تخصصی آموزشی و تربیتی برای کودکان، دانش‌آموزان و خانواده‌ها؛ متناسب با نیازها و شرایط هر فرد.</p><div class="hero-actions"><a class="btn btn-primary" href="/contact#contact-form">دریافت مشاوره <span>←</span></a><a class="btn btn-outline" href="/contact">تماس با ما</a></div></div>
+        <div class="page-hero-image"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان خوشحال در حال مطالعه کنار هم"><div class="rainbow-corner" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    <section class="section services-detail" id="service-list">
+      <div class="container"><div class="section-heading"><span class="section-kicker">در کنار کودک و خانواده</span><h2>خدمات <span class="text-gradient">مشاوره‌ای ما</span></h2><p>با شناخت دقیق‌تر مسئله، می‌توانیم مسیر مناسب‌تری برای تغییر و پیشرفت پیدا کنیم.</p></div>
+        <div class="service-grid service-grid-large">
+          {{! Fixed catalogue; each card uses the same service label as the contact form. }}
+          {{#serviceTypes}}<article class="service-card {{color}}" id="{{anchor}}"><span class="service-icon">{{icon}}</span><h3>{{label}}</h3><p>{{description}}</p><a class="card-link" href="{{contactUrl}}">پرسش درباره این خدمت ←</a></article>{{/serviceTypes}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint how-section">
+      <div class="container split-layout">
+        <div class="image-frame about-image"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="والدین و کودک در جلسه گفت‌وگو با مشاور"><span class="image-caption"><span>♡</span> گفت‌وگو در فضایی امن و همراه</span></div>
+        <div class="section-copy"><span class="section-kicker">از شناخت تا همراهی</span><h2>چگونه به شما <span class="text-gradient">کمک می‌کنیم</span>؟</h2><p>فرایند مشاوره با شنیدن دغدغه‌های خانواده آغاز می‌شود. سپس با توجه به شرایط کودک و هدف خانواده، گام‌های بعدی مشخص می‌شوند.</p><ul class="check-list"><li>شنیدن دقیق دغدغه‌ها و شناخت شرایط</li><li>بررسی نیازها و توانمندی‌های کودک</li><li>ارائه راهکارهای روشن و قابل اجرا</li><li>پیگیری و بازبینی مسیر در صورت نیاز</li></ul><a class="btn btn-primary" href="/contact#contact-form">شروع گفت‌وگو <span>←</span></a></div>
+      </div>
+    </section>
+
+    <section class="section process-section"><div class="container"><div class="section-heading"><span class="section-kicker">مسیر دریافت خدمات</span><h2>از تماس تا <span class="text-gradient">همراهی</span></h2></div>
+      <div class="process-grid"><div class="process-step"><span class="step-number">۱</span><span class="step-icon">📝</span><h3>ارسال پیام</h3><p>فرم تماس را تکمیل کنید یا با مجموعه تماس بگیرید.</p></div><div class="process-step"><span class="step-number">۲</span><span class="step-icon">🔎</span><h3>بررسی اولیه</h3><p>موضوع پیام و نیازهای خانواده بررسی می‌شود.</p></div><div class="process-step"><span class="step-number">۳</span><span class="step-icon">🤝</span><h3>جلسه مشاوره</h3><p>زمان و شیوه جلسه با شما هماهنگ خواهد شد.</p></div><div class="process-step"><span class="step-number">۴</span><span class="step-icon">🌱</span><h3>پیگیری و همراهی</h3><p>گام‌های بعدی و روند پیشرفت مرور می‌شوند.</p></div></div>
+    </div></section>
+
+    <section class="container cta-banner"><div class="cta-rainbow" aria-hidden="true"></div><div><span class="section-kicker">هر قدم کوچک ارزشمند است</span><h2>برای هر کودک، مسیر رشد و یادگیری ویژه‌ای وجود دارد</h2></div><a class="btn btn-primary" href="/contact#contact-form">ارتباط با ما <span>←</span></a><span class="cta-cloud cloud-a" aria-hidden="true">☁</span><span class="cta-cloud cloud-b" aria-hidden="true">☁</span></section>
+  </main>
+{{>partials/footer}}

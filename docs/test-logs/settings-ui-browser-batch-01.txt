@@ -1,0 +1,37 @@
+test_action_dialogs (test_ui.BrowserRegressionTest.test_action_dialogs)
+Check modal form destination and operation values, without faking a POST. ... ok
+test_admin_filters_pagination (test_ui.BrowserRegressionTest.test_admin_filters_pagination)
+Combine filters, change page, then return from editing with pagination intact. ... ok
+test_admin_navigation (test_ui.BrowserRegressionTest.test_admin_navigation)
+Follow dashboard, create, list, preview, edit and public site links. ... ok
+test_brand_and_tooltip_assets_all_views (test_ui.BrowserRegressionTest.test_brand_and_tooltip_assets_all_views)
+All implemented view variants inherit the brand and one shared Persian tooltip. ... ok
+test_comments_moderation (test_ui.BrowserRegressionTest.test_comments_moderation)
+Verify filters, pagination, cancellation and tab-local moderation. ... ok
+test_contact_inbox_filters_and_pagination (test_ui.BrowserRegressionTest.test_contact_inbox_filters_and_pagination)
+Check shared dashboard links, text-only table, counts, filters, sort and empty state. ... ok
+test_contact_inbox_mobile_and_session_isolation (test_ui.BrowserRegressionTest.test_contact_inbox_mobile_and_session_isolation)
+Keep the detail form usable on a narrow screen and discard forged personal fields. ... ok
+test_contact_inbox_save_cancel_and_dashboard_sync (test_ui.BrowserRegressionTest.test_contact_inbox_save_cancel_and_dashboard_sync)
+Save only fictional status/note; protect edits and render plain text; sync dashboard. ... ok
+test_contact_message_fields_and_catalogue (test_ui.BrowserRegressionTest.test_contact_message_fields_and_catalogue)
+Public service cards and form options match the enum; no child-age or booking fields. ... ok
+test_dashboard_search (test_ui.BrowserRegressionTest.test_dashboard_search)
+Check sample search and the now-implemented settings shortcut. ... ok
+test_dirty_navigation (test_ui.BrowserRegressionTest.test_dirty_navigation)
+Discard confirmation retains the intended sidebar destination. ... ok
+test_editor_preview_cover (test_ui.BrowserRegressionTest.test_editor_preview_cover)
+Check escaped Markdown, cover preview/removal and save form contract. ... ok
+test_internal_links_assets (test_ui.BrowserRegressionTest.test_internal_links_assets)
+Check every emitted local anchor, fragment and asset in all current views. ... ok
+test_library_filter_sort_pagination_details (test_ui.BrowserRegressionTest.test_library_filter_sort_pagination_details)
+Changing filters clears hidden selections; list mode and paging remain synchronized. ... ok
+test_library_navigation_and_shared_catalogue (test_ui.BrowserRegressionTest.test_library_navigation_and_shared_catalogue)
+The dashboard and sidebar open the same catalogue used by the video picker. ... ok
+test_media_gallery (test_ui.BrowserRegressionTest.test_media_gallery)
+Missing video shows its placeholder; Escape closes it and restores focus. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 27.590s
+
+OK

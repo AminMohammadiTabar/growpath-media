@@ -1,0 +1,43 @@
+{{! Shared create/edit form; server validation and session-only save, local cover preview. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a><span>/</span><a href="/admin/articles">اخبار و مقالات</a><span>/</span><span>{{heading}}</span></div>
+      <section class="article-heading"><div><h2>{{heading}}</h2><p>اطلاعات و متن محتوا را تکمیل و برای انتشار آماده کنید.</p></div><a class="article-secondary" href="/admin/articles" data-back-list><svg class="icon"><use href="#i-chevron"/></svg>بازگشت به فهرست</a></section>
+      <p class="article-demo">نسخه طراحی · ذخیره در نشست آزمایشی؛ بارگذاری واقعی فایل هنوز فعال نیست.</p>
+      {{#error}}<p class="article-error" role="alert">{{error}}</p>{{/error}}
+      <form class="article-editor" id="article-editor" action="/admin/articles/save" method="post">
+        {{#item}}<input type="hidden" name="id" value="{{id}}">{{/item}}
+        {{! Separate submit buttons convey the intended publication status. }}
+      <div class="editor-actions"><button type="submit" name="status" value="PUBLISHED" class="article-primary"><svg class="icon"><use href="#i-check"/></svg>انتشار محتوا</button><button type="submit" name="status" value="DRAFT" class="article-draft">ذخیره پیش‌نویس</button><a class="article-secondary" href="/admin/articles" data-back-list>انصراف</a></div>
+        <div class="editor-grid">
+          {{! Text and optional SEO metadata. }}
+      <section class="panel editor-main"><h3>محتوای مقاله یا خبر</h3>
+            {{#item}}<label class="editor-field">عنوان <span class="required-mark">*</span><input name="title" required maxlength="200" placeholder="عنوان مقاله را وارد کنید" value="{{title}}"></label>
+            <label class="editor-field">خلاصه محتوا<textarea name="summary" id="summary" maxlength="500" rows="3" placeholder="خلاصه‌ای کوتاه و جذاب از محتوا بنویسید...">{{summary}}</textarea><small id="summary-count" class="field-hint"></small></label>
+            <div class="editor-field"><label for="article-body">متن مقاله <span class="required-mark">*</span></label><div class="rich-editor"><div class="editor-toolbar" role="group" aria-label="ابزارهای قالب‌بندی متن"><button type="button" data-format="heading" data-tooltip="درج تیتر" title="تیتر">تیتر</button><button type="button" data-format="bold" data-tooltip="پررنگ کردن متن انتخاب‌شده" title="پررنگ"><b>B</b></button><button type="button" data-format="italic" data-tooltip="مورب کردن متن انتخاب‌شده" title="مورب"><i>I</i></button><button type="button" data-format="list" data-tooltip="درج فهرست" title="فهرست">☷</button><button type="button" data-format="quote" data-tooltip="درج نقل‌قول" title="نقل قول">❞</button><button type="button" data-format="link" data-tooltip="درج پیوند" title="پیوند">پیوند</button><button type="button" id="toggle-preview" aria-pressed="false">پیش‌نمایش متن</button></div><textarea name="body" id="article-body" rows="12" required maxlength="50000" placeholder="متن کامل مقاله را بنویسید...">{{body}}</textarea><div id="editor-preview" class="rendered-markdown" hidden></div></div><small class="field-hint">ویرایشگر نمونه با قالب‌بندی Markdown؛ پیش‌نمایش امن متن در همین صفحه.</small></div>
+            <details class="seo-section"><summary>تنظیمات سئو (اختیاری)</summary><label class="editor-field">عنوان سئو<input name="seoTitle" maxlength="120" value="{{seoTitle}}" placeholder="عنوان در نتایج جست‌وجو"></label><label class="editor-field">توضیحات سئو<textarea name="seoDescription" maxlength="300" rows="3" placeholder="توضیحات کوتاه برای موتورهای جست‌وجو">{{seoDescription}}</textarea></label></details>{{/item}}
+          </section>
+          {{! Type, category and local cover selection. }}
+      <aside class="panel editor-settings"><div class="panel-heading"><h3>تنظیمات انتشار</h3><svg class="icon"><use href="#i-calendar"/></svg></div>
+            <label class="editor-field">نوع محتوا <span class="required-mark">*</span><select name="type" required>{{#types}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/types}}</select></label>
+            <label class="editor-field">دسته‌بندی <span class="required-mark">*</span><select name="category" required><option value="">انتخاب دسته‌بندی</option>{{#categories}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/categories}}</select></label>
+            {{#item}}<div class="editor-field"><span>تصویر شاخص</span><label class="cover-drop" id="cover-drop"><svg class="icon"><use href="#i-upload"/></svg><strong>انتخاب تصویر یا کشیدن فایل</strong><small>JPG، PNG، WebP · حداکثر ۵ مگابایت</small><input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp"></label><input type="hidden" name="coverName" id="cover-name" value="{{coverName}}"><img id="cover-preview" alt="پیش‌نمایش تصویر انتخاب‌شده" hidden><small id="cover-info" class="field-hint">{{coverName}}</small><button type="button" id="remove-cover" class="article-secondary">حذف انتخاب تصویر</button><small class="field-hint">فقط پیش‌نمایش محلی؛ فایل به DMS ارسال نمی‌شود. <a href="/admin/media" target="_blank" rel="noopener">مشاهده کتابخانه رسانه</a></small></div>
+            <div class="editor-current-status"><span>وضعیت فعلی</span><span class="article-status state-{{status}}">{{statusLabel}}</span></div>{{/item}}
+          </aside>
+        </div>
+      </form>
+      <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
+    </div>
+  </main>
+</div>
+{{! Confirm navigation when changes have not been saved. }}
+      <dialog id="discard-dialog" class="article-dialog"><div class="dialog-header"><h2>خروج از ویرایشگر</h2><button type="button" class="article-icon-button" data-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button></div><p>تغییرات ذخیره نشده‌اند. از صفحه خارج می‌شوید؟</p><div class="dialog-footer"><button type="button" class="article-secondary" data-close>ادامه ویرایش</button><a href="/admin/articles" class="article-primary" id="discard-confirm">خروج بدون ذخیره</a></div></dialog>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

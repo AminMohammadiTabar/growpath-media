@@ -1,0 +1,11 @@
+test_users_mobile (test_ui.BrowserRegressionTest.test_users_mobile)
+Account list and modal fit a phone without horizontal overflow. ... ok
+test_users_navigation_filter_and_protected_account (test_ui.BrowserRegressionTest.test_users_navigation_filter_and_protected_account)
+List members and verify the current manager cannot be changed. ... ok
+test_users_staff_only_create_edit_and_toggle (test_ui.BrowserRegressionTest.test_users_staff_only_create_edit_and_toggle)
+Reject duplicate emails and forged ordinary roles; persist only demo staff creation. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.043s
+
+OK

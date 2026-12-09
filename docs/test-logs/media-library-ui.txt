@@ -1,0 +1,9 @@
+test_library_filter_sort_pagination_details (test_ui.BrowserRegressionTest.test_library_filter_sort_pagination_details)
+Changing filters clears hidden selections; list mode and paging remain synchronized. ... ok
+test_library_navigation_and_shared_catalogue (test_ui.BrowserRegressionTest.test_library_navigation_and_shared_catalogue)
+The dashboard and sidebar open the same catalogue used by the video picker. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.098s
+
+OK

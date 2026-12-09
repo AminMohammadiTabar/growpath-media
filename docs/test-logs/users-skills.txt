@@ -1,0 +1,17 @@
+test_canonical_manifest (test_skills.SkillPackageTest.test_canonical_manifest)
+Catch accidental loss or changes to copied and adapted skill files. ... ok
+test_documentation (test_skills.SkillPackageTest.test_documentation)
+Keep usage, attribution and the mandatory quality gate discoverable. ... ok
+test_inventory (test_skills.SkillPackageTest.test_inventory)
+Both agents must receive exactly the documented skill set. ... ok
+test_mirror (test_skills.SkillPackageTest.test_mirror)
+Prevent incompatible versions of the same skill across coding tools. ... ok
+test_scope_and_adaptations (test_skills.SkillPackageTest.test_scope_and_adaptations)
+Exclude the previous project's workflow and require the four adapted skills. ... ok
+test_skill_headers (test_skills.SkillPackageTest.test_skill_headers)
+Every entry point needs matching name metadata and a nonempty description. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.042s
+
+OK

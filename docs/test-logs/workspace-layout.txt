@@ -1,0 +1,13 @@
+test_exact_independent_projects (test_workspace_layout.WorkspaceLayoutTests.test_exact_independent_projects)
+Root is a workspace, not a fourth application or aggregator. ... ok
+test_maven_boundaries_and_versions (test_workspace_layout.WorkspaceLayoutTests.test_maven_boundaries_and_versions)
+No module depends on another module's Java artifacts; baseline is preserved. ... ok
+test_shared_resources_and_local_data_ignore (test_workspace_layout.WorkspaceLayoutTests.test_shared_resources_and_local_data_ignore)
+Shared QA files stay at root; local database/files remain ignored. ... ok
+test_workspace_ide_folders (test_workspace_layout.WorkspaceLayoutTests.test_workspace_ide_folders)
+IDE uses only the three sibling projects, not overlapping roots. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

@@ -1,0 +1,11 @@
+test_video_mobile_picker (__main__.BrowserRegressionTest.test_video_mobile_picker)
+Check the standalone editor and media modal fit a phone viewport. ... ok
+test_video_navigation_and_list (__main__.BrowserRegressionTest.test_video_navigation_and_list)
+Follow dashboard/sidebar routes, verify active navigation and text-only video columns. ... ok
+test_video_picker_and_cover (__main__.BrowserRegressionTest.test_video_picker_and_cover)
+Restrict selection to the caller's media type and preserve the other field. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.931s
+
+OK

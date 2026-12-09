@@ -1,0 +1,2 @@
+Original module files compared byte-for-byte: {'Auth': 99, 'DMS': 75, 'GrowPathService': 81}; no mismatches.
+All original module Java, assets, POMs, tests and service configs retained.

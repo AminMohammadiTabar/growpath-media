@@ -1,0 +1,19 @@
+{{! Escaped saved content; lightweight Markdown preview is rendered client-side. }}
+{{>admin/partials/head}}
+<body>
+{{>admin/partials/icons}}
+<div class="admin-layout">
+  {{>admin/partials/sidebar}}
+  <button type="button" class="sidebar-backdrop" aria-label="بستن منو"></button>
+  <main class="main-area">
+    {{>admin/partials/topbar}}
+    <div class="dashboard-content article-content">
+      <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a><span>/</span><a href="/admin/articles">اخبار و مقالات</a><span>/</span><span>پیش‌نمایش</span></div>
+      {{#item}}<section class="article-heading"><div><h2>پیش‌نمایش محتوا</h2><p>نمایش نسخه ذخیره شده؛ این صفحه عمومی نیست.</p></div><div class="article-buttons"><a class="article-secondary" href="/admin/articles">بازگشت به فهرست</a><a class="article-primary" href="/admin/articles/{{id}}/edit"><svg class="icon"><use href="#i-edit"/></svg>ویرایش محتوا</a></div></section>
+      <article class="panel article-preview-page"><div class="preview-meta"><span class="article-type type-{{type}}">{{typeLabel}}</span><span class="article-category">{{category}}</span><span class="article-status state-{{status}}">{{statusLabel}}</span><span class="article-date" dir="ltr">{{date}}</span></div><h1>{{title}}</h1><p class="preview-summary">{{summary}}</p>{{#coverName}}<p class="field-hint">نام تصویر انتخاب‌شده: {{coverName}} (نمونه؛ فایل ذخیره نشده است)</p>{{/coverName}}<div id="saved-preview" class="rendered-markdown">{{body}}</div></article>{{/item}}
+      <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

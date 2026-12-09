@@ -1,0 +1,7 @@
+test_internal_links_assets (test_ui.BrowserRegressionTest.test_internal_links_assets)
+Check every emitted local anchor, fragment and asset in all current views. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 14.777s
+
+OK

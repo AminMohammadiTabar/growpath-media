@@ -1,0 +1,7 @@
+test_sidebar_full_height (test_ui.BrowserRegressionTest.test_sidebar_full_height)
+Shared sidebar reaches viewport bottom on every implemented admin section. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 8.559s
+
+OK

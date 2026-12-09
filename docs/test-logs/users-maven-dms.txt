@@ -1,0 +1,2 @@
+dms: ./mvnw clean verify
+curl: (6) Could not resolve host: repo.maven.apache.org

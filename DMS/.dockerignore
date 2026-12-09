@@ -1,0 +1,34 @@
+# Build outputs and local runtime artifacts
+target/
+logs/
+storage/
+data/
+*.log
+*.json.log*
+*.mv.db
+*.trace.db
+
+# IDE and VCS files
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+
+# Local environment secrets and overrides
+.env
+.env.*
+*.env
+src/main/resources/application-local*.yml
+src/main/resources/application-local*.properties
+src/main/resources/application-*.secret.*
+src/main/resources/application-private*.*
+secrets/
+.secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore

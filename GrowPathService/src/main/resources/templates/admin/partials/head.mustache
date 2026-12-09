@@ -1,0 +1,25 @@
+{{! Shared admin document metadata; load article-specific assets only when needed. }}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f766e">
+  <title>{{pageTitle}}</title>
+  <link rel="preload" href="/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script defer src="/js/admin.js"></script>
+  {{#articlesPage}}<link rel="stylesheet" href="/css/admin-articles.css"><script defer src="/js/admin-articles.js"></script>{{/articlesPage}}
+  {{#videosPage}}<link rel="stylesheet" href="/css/admin-articles.css"><link rel="stylesheet" href="/css/admin-videos.css"><script defer src="/js/admin-videos.js"></script>{{/videosPage}}
+  {{#mediaPage}}<link rel="stylesheet" href="/css/admin-articles.css"><link rel="stylesheet" href="/css/admin-media.css"><script defer src="/js/admin-media.js"></script>{{/mediaPage}}
+  {{#commentsPage}}<link rel="stylesheet" href="/css/admin-articles.css"><link rel="stylesheet" href="/css/admin-comments.css"><script defer src="/js/admin-comments.js"></script>{{/commentsPage}}
+  {{#contactsPage}}<link rel="stylesheet" href="/css/admin-articles.css"><link rel="stylesheet" href="/css/admin-contacts.css">{{/contactsPage}}
+  {{#contactsPage}}<script defer src="/js/admin-contacts.js"></script>{{/contactsPage}}
+  {{#dashboardActive}}<script defer src="/js/admin-contacts.js"></script><script defer src="/js/admin-users.js"></script>{{/dashboardActive}}
+  {{#usersPage}}<link rel="stylesheet" href="/css/admin-articles.css"><link rel="stylesheet" href="/css/admin-users.css"><script defer src="/js/admin-users.js"></script>{{/usersPage}}
+  {{#settingsPage}}<link rel="stylesheet" href="/css/admin-articles.css"><link rel="stylesheet" href="/css/admin-settings.css"><script defer src="/js/admin-settings.js"></script>{{/settingsPage}}
+  {{! Shared Persian hints for pointer and keyboard users, including dynamically rendered controls. }}
+  <link rel="stylesheet" href="/css/tooltips.css">
+  <script defer src="/js/tooltips.js"></script>
+</head>
