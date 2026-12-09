@@ -29,6 +29,8 @@ JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می
 
 خروجی Maven/Surefire در `<module>/target/surefire-reports/` ثبت می‌شود. تست Integration به دیتابیس، Auth یا DMS نیاز ندارد؛ این سرویس‌ها هنوز متصل نیستند. در صورت تغییر کد، همه تست‌های مرتبط را به‌روزرسانی و دوباره اجرا کنید.
 
+تست‌های اختیاری پایگاه داده Auth و DMS با `RUN_DB_INTEGRATION_TESTS=true` و پایگاه داده آزمایشی پیکربندی‌شده اجرا می‌شوند. تست‌های PostgreSQL مبتنی بر Testcontainers در DMS به Docker فعال نیاز دارند. وضعیت آخرین اجرا در [گزارش صحت‌سنجی](test-report.md#verification-2026-12-09) آمده است.
+
 ## تست مرورگر آفلاین (UI regression)
 
 Python 3 و Chromium لازم است. در ویندوز:
@@ -38,8 +40,10 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
-python tests/test_ui.py
+python -X utf8 tests/test_ui.py
 ```
+
+در ویندوز برای اجرای دستورهای دیگر تست مرورگر و برند نیز از `python -X utf8 ...` استفاده کنید تا فایل‌های فارسی با UTF-8 خوانده شوند.
 
 در Linux یا macOS:
 
@@ -90,7 +94,7 @@ CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -p test_ui.
 
 ## اصلاح محدوده فاز اول و داشبورد
 
-دو تست Unit جدید برای سازگاری فهرست Enum بین صفحات و مجموع وضعیت‌های دیدگاه، یک تست Integration جدید برای منوی هشت‌بخشی و مسیرهای خارج از محدوده و دو تست مرورگر برای منو/نمودار/پیام‌ها و سازگاری خدمات و فرم پیام اضافه شدند. تست فرم قبلی نیز با متن پیام الزامی و نام جدید فرم به‌روز شد. تست‌ها از همان فریم‌ورک‌ها و وابستگی‌های قبلی استفاده می‌کنند. مجموع: ۲۱ واحد، ۸ یکپارچه، ۲۶ مرورگر آفلاین و ۶ ساختاری Skill. اجرای واقعی Maven هنوز مسدود است.
+دو تست Unit برای سازگاری فهرست Enum بین صفحات و مجموع وضعیت‌های دیدگاه، یک تست Integration برای منوی هشت‌بخشی و مسیرهای خارج از محدوده و دو تست مرورگر برای منو، نمودار، پیام‌ها و سازگاری خدمات و فرم تماس در این مرحله اضافه شدند. تست فرم قبلی نیز با متن پیام الزامی و نام جدید فرم به‌روز شد.
 
 ## Comment moderation and sidebar update
 New offline tests: `test_comments_moderation`, `test_sidebar_full_height`. Java tests: `AdminCommentsControllerTest`, `commentsRouteRenders`.
@@ -104,7 +108,7 @@ CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -p test_ui.
 CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -p test_ui.py -v
 mvn -f GrowPathService/pom.xml clean verify
 ```
-The full browser run used offline templates, not a running Spring server. Java tests remain unexecuted without Maven/JDK 25.
+The offline browser checks use template fixtures. The Java HTTP test exercises the contact inbox on a running Spring Boot server.
 
 ## Users and imported projects
 Run `mvn clean verify` separately in `GrowPathService/`, `Auth/`, `DMS/` with JDK 25. Auth adds two unit tests for optional/atomic profile updates and one H2 migration persistence test. Growth Path adds one MVC unit and one real HTTP integration test for `/admin/users`. Browser: `CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -p test_ui.py -v`; focused `-k test_users`. Fixtures verify staff-only creation, forged role/duplicate email rejection, protected manager, role filtering, status confirmation and responsive layout, session persistence and dashboard sync. These are not live authorization/API tests.
@@ -131,4 +135,4 @@ mvn -f GrowPathService/pom.xml clean verify
 
 ## بررسی ساختار Workspace
 
-از ریشه `python -m unittest discover -s tests -p test_workspace_layout.py -v` را اجرا کنید. این تست‌ها وجود سه پروژه مستقل، مسیرهای IDE، عدم وابستگی Maven متقابل، پوشش فایل‌های اجرایی و مسیرهای ignore را بررسی می‌کنند.
+از ریشه `python -m unittest discover -s tests -p test_workspace_layout.py -v` را اجرا کنید. این تست‌ها وجود سه پروژه مستقل، مسیرهای IDE، استقلال وابستگی‌های Maven و مسیرهای ignore را بررسی می‌کنند. روی فایل‌سیستم ویندوز که معمولاً به بزرگی و کوچکی حروف حساس نیست، بررسی نبود `auth` ممکن است با وجود `Auth` شکست بخورد. نام ثبت‌شده پوشه‌ها را با `Get-ChildItem -Directory -Name` بررسی کنید. ساختار مصوب `Auth`، `DMS` و `GrowPathService` است.
