@@ -1,6 +1,6 @@
--- Growth Path Database Schema V1
+-- Growth Path database baseline
 -- PostgreSQL 14+
--- نسخه اولیه طرح دیتابیس برای فاز Backend
+-- Canonical Flyway migration for the original V1 schema.
 
 -- =========================================
 -- جدول دسته‌بندی‌ها

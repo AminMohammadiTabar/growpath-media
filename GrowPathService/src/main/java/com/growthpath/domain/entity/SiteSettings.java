@@ -3,6 +3,7 @@ package com.growthpath.domain.entity;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 /**
  * تنظیمات سراسری سایت؛ فقط یک ردیف با {@code id = 1} (قید CHECK در DDL).
@@ -15,6 +16,11 @@ public class SiteSettings {
 
     /** شناسه ثابت تنها ردیف تنظیمات. */
     public static final short SINGLETON_ID = 1;
+
+    // Keep the address syntax aligned with the form's email input and the V2 database constraint.
+    private static final Pattern EMAIL_ADDRESS = Pattern.compile(
+            "[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+                    + "([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*");
 
     @Id
     private Short id = SINGLETON_ID;
@@ -38,10 +44,10 @@ public class SiteSettings {
     @Column(name = "accent_color", length = 7)
     private String accentColor;
 
-    @Column(name = "contact_phone", length = 20)
+    @Column(name = "contact_phone", length = 24)
     private String contactPhone;
 
-    @Column(name = "contact_email", length = 100)
+    @Column(name = "contact_email", length = 320)
     private String contactEmail;
 
     @Column(name = "contact_address", columnDefinition = "TEXT")
@@ -59,8 +65,8 @@ public class SiteSettings {
     @Column(name = "contact_email_enabled", nullable = false)
     private boolean contactEmailEnabled;
 
-    /** فقط هنگام فعال بودن اعلان ایمیلی الزامی است؛ اعتبارسنجی در لایه Service. */
-    @Column(name = "contact_recipient_email", length = 100)
+    /** فقط هنگام فعال بودن اعلان ایمیلی الزامی است. */
+    @Column(name = "contact_recipient_email", length = 320)
     private String contactRecipientEmail;
 
     @Column(name = "updated_at", nullable = false)
@@ -72,6 +78,11 @@ public class SiteSettings {
     @PrePersist
     @PreUpdate
     void touch() {
+        if (contactEmailEnabled && (contactRecipientEmail == null
+                || contactRecipientEmail.length() > 320
+                || !EMAIL_ADDRESS.matcher(contactRecipientEmail).matches())) {
+            throw new IllegalArgumentException("A valid recipient email is required when notifications are enabled.");
+        }
         this.updatedAt = Instant.now();
     }
 

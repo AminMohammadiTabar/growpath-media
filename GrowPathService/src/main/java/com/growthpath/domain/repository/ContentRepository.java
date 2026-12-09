@@ -3,9 +3,11 @@ package com.growthpath.domain.repository;
 import com.growthpath.domain.entity.Content;
 import com.growthpath.domain.entity.Content.ContentType;
 import com.growthpath.domain.entity.Content.ContentStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -17,6 +19,11 @@ public interface ContentRepository extends JpaRepository<Content, Long> {
 
     Optional<Content> findBySlug(String slug);
 
+    /** Locks the row so a concurrent edit cannot replace the video during publication validation. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT c FROM Content c WHERE c.id = :id")
+    Optional<Content> findForPublication(@Param("id") long id);
+
     /** صفحه عمومی: فقط محتوای منتشرشده از نوع خواسته‌شده. */
     Page<Content> findByContentTypeAndStatusOrderByPublishedAtDesc(
             ContentType contentType, ContentStatus status, Pageable pageable);
@@ -27,7 +34,10 @@ public interface ContentRepository extends JpaRepository<Content, Long> {
             WHERE (:type IS NULL OR c.contentType = :type)
               AND (:status IS NULL OR c.status = :status)
               AND (:categoryId IS NULL OR c.category.id = :categoryId)
-              AND (COALESCE(:q, '') = '' OR LOWER(c.title) LIKE LOWER(CONCAT('%', :q, '%')))
+              AND LOCATE(
+                  CAST(FUNCTION('growthpath_search_text', :q) AS String),
+                  CAST(FUNCTION('growthpath_search_text', CONCAT(c.title, ' ', COALESCE(c.summary, ''))) AS String)
+              ) > 0
             """)
     Page<Content> search(@Param("type") ContentType type,
                          @Param("status") ContentStatus status,

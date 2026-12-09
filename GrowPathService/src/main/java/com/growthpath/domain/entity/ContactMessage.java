@@ -25,7 +25,7 @@ public class ContactMessage {
     @Column(name = "phone_number", nullable = false, length = 20)
     private String phoneNumber;
 
-    @Column(length = 100)
+    @Column(length = 320)
     private String email;
 
     /** کد {@code ConsultationType} یا {@code OTHER}؛ اعتبارسنجی در لایه Service. */

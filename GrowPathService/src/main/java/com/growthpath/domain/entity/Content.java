@@ -44,10 +44,10 @@ public class Content {
     @Column(columnDefinition = "TEXT")
     private String body;
 
-    @Column(name = "seo_title", length = 70)
+    @Column(name = "seo_title", length = 120)
     private String seoTitle;
 
-    @Column(name = "seo_description", length = 160)
+    @Column(name = "seo_description", length = 300)
     private String seoDescription;
 
     /** شناسه فایل کاور در DMS */

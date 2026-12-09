@@ -13,9 +13,11 @@ import java.util.UUID;
 /** دسترسی به لایک‌ها؛ تعداد و وضعیت لایک کاربر جاری. */
 public interface ContentLikeRepository extends JpaRepository<ContentLike, ContentLikeId> {
 
-    long countByContentId(Long contentId);
+    /** تعداد لایک‌های محتوا بر اساس شناسه آن در کلید مرکب. */
+    long countById_ContentId(Long contentId);
 
-    Optional<ContentLike> findByContentIdAndUserId(Long contentId, UUID userId);
+    /** لایک کاربر روی همان محتوا را با هر دو بخش کلید مرکب پیدا می‌کند. */
+    Optional<ContentLike> findById_ContentIdAndId_UserId(Long contentId, UUID userId);
 
     /** حذف لایک (لغو) بدون بارگذاری کلید مرکب. */
     @Modifying

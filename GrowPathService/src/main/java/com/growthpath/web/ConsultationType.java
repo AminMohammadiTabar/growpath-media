@@ -34,6 +34,11 @@ public enum ConsultationType {
         return Arrays.stream(values()).map(ConsultationType::view).toList();
     }
 
+    /** Returns the Persian label shared by the public form and the admin inbox. */
+    public String label() {
+        return label;
+    }
+
     /** Retains the existing subject-link contract; labels are trusted enum constants, not input. */
     private Map<String, String> view() {
         return Map.of("anchor", anchor, "label", label, "color", color, "icon", icon,
