@@ -1,0 +1,49 @@
+package com.growthpath.domain.repository;
+
+import com.growthpath.domain.entity.Content;
+import com.growthpath.domain.entity.Content.ContentType;
+import com.growthpath.domain.entity.Content.ContentStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+import java.util.Optional;
+
+/** دسترسی به جدول محتوا؛ شمارش وضعیت‌ها و صفحات فیلترشده برای مدیریت و سایت عمومی. */
+public interface ContentRepository extends JpaRepository<Content, Long> {
+
+    Optional<Content> findBySlug(String slug);
+
+    /** صفحه عمومی: فقط محتوای منتشرشده از نوع خواسته‌شده. */
+    Page<Content> findByContentTypeAndStatusOrderByPublishedAtDesc(
+            ContentType contentType, ContentStatus status, Pageable pageable);
+
+    /** فهرست مدیریت: جست‌وجوی عنوان/خلاصه در همه انواع یا نوع مشخص. */
+    @Query("""
+            SELECT c FROM Content c
+            WHERE (:type IS NULL OR c.contentType = :type)
+              AND (:status IS NULL OR c.status = :status)
+              AND (:categoryId IS NULL OR c.category.id = :categoryId)
+              AND (COALESCE(:q, '') = '' OR LOWER(c.title) LIKE LOWER(CONCAT('%', :q, '%')))
+            """)
+    Page<Content> search(@Param("type") ContentType type,
+                         @Param("status") ContentStatus status,
+                         @Param("categoryId") Long categoryId,
+                         @Param("q") String q,
+                         Pageable pageable);
+
+    /** شمارش هر وضعیت برای کارت‌های آماری داشبورد و مدیریت. */
+    long countByContentTypeAndStatus(ContentType type, ContentStatus status);
+
+    long countByStatus(ContentStatus status);
+
+    /** آخرین محتواهای منتشرشده برای صفحه خانه. */
+    List<Content> findTop6ByContentTypeAndStatusOrderByPublishedAtDesc(
+            ContentType type, ContentStatus status);
+
+    /** بررسی یکتایی slug پیش از ذخیره. */
+    boolean existsBySlug(String slug);
+}
