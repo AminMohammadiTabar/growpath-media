@@ -1,5 +1,9 @@
 package com.growthpath.domain.entity;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
@@ -12,6 +16,8 @@ import java.util.regex.Pattern;
  */
 @Entity
 @Table(name = "site_settings")
+@Getter
+@Setter
 public class SiteSettings {
 
     /** شناسه ثابت تنها ردیف تنظیمات. */
@@ -23,6 +29,7 @@ public class SiteSettings {
                     + "([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*");
 
     @Id
+    @Setter(AccessLevel.NONE)
     private Short id = SINGLETON_ID;
 
     @Column(name = "logo_document_id")
@@ -70,6 +77,7 @@ public class SiteSettings {
     private String contactRecipientEmail;
 
     @Column(name = "updated_at", nullable = false)
+    @Setter(AccessLevel.NONE)
     private Instant updatedAt;
 
     @Column(name = "updated_by")
@@ -85,37 +93,4 @@ public class SiteSettings {
         }
         this.updatedAt = Instant.now();
     }
-
-    public Short getId() { return id; }
-    public UUID getLogoDocumentId() { return logoDocumentId; }
-    public void setLogoDocumentId(UUID logoDocumentId) { this.logoDocumentId = logoDocumentId; }
-    public UUID getFaviconDocumentId() { return faviconDocumentId; }
-    public void setFaviconDocumentId(UUID faviconDocumentId) { this.faviconDocumentId = faviconDocumentId; }
-    public UUID getBannerDocumentId() { return bannerDocumentId; }
-    public void setBannerDocumentId(UUID bannerDocumentId) { this.bannerDocumentId = bannerDocumentId; }
-    public String getPrimaryColor() { return primaryColor; }
-    public void setPrimaryColor(String primaryColor) { this.primaryColor = primaryColor; }
-    public String getSecondaryColor() { return secondaryColor; }
-    public void setSecondaryColor(String secondaryColor) { this.secondaryColor = secondaryColor; }
-    public String getAccentColor() { return accentColor; }
-    public void setAccentColor(String accentColor) { this.accentColor = accentColor; }
-    public String getContactPhone() { return contactPhone; }
-    public void setContactPhone(String contactPhone) { this.contactPhone = contactPhone; }
-    public String getContactEmail() { return contactEmail; }
-    public void setContactEmail(String contactEmail) { this.contactEmail = contactEmail; }
-    public String getContactAddress() { return contactAddress; }
-    public void setContactAddress(String contactAddress) { this.contactAddress = contactAddress; }
-    public String getWhatsappUrl() { return whatsappUrl; }
-    public void setWhatsappUrl(String whatsappUrl) { this.whatsappUrl = whatsappUrl; }
-    public String getTelegramUrl() { return telegramUrl; }
-    public void setTelegramUrl(String telegramUrl) { this.telegramUrl = telegramUrl; }
-    public String getInstagramUrl() { return instagramUrl; }
-    public void setInstagramUrl(String instagramUrl) { this.instagramUrl = instagramUrl; }
-    public boolean isContactEmailEnabled() { return contactEmailEnabled; }
-    public void setContactEmailEnabled(boolean contactEmailEnabled) { this.contactEmailEnabled = contactEmailEnabled; }
-    public String getContactRecipientEmail() { return contactRecipientEmail; }
-    public void setContactRecipientEmail(String contactRecipientEmail) { this.contactRecipientEmail = contactRecipientEmail; }
-    public Instant getUpdatedAt() { return updatedAt; }
-    public UUID getUpdatedBy() { return updatedBy; }
-    public void setUpdatedBy(UUID updatedBy) { this.updatedBy = updatedBy; }
 }

@@ -2,8 +2,8 @@ package com.growthpath.service;
 
 import com.growthpath.domain.entity.SiteSettings;
 import com.growthpath.domain.repository.SiteSettingsRepository;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,13 +14,10 @@ import java.util.Set;
 
 /** Provides the public subset of the site settings for display. */
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class SiteSettingsService {
-    private static final Logger log = LoggerFactory.getLogger(SiteSettingsService.class);
     private final SiteSettingsRepository settings;
-
-    public SiteSettingsService(SiteSettingsRepository settings) {
-        this.settings = settings;
-    }
 
     /** Returns public contact details and safe social links, defaulting to absent values when unconfigured. */
     @Transactional(readOnly = true)

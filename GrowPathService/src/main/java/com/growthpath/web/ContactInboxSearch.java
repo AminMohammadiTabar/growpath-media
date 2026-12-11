@@ -3,6 +3,7 @@ package com.growthpath.web;
 import com.growthpath.domain.entity.ContactMessage;
 import com.growthpath.domain.entity.ContactMessage.ContactStatus;
 import com.growthpath.domain.repository.ContactMessageRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
@@ -12,14 +13,10 @@ import java.util.Locale;
 
 /** Resolves the displayed Persian subject labels to their stored codes for inbox search. */
 @Component
+@RequiredArgsConstructor
 public class ContactInboxSearch {
 
     private final ContactMessageRepository messages;
-
-    /** Creates the inbox search with the persisted message repository. */
-    public ContactInboxSearch(ContactMessageRepository messages) {
-        this.messages = messages;
-    }
 
     /** Searches message fields and Persian subjects with the requested filter and pagination. */
     public Page<ContactMessage> search(ContactStatus status, String query, Pageable pageable) {

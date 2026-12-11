@@ -1,5 +1,9 @@
 package com.growthpath.domain.entity;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
@@ -10,6 +14,8 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "contact_messages")
+@Getter
+@Setter
 public class ContactMessage {
 
     /** سقف یادداشت داخلی مطابق UI فعلی. */
@@ -17,6 +23,7 @@ public class ContactMessage {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE)
     private Long id;
 
     @Column(name = "full_name", nullable = false, length = 100)
@@ -43,9 +50,11 @@ public class ContactMessage {
     private String adminNote;
 
     @Column(name = "created_at", nullable = false, updatable = false)
+    @Setter(AccessLevel.NONE)
     private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
+    @Setter(AccessLevel.NONE)
     private Instant updatedAt;
 
     /** شناسه مدیر آخرین تغییردهنده از Auth. */
@@ -68,21 +77,6 @@ public class ContactMessage {
         NEW, IN_PROGRESS, RESOLVED
     }
 
-    public Long getId() { return id; }
-    public String getFullName() { return fullName; }
-    public void setFullName(String fullName) { this.fullName = fullName; }
-    public String getPhoneNumber() { return phoneNumber; }
-    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-    public String getSubjectCode() { return subjectCode; }
-    public void setSubjectCode(String subjectCode) { this.subjectCode = subjectCode; }
-    public String getBody() { return body; }
-    public void setBody(String body) { this.body = body; }
-    public ContactStatus getStatus() { return status; }
-    public void setStatus(ContactStatus status) { this.status = status; }
-    public String getAdminNote() { return adminNote; }
-
     /** @throws IllegalArgumentException اگر یادداشت از سقف ۱۰۰۰ نویسه بیشتر باشد */
     public void setAdminNote(String adminNote) {
         if (adminNote != null && adminNote.length() > ADMIN_NOTE_MAX_LENGTH) {
@@ -90,9 +84,4 @@ public class ContactMessage {
         }
         this.adminNote = adminNote;
     }
-
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
-    public UUID getUpdatedBy() { return updatedBy; }
-    public void setUpdatedBy(UUID updatedBy) { this.updatedBy = updatedBy; }
 }

@@ -3,8 +3,8 @@ package com.growthpath.service;
 import com.growthpath.domain.entity.ContactMessage;
 import com.growthpath.domain.repository.ContactMessageRepository;
 import com.growthpath.web.ConsultationType;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,6 +12,8 @@ import java.util.regex.Pattern;
 
 /** Validates and stores messages from the public contact form. */
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class ContactService {
     public static final int MAX_NAME_LENGTH = 100;
     public static final int MAX_PHONE_INPUT_LENGTH = 40;
@@ -19,16 +21,11 @@ public class ContactService {
     public static final int MAX_MESSAGE_LENGTH = 3000;
     public static final String OTHER_SUBJECT = "سایر موارد";
 
-    private static final Logger log = LoggerFactory.getLogger(ContactService.class);
     private static final Pattern PHONE = Pattern.compile("\\+?[0-9]{7,15}");
     private static final Pattern EMAIL = Pattern.compile(
             "[A-Za-z0-9.!#$%&'*+/=?^_{|}~-]+@[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
                     + "([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*");
     private final ContactMessageRepository messages;
-
-    public ContactService(ContactMessageRepository messages) {
-        this.messages = messages;
-    }
 
     /** Stores a validated message as NEW. Validation errors contain only a field and public error text. */
     @Transactional

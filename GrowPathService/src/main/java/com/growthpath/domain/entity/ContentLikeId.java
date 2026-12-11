@@ -1,5 +1,7 @@
 package com.growthpath.domain.entity;
 
+import lombok.Getter;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.io.Serializable;
@@ -8,6 +10,7 @@ import java.util.UUID;
 
 /** کلید مرکب {@code (content_id, user_id)}؛ تضمین حداکثر یک لایک برای هر کاربر و محتوا. */
 @Embeddable
+@Getter
 public class ContentLikeId implements Serializable {
 
     @Column(name = "content_id", nullable = false)
@@ -24,9 +27,6 @@ public class ContentLikeId implements Serializable {
         this.contentId = contentId;
         this.userId = userId;
     }
-
-    public Long getContentId() { return contentId; }
-    public UUID getUserId() { return userId; }
 
     @Override
     public boolean equals(Object o) {

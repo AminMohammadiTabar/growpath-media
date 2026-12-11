@@ -4,8 +4,8 @@ import com.growthpath.domain.entity.Content;
 import com.growthpath.domain.entity.Content.ContentStatus;
 import com.growthpath.domain.entity.Content.ContentType;
 import com.growthpath.domain.repository.ContentRepository;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,13 +13,10 @@ import java.util.List;
 
 /** Reads summaries of published content for public pages. */
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class ContentService {
-    private static final Logger log = LoggerFactory.getLogger(ContentService.class);
     private final ContentRepository contents;
-
-    public ContentService(ContentRepository contents) {
-        this.contents = contents;
-    }
 
     /** Picks the latest published article or news item and video for the existing home cards. */
     @Transactional(readOnly = true)

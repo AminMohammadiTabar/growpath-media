@@ -1,5 +1,7 @@
 package com.growthpath.domain.entity;
 
+import lombok.Getter;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.io.Serializable;
@@ -8,6 +10,7 @@ import java.util.Objects;
 
 /** کلید مرکب {@code (content_id, view_date)}؛ یک ردیف برای هر محتوا در هر روز. */
 @Embeddable
+@Getter
 public class ContentDailyViewId implements Serializable {
 
     @Column(name = "content_id", nullable = false)
@@ -24,9 +27,6 @@ public class ContentDailyViewId implements Serializable {
         this.contentId = contentId;
         this.viewDate = viewDate;
     }
-
-    public Long getContentId() { return contentId; }
-    public LocalDate getViewDate() { return viewDate; }
 
     @Override
     public boolean equals(Object o) {

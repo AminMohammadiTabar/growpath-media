@@ -4,6 +4,8 @@ Independent Java 25 / Spring Boot 4.2.0 Maven application. Spring MVC and Mustac
 
 On the data-model branch, create a dedicated PostgreSQL database. The default connection is `jdbc:postgresql://127.0.0.1:5432/growthpath` with user `growthpath`. Set the password through `SPRING_DATASOURCE_PASSWORD` and override the URL or user through `SPRING_DATASOURCE_URL` and `SPRING_DATASOURCE_USERNAME` as needed. Flyway applies the schema on startup. Use a separate database for the test suite. See the [database setup guide](../docs/testing.md#growpath-postgresql).
 
+The Maven build runs Lombok 1.18.48 as an annotation processor. Reimport the Maven project with JDK 25 if the IDE does not resolve generated accessors or constructors. Lombok is excluded from the executable JAR.
+
 Run from this directory with JDK 25 and Maven:
 
 ```bash

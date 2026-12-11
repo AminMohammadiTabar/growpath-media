@@ -1,5 +1,8 @@
 package com.growthpath.domain.entity;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.persistence.*;
 import java.time.Instant;
 
@@ -9,6 +12,7 @@ import java.time.Instant;
  */
 @Entity
 @Table(name = "categories")
+@Getter
 public class Category {
 
     @Id
@@ -17,6 +21,7 @@ public class Category {
 
     /** نام یکتا پس از trim فاصله‌ها؛ الزامی است. */
     @Column(nullable = false, unique = true, length = 100)
+    @Setter
     private String name;
 
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -26,9 +31,4 @@ public class Category {
     void onPersist() {
         this.createdAt = Instant.now();
     }
-
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public Instant getCreatedAt() { return createdAt; }
 }

@@ -1,5 +1,9 @@
 package com.growthpath.domain.entity;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.HashSet;
@@ -12,10 +16,13 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "contents")
+@Getter
+@Setter
 public class Content {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -67,9 +74,11 @@ public class Content {
     private Instant publishedAt;
 
     @Column(name = "created_at", nullable = false, updatable = false)
+    @Setter(AccessLevel.NONE)
     private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
+    @Setter(AccessLevel.NONE)
     private Instant updatedAt;
 
     /** شناسه کاربر ایجادکننده از Auth */
@@ -106,41 +115,4 @@ public class Content {
     public enum ContentStatus {
         DRAFT, PUBLISHED, ARCHIVED
     }
-
-    // Getters and setters
-    public Long getId() { return id; }
-    public Category getCategory() { return category; }
-    public void setCategory(Category category) { this.category = category; }
-    public ContentType getContentType() { return contentType; }
-    public void setContentType(ContentType contentType) { this.contentType = contentType; }
-    public ContentStatus getStatus() { return status; }
-    public void setStatus(ContentStatus status) { this.status = status; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getSlug() { return slug; }
-    public void setSlug(String slug) { this.slug = slug; }
-    public String getSummary() { return summary; }
-    public void setSummary(String summary) { this.summary = summary; }
-    public String getBody() { return body; }
-    public void setBody(String body) { this.body = body; }
-    public String getSeoTitle() { return seoTitle; }
-    public void setSeoTitle(String seoTitle) { this.seoTitle = seoTitle; }
-    public String getSeoDescription() { return seoDescription; }
-    public void setSeoDescription(String seoDescription) { this.seoDescription = seoDescription; }
-    public UUID getCoverDocumentId() { return coverDocumentId; }
-    public void setCoverDocumentId(UUID coverDocumentId) { this.coverDocumentId = coverDocumentId; }
-    public UUID getVideoDocumentId() { return videoDocumentId; }
-    public void setVideoDocumentId(UUID videoDocumentId) { this.videoDocumentId = videoDocumentId; }
-    public Integer getDurationSeconds() { return durationSeconds; }
-    public void setDurationSeconds(Integer durationSeconds) { this.durationSeconds = durationSeconds; }
-    public Instant getPublishedAt() { return publishedAt; }
-    public void setPublishedAt(Instant publishedAt) { this.publishedAt = publishedAt; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
-    public UUID getCreatedBy() { return createdBy; }
-    public void setCreatedBy(UUID createdBy) { this.createdBy = createdBy; }
-    public UUID getUpdatedBy() { return updatedBy; }
-    public void setUpdatedBy(UUID updatedBy) { this.updatedBy = updatedBy; }
-    public Set<Tag> getTags() { return tags; }
-    public void setTags(Set<Tag> tags) { this.tags = tags; }
 }

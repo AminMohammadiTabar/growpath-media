@@ -1,5 +1,7 @@
 package com.growthpath.domain.entity;
 
+import lombok.Getter;
+
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
@@ -10,6 +12,7 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "content_likes")
+@Getter
 public class ContentLike {
 
     @EmbeddedId
@@ -30,7 +33,4 @@ public class ContentLike {
     void onPersist() {
         this.createdAt = Instant.now();
     }
-
-    public ContentLikeId getId() { return id; }
-    public Instant getCreatedAt() { return createdAt; }
 }

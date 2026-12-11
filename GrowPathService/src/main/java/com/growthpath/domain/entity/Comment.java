@@ -1,5 +1,8 @@
 package com.growthpath.domain.entity;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
@@ -10,6 +13,7 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "comments")
+@Getter
 public class Comment {
 
     @Id
@@ -18,13 +22,16 @@ public class Comment {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "content_id", nullable = false)
+    @Setter
     private Content content;
 
     /** شناسه کاربر نویسنده از Auth؛ کاربر در دیتابیس Growth Path ذخیره نمی‌شود. */
     @Column(name = "author_user_id", nullable = false)
+    @Setter
     private UUID authorUserId;
 
     @Column(nullable = false, columnDefinition = "TEXT")
+    @Setter
     private String body;
 
     @Enumerated(EnumType.STRING)
@@ -66,16 +73,4 @@ public class Comment {
         this.moderatedBy = moderator;
         this.moderatedAt = Instant.now();
     }
-
-    public Long getId() { return id; }
-    public Content getContent() { return content; }
-    public void setContent(Content content) { this.content = content; }
-    public UUID getAuthorUserId() { return authorUserId; }
-    public void setAuthorUserId(UUID authorUserId) { this.authorUserId = authorUserId; }
-    public String getBody() { return body; }
-    public void setBody(String body) { this.body = body; }
-    public CommentStatus getStatus() { return status; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getModeratedAt() { return moderatedAt; }
-    public UUID getModeratedBy() { return moderatedBy; }
 }

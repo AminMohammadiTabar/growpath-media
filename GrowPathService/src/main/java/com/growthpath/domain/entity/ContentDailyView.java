@@ -1,5 +1,7 @@
 package com.growthpath.domain.entity;
 
+import lombok.Getter;
+
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -9,6 +11,7 @@ import java.time.LocalDate;
  */
 @Entity
 @Table(name = "content_daily_views")
+@Getter
 public class ContentDailyView {
 
     @EmbeddedId
@@ -29,7 +32,4 @@ public class ContentDailyView {
         this.id = new ContentDailyViewId(contentId, viewDate);
         this.viewCount = viewCount;
     }
-
-    public ContentDailyViewId getId() { return id; }
-    public long getViewCount() { return viewCount; }
 }

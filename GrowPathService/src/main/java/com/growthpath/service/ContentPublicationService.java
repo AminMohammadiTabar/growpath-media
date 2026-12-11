@@ -3,6 +3,7 @@ package com.growthpath.service;
 import com.growthpath.domain.entity.Content.ContentStatus;
 import com.growthpath.domain.entity.Content.ContentType;
 import com.growthpath.domain.repository.ContentRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,16 +13,11 @@ import java.util.UUID;
 
 /** Publishes persisted content after the required media checks. */
 @Service
+@RequiredArgsConstructor
 public class ContentPublicationService {
 
     private final ContentRepository contents;
     private final DmsVideoPublicationCheck videos;
-
-    /** Creates the publication service with the repository and the DMS metadata check. */
-    public ContentPublicationService(ContentRepository contents, DmsVideoPublicationCheck videos) {
-        this.contents = contents;
-        this.videos = videos;
-    }
 
     /**
      * Publishes saved content for an already authorized actor and preserves its first publication date.
