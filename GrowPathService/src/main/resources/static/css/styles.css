@@ -241,6 +241,9 @@ h1 { margin: 19px 0 16px; font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.
 .article-details[open] summary span { transform: rotate(45deg); }
 .article-details > div { padding-top: 8px; color: #68708b; font-size: .77rem; line-height: 2.1; }
 .article-details > div p { margin: 0 0 9px; }
+.article-details .article-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-pagination { margin-top: 1.5rem; }
+.search-field #clear-article-search { display: grid; place-items: center; min-width: 32px; min-height: 32px; font-weight: 700; }
 .news-card-art { min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: var(--ink); background: linear-gradient(135deg,#f8eaff,#e8f6ff 48%,#f0f9e9 78%,#fff0e6); }
 .news-card-art span { font-size: 3.2rem; }.news-card-art b { font-size: 1.1rem; }.news-card-art small { color: var(--muted); font-size: .76rem; }
 .empty-state { padding: 25px; border: 1px dashed #d9c9ee; border-radius: 17px; color: var(--muted); background: #fff; text-align: center; font-size: .86rem; }

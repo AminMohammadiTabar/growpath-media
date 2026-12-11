@@ -43,7 +43,7 @@
 | خانه `/` | ArticleService, VideoService, ConsultationType, SiteSettingsService | معرفی مجموعه، آخرین مطالب منتشرشده، ویدئوهای منتخب، خدمات فعال، لینک تماس و شبکه‌های اجتماعی |
 | خدمات `/services` | ConsultationType, SiteSettingsService | فهرست ثابت و جزئیات، لینک ارسال پیام با موضوع خدمت |
 | تماس `/contact` | SiteSettingsService, ConsultationType, ContactService, UserService (اختیاری) | اطلاعات تماس، فهرست خدمات، اعتبارسنجی و ثبت پیام، نتیجه ثبت؛ پر کردن اطلاعات حساب در صورت ورود و نیاز |
-| اخبار و مقالات `/articles` | ArticleService, CategoryService, TagService (اختیاری), InteractionService, MediaService | جست‌وجو، فیلتر، صفحه‌بندی محتواهای منتشرشده، تصویر شاخص، شمارنده‌ها |
+| اخبار و مقالات `/articles` | `ContentService.getPublishedArticles()` و `SiteSettingsService.getPublicSettings()` | نمایش خبر و مقاله منتشرشده، جست‌وجوی عنوان و خلاصه، دسته و صفحه‌بندی. کاور فعلاً ثابت است. |
 | بلاگ چندرسانه‌ای `/media` | VideoService, CategoryService, InteractionService, MediaService | گالری ویدئوها، فیلتر، کاور، شمارنده‌ها و لینک مشاهده |
 
 ### صفحات وابسته عمومی و هویت

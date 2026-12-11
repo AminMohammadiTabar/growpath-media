@@ -14,3 +14,5 @@ mvn clean verify
 ```
 
 The prototype listens on `http://localhost:8080` for local review. Flyway V2 aligns field limits and publication constraints with the forms. The backend publication service can verify MP4 metadata through DMS when a scoped client is configured. Connecting the prototype controllers to persistence and Auth remains pending. See the [workspace README](../README.md), [testing guide](../docs/testing.md) and [DMS configuration](../docs/external-services.md#growthpath-dms-publication). Run shared Python regression tests from the workspace root.
+
+See the [Java package layout](../docs/architecture.md) for the controller, request and response DTO, service, repository, configuration, and client packages.

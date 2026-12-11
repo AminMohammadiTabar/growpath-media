@@ -1,4 +1,4 @@
-{{! Public sample magazine with client-side filtering and expandable article text. }}
+{{! Public magazine with server-side filters and escaped inline article text. }}
 {{>partials/head}}
 <body>
 {{>partials/header}}
@@ -9,67 +9,33 @@
       <div class="page-hero-image"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان شاد در حال مطالعه و یادگیری"><div class="rainbow-corner" aria-hidden="true"></div></div>
     </div></section>
 
-    {{! Client-side search controls. }}
+    {{! GET search preserves the category and starts from the first results page. }}
     <section class="section magazine-intro"><div class="container magazine-intro-grid">
       <div><span class="section-kicker">مجله مسیر رشد</span><h2>یادگیری از دل <span class="text-gradient">پرسش‌های روزمره</span></h2><p>در این بخش، مقاله‌ها و خبرهای مجموعه را دنبال کنید. محتواها برای آگاهی‌بخشی عمومی تهیه شده‌اند و جایگزین ارزیابی یا مشاوره تخصصی فردی نیستند.</p></div>
-      <div class="magazine-search"><label for="article-search">جست‌وجو در مطالب</label><div class="search-field"><span aria-hidden="true">⌕</span><input id="article-search" type="search" placeholder="مثلاً تمرکز، خواب، فرزندپروری..." autocomplete="off"><button type="button" id="clear-article-search" aria-label="پاک کردن جست‌وجو">×</button></div><small id="article-count" aria-live="polite">۶ مطلب</small></div>
+      <form class="magazine-search" method="get" action="/articles#articles-list"><label for="article-search">جست‌وجو در مطالب</label>{{#categoryId}}<input type="hidden" name="category" value="{{.}}">{{/categoryId}}<div class="search-field"><input id="article-search" name="q" type="search" value="{{query}}" maxlength="120" placeholder="مثلاً تمرکز، خواب، فرزندپروری..." autocomplete="off"><button type="submit" aria-label="جست‌وجو" data-tooltip="جست‌وجو">⌕</button><a id="clear-article-search" href="{{clearSearchUrl}}" aria-label="پاک کردن جست‌وجو" data-tooltip="پاک کردن جست‌وجو">×</a></div><small id="article-count" aria-live="polite">{{articleTotal}} مطلب</small></form>
     </div></section>
 
-    {{! Category controls, sample articles and inline details. }}
+    {{! Category links and inline details for the visible results. }}
     <section class="section section-tint" id="articles-list"><div class="container">
       <div class="section-heading"><span class="section-kicker">مطالب تازه و منتخب</span><h2>از کجا <span class="text-gradient">شروع کنیم؟</span></h2><p>موضوع مورد علاقه‌تان را انتخاب کنید یا در میان نوشته‌ها جست‌وجو کنید.</p></div>
       <div class="filter-row" role="group" aria-label="فیلتر دسته‌بندی مقاله‌ها">
-        <button class="filter-chip is-active" type="button" data-article-filter="all" aria-pressed="true">همه مطالب</button>
-        <button class="filter-chip" type="button" data-article-filter="parenting" aria-pressed="false">تربیت و فرزندپروری</button>
-        <button class="filter-chip" type="button" data-article-filter="learning" aria-pressed="false">یادگیری و تحصیل</button>
-        <button class="filter-chip" type="button" data-article-filter="child" aria-pressed="false">رشد کودک</button>
-        <button class="filter-chip" type="button" data-article-filter="news" aria-pressed="false">خبرهای مجموعه</button>
+        <a class="filter-chip{{#allCategories}} is-active{{/allCategories}}" href="{{allCategoriesUrl}}"{{#allCategories}} aria-current="true"{{/allCategories}}>همه مطالب</a>
+        {{#articleCategories}}<a class="filter-chip{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>{{/articleCategories}}
       </div>
-
       <div class="article-grid" id="article-grid">
-        <article class="article-card article-featured" data-article-card data-category="parenting" data-search="ارتباط موثر والد کودک شنیدن همدلی گفت و گو فرزندپروری">
-          <a class="article-image" href="#article-communication" aria-label="رفتن به مقاله ارتباط مؤثر با کودک"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="والدین و کودک در گفت‌وگو با مشاور"><span class="article-image-label">ویژه والدین</span></a>
-          <div class="article-content"><div class="article-meta"><span>تربیت و فرزندپروری</span><span>۶ دقیقه مطالعه</span></div><h3>چطور ارتباطی امن و مؤثر با کودکمان بسازیم؟</h3><p>شنیدن فعال، همدلی و گفت‌وگوی متناسب با سن کودک می‌تواند رابطه والد و فرزند را عمیق‌تر کند.</p>
-            <details class="article-details" id="article-communication"><summary>ادامه مقاله <span>＋</span></summary><div><p>برای شروع، زمانی کوتاه و بدون حواس‌پرتی به گفت‌وگو اختصاص دهید. هنگام صحبت کودک، به حرفش گوش کنید و احساس او را نام‌گذاری کنید؛ حتی اگر با رفتارش موافق نیستید. جمله‌هایی مانند «می‌فهمم ناراحتی» به کودک کمک می‌کند احساس کند دیده و شنیده می‌شود.</p><p>به‌جای پرسش‌های پیاپی یا نصیحت فوری، سؤال‌های باز بپرسید: «دوست داری درباره‌اش بیشتر بگی؟» و برای پاسخ‌دادن به او فرصت بدهید. ارتباط امن با تکرار همین لحظه‌های کوچک ساخته می‌شود.</p></div></details>
+        {{#articles}}<article class="article-card{{#news}} article-news-card{{/news}}" data-article-card>
+          {{#news}}<div class="news-card-art"><span aria-hidden="true">🌈</span><b>خبرهای مسیر رشد</b><small>رویدادها و اطلاعیه‌ها</small></div>{{/news}}
+          {{^news}}<a class="article-image" href="#article-{{id}}" aria-label="{{title}}"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt=""></a>{{/news}}
+          <div class="article-content"><div class="article-meta"><span>{{category}}</span><span>{{#news}}خبر{{/news}}{{^news}}مقاله{{/news}}</span></div><h3>{{title}}</h3>{{#summary}}<p>{{.}}</p>{{/summary}}
+            <details class="article-details" id="article-{{id}}"><summary>ادامه مطلب <span>＋</span></summary><div>{{#body}}<p class="article-body">{{.}}</p>{{/body}}{{^body}}<p>متن کامل در دسترس نیست.</p>{{/body}}</div></details>
           </div>
-        </article>
-
-        <article class="article-card" data-article-card data-category="learning" data-search="تمرکز دانش آموز مطالعه خانه برنامه ریزی تکلیف حواس پرتی">
-          <a class="article-image" href="#article-focus" aria-label="رفتن به مقاله افزایش تمرکز"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان در حال مطالعه در کتابخانه"></a>
-          <div class="article-content"><div class="article-meta"><span>یادگیری و تحصیل</span><span>۵ دقیقه مطالعه</span></div><h3>چند راه ساده برای بهتر شدن تمرکز هنگام مطالعه</h3><p>محیط مناسب، زمان‌بندی کوتاه و استراحت‌های منظم، شروع مطالعه را آسان‌تر می‌کنند.</p>
-            <details class="article-details" id="article-focus"><summary>ادامه مقاله <span>＋</span></summary><div><p>یک فضای نسبتاً ثابت و خلوت برای مطالعه در نظر بگیرید و وسایل غیرضروری را از روی میز بردارید. کارهای بزرگ را به بخش‌های کوتاه و مشخص تقسیم کنید؛ برای مثال ۲۰ دقیقه مطالعه و سپس چند دقیقه استراحت.</p><p>برنامه را با سن، توان و شرایط دانش‌آموز هماهنگ کنید. تمرکز یک مهارت قابل تمرین است و مقایسه کودک با دیگران معمولاً کمکی به آن نمی‌کند.</p></div></details>
-          </div>
-        </article>
-
-        <article class="article-card" data-article-card data-category="child" data-search="احساسات کودک خشم ناراحتی تنظیم هیجان آرامش">
-          <a class="article-image" href="#article-emotions" aria-label="رفتن به مقاله شناخت احساسات کودک"><img width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" src="/images/hero-kids.webp" alt="کودکان شاد در حال بازی"></a>
-          <div class="article-content"><div class="article-meta"><span>رشد کودک</span><span>۴ دقیقه مطالعه</span></div><h3>به کودک کمک کنیم احساساتش را بشناسد</h3><p>نام‌گذاری احساسات و پذیرفتن آن‌ها، اولین قدم برای یادگیری مدیریت هیجان است.</p>
-            <details class="article-details" id="article-emotions"><summary>ادامه مقاله <span>＋</span></summary><div><p>در موقعیت‌های روزمره، احساس کودک را با کلمات ساده توصیف کنید: «به نظر میاد از این اتفاق عصبانی شدی». این کار به او کمک می‌کند تجربه درونی خود را بهتر بشناسد.</p><p>احساس را بپذیرید، اما برای رفتار مرز روشن بگذارید؛ مثلاً «عصبانی بودن اشکالی نداره، اما زدن دیگران قابل قبول نیست». سپس یک راه امن برای آرام‌شدن پیشنهاد کنید.</p></div></details>
-          </div>
-        </article>
-
-        <article class="article-card" data-article-card data-category="parenting" data-search="تشویق موثر کودک رفتار مثبت تلاش فرزندپروری">
-          <a class="article-image" href="#article-praise" aria-label="رفتن به مقاله تشویق مؤثر"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="خانواده در جلسه مشاوره"></a>
-          <div class="article-content"><div class="article-meta"><span>تربیت و فرزندپروری</span><span>۴ دقیقه مطالعه</span></div><h3>تشویق مؤثر؛ توجه به تلاش، نه فقط نتیجه</h3><p>وقتی تلاش و پشتکار کودک را می‌بینیم، به رشد انگیزه درونی او کمک می‌کنیم.</p>
-            <details class="article-details" id="article-praise"><summary>ادامه مقاله <span>＋</span></summary><div><p>به‌جای تعریف‌های کلی، رفتار مشخص را بازگو کنید: «دیدم برای حل این مسئله چند بار تلاش کردی». این نوع بازخورد به کودک نشان می‌دهد چه کاری ارزشمند بوده است.</p><p>تشویق را صادقانه و متناسب با موقعیت بیان کنید و اجازه دهید کودک از پیشرفت خودش احساس رضایت کند.</p></div></details>
-          </div>
-        </article>
-
-        <article class="article-card" data-article-card data-category="learning" data-search="عادت مطالعه برنامه ریزی تکالیف مدرسه یادگیری">
-          <a class="article-image" href="#article-routine" aria-label="رفتن به مقاله عادت مطالعه"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دو دانش‌آموز در حال انجام تکالیف"></a>
-          <div class="article-content"><div class="article-meta"><span>یادگیری و تحصیل</span><span>۵ دقیقه مطالعه</span></div><h3>چطور یک عادت مطالعه واقع‌بینانه بسازیم؟</h3><p>برنامه‌ای کوچک و قابل تداوم، معمولاً از برنامه‌ای سنگین و دشوار مؤثرتر است.</p>
-            <details class="article-details" id="article-routine"><summary>ادامه مقاله <span>＋</span></summary><div><p>با یک زمان ثابت و کوتاه شروع کنید و در برنامه، زمان بازی و استراحت را هم در نظر بگیرید. بهتر است دانش‌آموز در تعیین ترتیب درس‌ها و هدف روزانه مشارکت داشته باشد.</p><p>اگر برنامه چند روز اجرا نشد، آن را ساده‌تر کنید؛ هدف ساختن عادت است، نه کامل‌بودن هر روز.</p></div></details>
-          </div>
-        </article>
-
-        <article class="article-card article-news-card" data-article-card data-category="news" data-search="خبرهای مسیر رشد کارگاه رویداد اطلاعیه برنامه مجموعه">
-          <div class="news-card-art"><span aria-hidden="true">🌈</span><b>خبرهای مسیر رشد</b><small>رویدادها و اطلاعیه‌ها</small></div>
-          <div class="article-content"><div class="article-meta"><span>اخبار مجموعه</span><span>بخش اطلاع‌رسانی</span></div><h3>خبرها و برنامه‌های تازه مجموعه</h3><p>اطلاعیه‌های کارگاه‌ها، برنامه‌های آموزشی و رویدادهای مسیر رشد از این بخش در دسترس خانواده‌ها قرار می‌گیرد.</p>
-            <details class="article-details"><summary>درباره این بخش <span>＋</span></summary><div><p>این کارت یک جایگاه آماده برای انتشار خبرهای واقعی مجموعه است. پس از تعیین برنامه‌ها و رویدادها، عنوان، تاریخ و توضیحات هر خبر را در همین بخش به‌روزرسانی کنید.</p></div></details>
-          </div>
-        </article>
+        </article>{{/articles}}
       </div>
-      <p class="empty-state" id="article-empty" hidden>مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری را جست‌وجو کنید.</p>
+      {{^articles}}<p class="empty-state" id="article-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری را جست‌وجو کنید.</p>{{/articles}}
+      <nav class="filter-row article-pagination" aria-label="صفحه‌بندی مطالب">
+        {{#previousArticlesUrl}}<a class="filter-chip" href="{{.}}" rel="prev">صفحه قبل</a>{{/previousArticlesUrl}}
+        {{#nextArticlesUrl}}<a class="filter-chip" href="{{.}}" rel="next">صفحه بعد</a>{{/nextArticlesUrl}}
+      </nav>
     </div></section>
 
     <section class="container cta-banner"><div class="cta-rainbow" aria-hidden="true"></div><div><span class="section-kicker">مطالعه، گفت‌وگو، رشد</span><h2>اگر درباره شرایط فرزندتان پرسشی دارید، می‌توانیم با هم گفت‌وگو کنیم.</h2></div><a class="btn btn-primary" href="/contact#contact-form">ارتباط با ما <span>←</span></a><span class="cta-cloud cloud-a" aria-hidden="true">☁</span><span class="cta-cloud cloud-b" aria-hidden="true">☁</span></section>

@@ -65,3 +65,18 @@ The later backend may introduce a small `SiteSettingsService` only after definin
 ## ساختار مصوب GrowPathMedia
 
 ریشه فقط Workspace و مستندات و تست‌های مشترک است؛ سه پروژه Maven مستقل و هم‌سطح `Auth/`، `DMS/` و `GrowPathService/` هرکدام سورس، POM و تست Java خود را دارند. هیچ POM تجمیعی یا وابستگی Java بین پروژه‌ها اضافه نشده است. نام package و artifactId و قرارداد HTTP موجود ثابت‌اند.
+
+## ساختار پکیج GrowPathService
+
+| پکیج | مسئولیت |
+| --- | --- |
+| `controller` و `controller.admin` | مسیرهای عمومی و مدیریت، نگاشت ورودی HTTP و آماده‌سازی مدل Mustache |
+| `dto.request` و `dto.response` | داده درخواست و نتیجه سرویس یا پاسخ قرارداد DMS در فایل‌های مستقل |
+| `service` | منطق موارد کاربرد، اعتبارسنجی تماس، جست‌وجو و انتشار |
+| `repository` | کوئری و دسترسی به داده از طریق Spring Data |
+| `domain.entity` و `domain.type` | مدل‌های JPA و انواع مشترک دامنه، از جمله فهرست ثابت خدمات |
+| `config` | تنظیمات متصل به محیط، از جمله `DmsProperties` |
+| `client.dms` | فراخوانی HTTP قرارداد متادیتای DMS |
+| `exception` | خطاهای کاربردی که مرز وب آن‌ها را به پاسخ مناسب تبدیل می‌کند |
+
+کنترلر به سرویس فراخوان می‌زند و سرویس با Repository یا کلاینت بیرونی کار می‌کند. مدل دامنه و سرویس به کنترلر وابسته نیستند. رکوردهای خصوصی داده آزمایشی داخل کنترلر مدیریت و projectionهای داخلی داخل Repository می‌مانند. این ساختار مسیرهای HTTP و مهاجرت‌های دیتابیس را حفظ می‌کند.

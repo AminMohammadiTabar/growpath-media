@@ -1,13 +1,18 @@
 package com.growthpath.service;
 
+import com.growthpath.dto.response.PublicSiteSettings;
+
 import com.growthpath.domain.entity.SiteSettings;
-import com.growthpath.domain.repository.SiteSettingsRepository;
+import com.growthpath.repository.SiteSettingsRepository;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
 
+
 import static org.assertj.core.api.Assertions.assertThat;
+
 import static org.mockito.Mockito.mock;
+
 import static org.mockito.Mockito.when;
 
 class SiteSettingsServiceTest {
@@ -26,7 +31,7 @@ class SiteSettingsServiceTest {
         site.setContactRecipientEmail("private@example.invalid");
         when(repository.findById(SiteSettings.SINGLETON_ID)).thenReturn(Optional.of(site));
 
-        assertThat(service.getPublicSettings()).isEqualTo(new SiteSettingsService.PublicSiteSettings("02112345678",
+        assertThat(service.getPublicSettings()).isEqualTo(new PublicSiteSettings("02112345678",
                 "info@example.invalid", "تهران", "https://wa.me/123", "https://t.me/growthpath",
                 "https://www.instagram.com/growthpath"));
     }
@@ -40,12 +45,12 @@ class SiteSettingsServiceTest {
         when(repository.findById(SiteSettings.SINGLETON_ID)).thenReturn(Optional.of(site));
 
         assertThat(service.getPublicSettings())
-                .isEqualTo(new SiteSettingsService.PublicSiteSettings(null, null, null, null, null, null));
+                .isEqualTo(new PublicSiteSettings(null, null, null, null, null, null));
     }
 
     @Test
     void returnsAbsentSettingsWhenTheSingletonRowIsMissing() {
         assertThat(service.getPublicSettings())
-                .isEqualTo(new SiteSettingsService.PublicSiteSettings(null, null, null, null, null, null));
+                .isEqualTo(new PublicSiteSettings(null, null, null, null, null, null));
     }
 }

@@ -43,14 +43,20 @@ def render(name,model):
 # Generate sample view models; Java unit/HTTP integration tests cover the actual controllers.
 public={'/':'home','/services':'services','/articles':'articles','/media':'media','/contact':'contact'}
 # Read the fixed service catalogue from its Java enum so offline fixtures track labels and anchors.
-service_source=(root/'src/main/java/com/growthpath/web/ConsultationType.java').read_text()
+service_source=(root/'src/main/java/com/growthpath/domain/type/ConsultationType.java').read_text()
 service_types=[]
 for m in re.finditer(r'^\s*[A-Z_]+\("([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"\)',service_source,re.M):
     anchor,label,color,icon,summary,description=m.groups()
     service_types.append(dict(anchor=anchor,label=label,color=color,icon=icon,summary=summary,description=description,contactUrl='/contact?subject='+label.replace(' ','%20')+'#contact-form'))
 assert len(service_types)==6
 pages={path:render('pages/'+name,dict(pageTitle=name,metaDescription='Test',serviceTypes=service_types,**{f'is{k.title()}':k==name for k in public.values()})) for path,name in public.items()}
-source=(root/'src/main/java/com/growthpath/web/AdminDashboardController.java').read_text()
+article_fixture = dict(pageTitle='articles', metaDescription='Test', isArticles=True, query='',
+                       articleTotal=1, allCategories=True, allCategoriesUrl='/articles#articles-list',
+                       clearSearchUrl='/articles#articles-list',
+                       articleCategories=[dict(label='یادگیری', url='/articles?category=2#articles-list')],
+                       articles=[dict(id=1, title='عنوان نمونه', category='یادگیری', summary='خلاصه', body='متن نمونه')])
+pages['/articles']=render('pages/articles', article_fixture)
+source=(root/'src/main/java/com/growthpath/controller/admin/AdminDashboardController.java').read_text()
 model=dict(pageTitle='داشبورد',heading='داشبورد مدیریتی',adminName='مدیر سایت',dashboardActive=True,commentTotal='۱۳۶')
 for key,method,fields in [('metrics','metric',['label','value','icon','color','detail']),('activities','activity',['title','detail','time','icon','color']),('messages','recent',['name','subject','time','status','state']),('comments','recent',['name','subject','time','status','state'])]:
     block=re.search(r'model.addAttribute\("'+key+r'", List.of\((.*?)\)\);',source,re.S).group(1)
@@ -61,7 +67,7 @@ for metric in model['metrics']:
     metric['contactMetric'] = metric['icon'] == 'mail'
     metric['userMetric'] = metric['icon'] == 'users'
 pages['/admin/dashboard']=render('admin/dashboard',model)
-source=(root/'src/main/java/com/growthpath/web/AdminArticlesController.java').read_text()
+source=(root/'src/main/java/com/growthpath/controller/admin/AdminArticlesController.java').read_text()
 rows=[]
 for m in re.finditer(r'seed\((\d+),"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)",(\d+),(\d+),(\d+)\)',source):
     i,title,typ,cat,state,date,views,likes,comments=m.groups()
@@ -80,9 +86,9 @@ for item in [blank,*rows]:
         make(f"/admin/articles/{item['id']}/preview",'admin/articles/preview','پیش‌نمایش محتوا',item=item)
 
 # Video fixtures are derived from the new controller's explicit seed and library records.
-video_source=(root/'src/main/java/com/growthpath/web/AdminVideosController.java').read_text()
+video_source=(root/'src/main/java/com/growthpath/controller/admin/AdminVideosController.java').read_text()
 video_library=[]
-catalog_source=(root/'src/main/java/com/growthpath/web/DemoMediaCatalog.java').read_text()
+catalog_source=(root/'src/main/java/com/growthpath/controller/admin/DemoMediaCatalog.java').read_text()
 for m in re.finditer(r'new Asset\("([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", (true|false), (\d+), (\d+)L\)',catalog_source):
     key,name,url,thumb,is_video,seconds,byte_count=m.groups()
     video_library.append(dict(key=key,name=name,url=url,thumb=thumb,kind='video' if is_video=='true' else 'image',seconds=int(seconds),bytes=int(byte_count),kindLabel='ویدئوی آزمایشی' if is_video=='true' else 'تصویر'))
@@ -528,12 +534,15 @@ class BrowserRegressionTest(unittest.TestCase):
         self.assertEqual(dict(method='post',action='/contact',subject=subject,cancelled=False),
                          self.page.evaluate('window.contactSubmit'))
     def test_public_articles(self):
-        """Exercise category and text filters, empty state and expandable content."""
-        self.go('/articles');expect(self.page.locator('[data-article-card]:visible')).to_have_count(6)
-        self.page.locator('[data-article-filter=learning]').click();expect(self.page.locator('[data-article-card]:visible')).to_have_count(2)
-        self.page.locator('#article-search').fill('zz-unmatched');expect(self.page.locator('#article-empty')).to_be_visible()
-        self.page.locator('#clear-article-search').click();expect(self.page.locator('[data-article-card]:visible')).to_have_count(2)
-        self.page.locator('a[href="#article-focus"]').click();expect(self.page.locator('#article-focus')).to_have_attribute('open','')
+        """Check server-bound filter controls and inline article expansion."""
+        self.go('/articles');expect(self.page.locator('[data-article-card]:visible')).to_have_count(1)
+        expect(self.page.locator('form.magazine-search')).to_have_attribute('method','get')
+        expect(self.page.locator('form.magazine-search')).to_have_attribute('action','/articles#articles-list')
+        expect(self.page.locator('#article-search')).to_have_attribute('name','q')
+        expect(self.page.locator('a.filter-chip').filter(has_text='یادگیری')).to_have_attribute('href','/articles?category=2#articles-list')
+        expect(self.page.locator('#clear-article-search')).to_have_attribute('href','/articles#articles-list')
+        self.page.locator('a[href="#article-1"]').click()
+        expect(self.page.locator('#article-1')).to_have_attribute('open','')
     def test_media_gallery(self):
         """Missing video shows its placeholder; Escape closes it and restores focus."""
         self.go('/media');self.page.locator('[data-media-filter=learning]').click()

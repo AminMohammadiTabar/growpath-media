@@ -1,8 +1,10 @@
 package com.growthpath.service;
 
+import com.growthpath.client.dms.DmsVideoPublicationCheck;
+
 import com.growthpath.domain.entity.Content.ContentStatus;
 import com.growthpath.domain.entity.Content.ContentType;
-import com.growthpath.domain.repository.ContentRepository;
+import com.growthpath.repository.ContentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

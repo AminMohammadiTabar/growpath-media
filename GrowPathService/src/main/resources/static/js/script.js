@@ -43,47 +43,6 @@
     }
   }
 
-  // Article search and category filters.
-  const articleCards = Array.from(document.querySelectorAll('[data-article-card]'));
-  const articleSearch = document.querySelector('#article-search');
-  const articleCount = document.querySelector('#article-count');
-  const articleEmpty = document.querySelector('#article-empty');
-  const articleFilterButtons = Array.from(document.querySelectorAll('[data-article-filter]'));
-  let activeArticleCategory = 'all';
-
-  const filterArticles = () => {
-    if (!articleCards.length) return;
-    const query = (articleSearch?.value || '').trim().toLocaleLowerCase('fa');
-    let visible = 0;
-    articleCards.forEach((card) => {
-      const categoryMatch = activeArticleCategory === 'all' || card.dataset.category === activeArticleCategory;
-      const textMatch = !query || card.textContent.toLocaleLowerCase('fa').includes(query) || (card.dataset.search || '').toLocaleLowerCase('fa').includes(query);
-      const show = categoryMatch && textMatch;
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-    if (articleCount) articleCount.textContent = `${visible} مطلب`;
-    if (articleEmpty) articleEmpty.hidden = visible !== 0;
-  };
-
-  articleFilterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      activeArticleCategory = button.dataset.articleFilter;
-      articleFilterButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-      filterArticles();
-    });
-  });
-  articleSearch?.addEventListener('input', filterArticles);
-  document.querySelector('#clear-article-search')?.addEventListener('click', () => {
-    if (articleSearch) articleSearch.value = '';
-    filterArticles();
-    articleSearch?.focus();
-  });
-  filterArticles();
   // Clicking a card image or opening a direct fragment expands the corresponding article.
   const openArticleFragment = () => {
     const target = document.getElementById(window.location.hash.slice(1));

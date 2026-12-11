@@ -1,8 +1,11 @@
 package com.growthpath.service;
 
+import com.growthpath.dto.request.ContactMessageRequest;
+import com.growthpath.exception.InvalidContactSubmissionException;
+
 import com.growthpath.domain.entity.ContactMessage;
-import com.growthpath.domain.repository.ContactMessageRepository;
-import com.growthpath.web.ConsultationType;
+import com.growthpath.repository.ContactMessageRepository;
+import com.growthpath.domain.type.ConsultationType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,17 +32,17 @@ public class ContactService {
 
     /** Stores a validated message as NEW. Validation errors contain only a field and public error text. */
     @Transactional
-    public void submit(String name, String phone, String subject, String email, String message) {
+    public void submit(ContactMessageRequest request) {
         ContactMessage entry = new ContactMessage();
-        entry.setFullName(requiredText(name, MAX_NAME_LENGTH, "name", "نام و نام خانوادگی را به‌درستی وارد کنید.", false));
-        entry.setPhoneNumber(normalizePhone(phone));
-        entry.setSubjectCode(subjectCode(subject));
-        String address = email == null ? "" : email.strip();
+        entry.setFullName(requiredText(request.name(), MAX_NAME_LENGTH, "name", "نام و نام خانوادگی را به‌درستی وارد کنید.", false));
+        entry.setPhoneNumber(normalizePhone(request.phone()));
+        entry.setSubjectCode(subjectCode(request.subject()));
+        String address = request.email() == null ? "" : request.email().strip();
         if (!address.isEmpty() && (address.length() > MAX_EMAIL_LENGTH || !EMAIL.matcher(address).matches())) {
             throw invalid("email", "نشانی ایمیل معتبر نیست.");
         }
         entry.setEmail(address.isEmpty() ? null : address);
-        entry.setBody(requiredText(message, MAX_MESSAGE_LENGTH, "message",
+        entry.setBody(requiredText(request.message(), MAX_MESSAGE_LENGTH, "message",
                 "متن پیام الزامی است و حداکثر ۳۰۰۰ نویسه می‌تواند داشته باشد.", true));
         messages.save(entry);
         log.debug("Stored a new public contact message");
@@ -85,23 +88,8 @@ public class ContactService {
         throw invalid("subject", "موضوع پیام را از فهرست انتخاب کنید.");
     }
 
-    private static InvalidSubmission invalid(String field, String message) {
+    private static InvalidContactSubmissionException invalid(String field, String message) {
         log.debug("Rejected public contact form: field={}", field);
-        return new InvalidSubmission(field, message);
-    }
-
-    /** Validation error intended for display by the public form. */
-    public static final class InvalidSubmission extends RuntimeException {
-        private final String field;
-
-        private InvalidSubmission(String field, String message) {
-            super(message);
-            this.field = field;
-        }
-
-        /** Returns the form field associated with this error. */
-        public String field() {
-            return field;
-        }
+        return new InvalidContactSubmissionException(field, message);
     }
 }

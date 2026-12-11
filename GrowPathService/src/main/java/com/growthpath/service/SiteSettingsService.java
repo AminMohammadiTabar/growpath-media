@@ -1,7 +1,9 @@
 package com.growthpath.service;
 
+import com.growthpath.dto.response.PublicSiteSettings;
+
 import com.growthpath.domain.entity.SiteSettings;
-import com.growthpath.domain.repository.SiteSettingsRepository;
+import com.growthpath.repository.SiteSettingsRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -54,8 +56,4 @@ public class SiteSettingsService {
         }
         return null;
     }
-
-    /** Public display values only. Notification settings and DMS references stay server-side. */
-    public record PublicSiteSettings(String phone, String email, String address,
-                                     String whatsappUrl, String telegramUrl, String instagramUrl) {}
 }
