@@ -1,14 +1,21 @@
 package com.growthpath.web;
 
+import com.growthpath.service.ContentService;
+import com.growthpath.service.SiteSettingsService;
 import org.junit.jupiter.api.Test;
 import org.springframework.ui.ExtendedModelMap;
 import java.util.List;
 import java.util.function.Function;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 /** Unit tests for public view selection and the shared navigation contract. */
 class PageControllerTest {
-    private final PageController controller = new PageController();
+    private final ContentService content = mock(ContentService.class);
+    private final SiteSettingsService siteSettings = mock(SiteSettingsService.class);
+    private final PageController controller = new PageController(content, siteSettings);
     private record Page(String view, String flag, Function<ExtendedModelMap, String> handler) {}
 
     @Test
@@ -31,6 +38,33 @@ class PageControllerTest {
                 assertEquals(candidate.flag().equals(page.flag()), model.get(candidate.flag()));
             }
         }
+    }
+
+    @Test
+    void homeAddsPublishedHighlightsAndPublicSettings() {
+        var highlights = new ContentService.HomeHighlights("News", "Video");
+        var settings = new SiteSettingsService.PublicSiteSettings("02112345678", null, null, null, null, null);
+        when(content.getHomeHighlights()).thenReturn(highlights);
+        when(siteSettings.getPublicSettings()).thenReturn(settings);
+        var model = new ExtendedModelMap();
+
+        controller.home(model);
+
+        assertEquals(highlights, model.get("homeHighlights"));
+        assertEquals(settings, model.get("publicSite"));
+    }
+
+    @Test
+    void servicesAddsPublicSettingsAndUsesTheFixedCatalogue() {
+        var settings = new SiteSettingsService.PublicSiteSettings("02112345678", "info@example.invalid",
+                "Tehran", null, null, null);
+        when(siteSettings.getPublicSettings()).thenReturn(settings);
+        var model = new ExtendedModelMap();
+
+        assertEquals("pages/services", controller.services(model));
+        assertEquals(settings, model.get("publicSite"));
+        assertEquals(ConsultationType.catalogue(), model.get("serviceTypes"));
+        verifyNoInteractions(content);
     }
 
     /** Home, service cards and contact topics must share one fixed catalogue. */

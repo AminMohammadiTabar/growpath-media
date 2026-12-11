@@ -12,11 +12,13 @@ mvn -f Auth/pom.xml clean verify
 mvn -f DMS/pom.xml clean verify
 ```
 
-JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. نه کلاس Unit با ۲۵ متد تست و یک کلاس Integration با ۱۲ متد تست در `GrowPathService/src/test/java/com/growthpath/web` قرار دارند:
+JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۳۲ تست واحد، ۱۴ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
 
 | کلاس | نوع | تعداد متد تست | پوشش |
 |---|---|---:|---|
-| PageControllerTest | Unit | 2 | هر پنج صفحه، SEO، وضعیت فعال منو و فهرست ثابت خدمات |
+| PageControllerTest | Unit | 4 | مسیر و SEO، منوی فعال، فهرست ثابت خدمات و مدل صفحه‌های خانه و خدمات |
+| ContentServiceTest | Unit | 2 | عناوین منتشرشده در کارت‌های خانه و حالت محتوای خالی |
+| SiteSettingsServiceTest | Unit | 3 | اطلاعات عمومی، اعتبار پیوندهای اجتماعی و حالت تنظیمات خالی |
 | AdminDashboardControllerTest | Unit | 3 | Redirect، مدل چهار شاخص و جمع وضعیت‌های دیدگاه |
 | AdminArticlesControllerTest | Unit | 6 | ایجاد/ویرایش/انتشار، پیش‌نمایش، اعتبارسنجی، بایگانی/حذف، شناسه نامعتبر، دسته‌بندی و جداسازی نشست |
 | AdminVideosControllerTest | Unit | 7 | ایجاد/ویرایش/انتشار آزمایشی، شناسه و نوع رسانه، نام فایل، اعتبارسنجی، عملیات کوتاه و جداسازی نشست |
@@ -25,11 +27,34 @@ JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می
 | AdminContactsControllerTest | Unit | 1 | View صندوق پیام مراجعین بدون داده واقعی |
 | AdminUsersControllerTest | Unit | 1 | View مدیریت حساب و پرچم‌های مشترک |
 | AdminSettingsControllerTest | Unit | 1 | چهار گروه تنظیمات و عدم وجود مدل/ذخیره واقعی |
-| GrowthPathHttpTest | Integration | 12 | اجرای Spring Boot روی پورت تصادفی، رندر واقعی Mustache، مسیرها، فایل‌ها، درخواست‌های POST، جداسازی نشست و تنظیمات GET-only |
+| GrowthPathHttpTest | Integration | 14 | اجرای Spring Boot روی پورت تصادفی، رندر واقعی Mustache، مسیرها، فایل‌ها، درخواست‌های POST، جداسازی نشست و تنظیمات GET-only |
+| ContentLikeRepositoryTest | Integration | 1 | شمارش لایک هر محتوا و بازیابی لایک بر اساس هر دو بخش کلید مرکب در PostgreSQL |
+| GrowthPathDatabaseMigrationTest | Integration | 1 | ثبت نسخه‌های ۱ و ۲ در تاریخچه Flyway و وجود ۹ جدول دامنه |
+| UiDataModelAlignmentTest | Integration | 11 | جست‌وجو و فیلتر، سقف فیلدهای فرم، قواعد انتشار و اعتبارسنجی گیرنده در JPA و PostgreSQL |
+| ContentPublicationServiceTest | Integration | 9 | انتشار ویدئوی مجاز، حفظ تاریخ اول، رد فایل نامعتبر یا ناموجود و رد انتشار هنگام خطای DMS |
 
-خروجی Maven/Surefire در `<module>/target/surefire-reports/` ثبت می‌شود. تست Integration به دیتابیس، Auth یا DMS نیاز ندارد؛ این سرویس‌ها هنوز متصل نیستند. در صورت تغییر کد، همه تست‌های مرتبط را به‌روزرسانی و دوباره اجرا کنید.
+خروجی Maven/Surefire در `<module>/target/surefire-reports/` ثبت می‌شود. تست‌های یکپارچه Growth Path در شاخه مدل داده با PostgreSQL اجرا می‌شوند و Auth و DMS برای این اجرا لازم نیستند.
 
-تست‌های اختیاری پایگاه داده Auth و DMS با `RUN_DB_INTEGRATION_TESTS=true` و پایگاه داده آزمایشی پیکربندی‌شده اجرا می‌شوند. تست‌های PostgreSQL مبتنی بر Testcontainers در DMS به Docker فعال نیاز دارند. وضعیت آخرین اجرا در [گزارش صحت‌سنجی](test-report.md#verification-2026-12-09) آمده است.
+تست‌های اختیاری پایگاه داده Auth و DMS با `RUN_DB_INTEGRATION_TESTS=true` و پایگاه داده آزمایشی پیکربندی‌شده اجرا می‌شوند. تست‌های PostgreSQL مبتنی بر Testcontainers در DMS به Docker فعال نیاز دارند. نتیجه شاخه مدل داده در [گزارش تطبیق مدل با رابط کاربری](test-report.md#ui-data-alignment-2026-12-09) آمده است.
+
+<a id="growpath-postgresql"></a>
+### اتصال و مهاجرت پایگاه داده Growth Path
+
+اتصال پیش‌فرض برنامه به PostgreSQL محلی در `jdbc:postgresql://127.0.0.1:5432/growthpath` با کاربر `growthpath` است. پایگاه داده را با مالکیت همان کاربر ایجاد کنید و رمز آن را با `SPRING_DATASOURCE_PASSWORD` در محیط اجرا تنظیم کنید. تنظیمات URL و نام کاربر را هم می‌توان با متغیرهای Spring تغییر داد.
+
+برای تست‌ها یک دیتابیس اختصاصی و خالی PostgreSQL بسازید و از ریشه Workspace اجرا کنید. در نمونه زیر، نام کاربر و پایگاه داده را با مقادیر محیط آزمون جایگزین کنید.
+
+```powershell
+$env:SPRING_DATASOURCE_URL = 'jdbc:postgresql://127.0.0.1:5432/growpath_test'
+$env:SPRING_DATASOURCE_USERNAME = 'growpath_test'
+mvn -B -f GrowPathService/pom.xml clean verify
+```
+
+Flyway در راه‌اندازی روی پایگاه خالی V1 و V2 را اعمال می‌کند. Hibernate پس از مهاجرت، طرح را در حالت `validate` با نگاشت‌های JPA تطبیق می‌دهد. اجرای محلی PostgreSQL برای این تست‌ها کافی است. تست انتشار از پاسخ محلی آزمایشی مطابق قرارداد متادیتای DMS استفاده می‌کند.
+
+اگر طرح قبلی را دستی اجرا کرده‌اید، Flyway به‌طور پیش‌فرض برای طرح بدون تاریخچه متوقف می‌شود. برای حفظ داده‌های موجود، ابتدا تطابق کامل طرح با V1 را روی نسخه پشتیبان بررسی کنید. سپس فقط برای اولین اجرا روی همان پایگاه، `SPRING_FLYWAY_BASELINE_ON_MIGRATE=true` را تنظیم کنید تا نسخه ۱ به‌عنوان مبنا ثبت شود. پس از ثبت مبنا، متغیر را از محیط اجرا بردارید. برای پایگاه خالی، راه‌اندازی معمول طرح را ایجاد می‌کند.
+
+ارتقا از V1 به V2 سقف فیلدها را افزایش می‌دهد و ردیف‌های فعلی را بازنویسی نمی‌کند. اگر V1 دارای محتوای منتشرشده بدون تاریخ یا فایل ضروری، یا اعلان فعال بدون گیرنده معتبر باشد، ابتدا داده ناسازگار را متناسب با وضعیت واقعی اصلاح کنید و مهاجرت را دوباره اجرا کنید.
 
 ## تست مرورگر آفلاین (UI regression)
 

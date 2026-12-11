@@ -2,6 +2,8 @@
 
 Independent Java 25 / Spring Boot 4.2.0 Maven application. Spring MVC and Mustache render the public and admin UI; the existing Java packages and Maven coordinates remain unchanged. Auth and DMS are independent sibling applications, not Maven dependencies.
 
+On the data-model branch, create a dedicated PostgreSQL database. The default connection is `jdbc:postgresql://127.0.0.1:5432/growthpath` with user `growthpath`. Set the password through `SPRING_DATASOURCE_PASSWORD` and override the URL or user through `SPRING_DATASOURCE_URL` and `SPRING_DATASOURCE_USERNAME` as needed. Flyway applies the schema on startup. Use a separate database for the test suite. See the [database setup guide](../docs/testing.md#growpath-postgresql).
+
 Run from this directory with JDK 25 and Maven:
 
 ```bash
@@ -9,4 +11,4 @@ mvn spring-boot:run
 mvn clean verify
 ```
 
-Local UI: `http://localhost:8080`; do not expose the prototype publicly. Live authentication, DMS, database persistence and publication remain pending. See [workspace README](../README.md), [testing guide](../docs/testing.md) and [external API contracts](../docs/external-services.md). Run shared Python regression tests from the workspace root.
+The prototype listens on `http://localhost:8080` for local review. Flyway V2 aligns field limits and publication constraints with the forms. The backend publication service can verify MP4 metadata through DMS when a scoped client is configured. Connecting the prototype controllers to persistence and Auth remains pending. See the [workspace README](../README.md), [testing guide](../docs/testing.md) and [DMS configuration](../docs/external-services.md#growthpath-dms-publication). Run shared Python regression tests from the workspace root.

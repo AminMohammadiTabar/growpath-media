@@ -1,27 +1,38 @@
 package com.growthpath.web;
 
+import com.growthpath.service.ContentService;
+import com.growthpath.service.SiteSettingsService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
  * Serves the five public Growth Path pages through Spring MVC and Mustache.
- * Page content is currently a design baseline; dynamic content and service API
- * integrations will be added after Auth Service and DMS contracts are reviewed.
+ * Home and services share public site settings. Home also shows published highlights.
  */
 @Controller
 public class PageController {
+    private final ContentService content;
+    private final SiteSettingsService siteSettings;
+
+    public PageController(ContentService content, SiteSettingsService siteSettings) {
+        this.content = content;
+        this.siteSettings = siteSettings;
+    }
 
     /** Renders the public home page, including its legacy HTML alias. */
     @GetMapping({"/", "/index.html"})
     public String home(Model model) {
+        model.addAttribute("homeHighlights", content.getHomeHighlights());
+        model.addAttribute("publicSite", siteSettings.getPublicSettings());
         return page(model, "pages/home", "مسیر رشد | مشاوره کودکان و دانش‌آموزان",
                 "مسیر رشد؛ مشاوره آموزشی و تربیتی کودکان، دانش‌آموزان و خانواده‌ها.", "home");
     }
 
-    /** Renders the public services page, including its legacy HTML alias. */
+    /** Renders the fixed catalogue with public contact settings on both services routes. */
     @GetMapping({"/services", "/services.html"})
     public String services(Model model) {
+        model.addAttribute("publicSite", siteSettings.getPublicSettings());
         return page(model, "pages/services", "خدمات ما | مسیر رشد",
                 "خدمات مشاوره تربیتی، آموزشی و تحصیلی مسیر رشد برای کودکان، دانش‌آموزان و خانواده‌ها.", "services");
     }
