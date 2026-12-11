@@ -1,4 +1,4 @@
-{{! Public video gallery with category filters and a local playback placeholder. }}
+{{! Public video gallery with server-side category filters and same-origin playback. }}
 {{>partials/head}}
 <body>
 {{>partials/header}}
@@ -15,42 +15,38 @@
     {{! Category filters and video cards. }}
     <section class="section media-gallery-section" id="video-gallery"><div class="container">
       <div class="section-heading"><span class="section-kicker">تماشا و یادگیری</span><h2>گوشه‌ای از <span class="text-gradient">ویدئوهای ما</span></h2><p>موضوع را انتخاب کنید و برای تماشای هر ویدئو روی تصویر آن بزنید.</p></div>
-      <div class="filter-row media-filter-row" role="group" aria-label="فیلتر ویدئوها">
-        <button class="filter-chip is-active" type="button" data-media-filter="all" aria-pressed="true">همه ویدئوها</button>
-        <button class="filter-chip" type="button" data-media-filter="parenting" aria-pressed="false">فرزندپروری</button>
-        <button class="filter-chip" type="button" data-media-filter="learning" aria-pressed="false">یادگیری و مطالعه</button>
-        <button class="filter-chip" type="button" data-media-filter="emotions" aria-pressed="false">مهارت‌های هیجانی</button>
-        <button class="filter-chip" type="button" data-media-filter="family" aria-pressed="false">خانواده</button>
-      </div>
+      <nav class="filter-row media-filter-row" aria-label="فیلتر ویدئوها">
+        <a class="filter-chip{{#allVideoCategories}} is-active{{/allVideoCategories}}" href="/media#video-gallery"{{#allVideoCategories}} aria-current="true"{{/allVideoCategories}}>همه ویدئوها</a>
+        {{#videoCategories}}
+        <a class="filter-chip{{#active}} is-active{{/active}}" href="{{url}}"{{#active}} aria-current="true"{{/active}}>{{label}}</a>
+        {{/videoCategories}}
+      </nav>
 
-      <div class="media-grid" id="media-grid">
-        <article class="media-post" data-media-card data-category="parenting">
-          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open data-video-kind="local" data-video-src="/videos/positive-parenting.mp4" data-video-title="تشویق مؤثر در فرزندپروری"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="والدین و کودک در جلسه گفت‌وگو"><span class="media-play" aria-hidden="true">▶</span><span class="media-duration">۰۳:۲۰</span><span class="media-thumb-caption">تشویق مؤثر در فرزندپروری</span></button>
-          <div class="media-post-info"><span class="media-category">فرزندپروری</span><h3>چطور تلاش کودک را به‌درستی تشویق کنیم؟</h3><p>چند نکته ساده برای تقویت انگیزه و اعتمادبه‌نفس.</p></div>
+      <div class="media-grid">
+        {{#videos}}
+        <article class="media-post" data-media-card>
+          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open
+                  data-video-src="/media/{{id}}/video" data-video-title="{{title}}">
+            <img width="1672" height="941" loading="lazy" decoding="async" alt=""
+                 {{#hasCover}}src="/media/{{id}}/cover" data-cover-fallback="/images/hero-kids.webp"{{/hasCover}}
+                 {{^hasCover}}src="/images/hero-kids.webp"{{/hasCover}}>
+            <span class="media-play" aria-hidden="true">▶</span>
+            {{#duration}}<span class="media-duration" dir="ltr">{{duration}}</span>{{/duration}}
+            <span class="media-thumb-caption">{{title}}</span>
+          </button>
+          <div class="media-post-info">
+            {{#category}}<span class="media-category">{{category}}</span>{{/category}}
+            <h3>{{title}}</h3>
+            {{#summary}}<p>{{summary}}</p>{{/summary}}
+          </div>
         </article>
-        <article class="media-post" data-media-card data-category="learning">
-          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open data-video-kind="local" data-video-src="/videos/study-routine.mp4" data-video-title="ساختن عادت مطالعه"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان در حال مطالعه"><span class="media-play" aria-hidden="true">▶</span><span class="media-duration">۰۴:۱۰</span><span class="media-thumb-caption">عادت‌های کوچک مطالعه</span></button>
-          <div class="media-post-info"><span class="media-category">یادگیری و مطالعه</span><h3>چطور برنامه مطالعه را قابل اجرا کنیم؟</h3><p>برنامه‌ریزی سبک و واقع‌بینانه برای روزهای مدرسه.</p></div>
-        </article>
-        <article class="media-post" data-media-card data-category="emotions">
-          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open data-video-kind="local" data-video-src="/videos/child-emotions.mp4" data-video-title="شناخت احساسات کودک"><img width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" src="/images/hero-kids.webp" alt="کودکان شاد در حال بازی در فضای باز"><span class="media-play" aria-hidden="true">▶</span><span class="media-duration">۰۲:۵۵</span><span class="media-thumb-caption">شناخت احساسات کودک</span></button>
-          <div class="media-post-info"><span class="media-category">مهارت‌های هیجانی</span><h3>وقتی کودک عصبانی است، چه کنیم؟</h3><p>همدلی با احساس و تعیین مرز برای رفتار.</p></div>
-        </article>
-        <article class="media-post" data-media-card data-category="family">
-          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open data-video-kind="local" data-video-src="/videos/family-talk.mp4" data-video-title="گفت‌وگوی خانوادگی"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="خانواده در اتاق مشاوره"><span class="media-play" aria-hidden="true">▶</span><span class="media-duration">۰۵:۰۰</span><span class="media-thumb-caption">گفت‌وگوی خانوادگی</span></button>
-          <div class="media-post-info"><span class="media-category">خانواده</span><h3>چند دقیقه گفت‌وگوی باکیفیت در روز</h3><p>چطور در شلوغی روز برای شنیدن هم وقت بگذاریم؟</p></div>
-        </article>
-        <article class="media-post" data-media-card data-category="learning">
-          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open data-video-kind="local" data-video-src="/videos/focus-breaks.mp4" data-video-title="تمرکز و استراحت هنگام درس"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان در حال انجام تکالیف"><span class="media-play" aria-hidden="true">▶</span><span class="media-duration">۰۳:۴۰</span><span class="media-thumb-caption">تمرکز با استراحت‌های کوتاه</span></button>
-          <div class="media-post-info"><span class="media-category">یادگیری و مطالعه</span><h3>استراحت کوتاه چه کمکی به تمرکز می‌کند؟</h3><p>تعادل بین تلاش ذهنی، حرکت و استراحت.</p></div>
-        </article>
-        <article class="media-post" data-media-card data-category="parenting">
-          <button class="media-thumb" data-tooltip="مشاهده و پخش ویدئو" type="button" data-video-open data-video-kind="local" data-video-src="/videos/parent-child-connection.mp4" data-video-title="ارتباط امن والد و کودک"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="والدین در کنار فرزندشان"><span class="media-play" aria-hidden="true">▶</span><span class="media-duration">۰۴:۲۵</span><span class="media-thumb-caption">ارتباط امن والد و کودک</span></button>
-          <div class="media-post-info"><span class="media-category">فرزندپروری</span><h3>شنیدن فعال را از کجا شروع کنیم؟</h3><p>راه‌هایی برای شنیدن بدون قضاوت و عجله.</p></div>
-        </article>
+        {{/videos}}
       </div>
-      <p class="empty-state" id="media-empty" hidden>در این دسته هنوز ویدئویی قرار نگرفته است.</p>
-      <p class="media-note"><strong>توجه:</strong> این صفحه و پخش‌کننده آماده‌اند؛ برای پخش ویدئوهای واقعی باید فایل‌های MP4 مجموعه در پوشه <code>assets/videos/</code> قرار بگیرند. نام فایل‌ها در راهنمای پروژه آمده است.</p>
+      {{^videos}}<p class="empty-state" id="media-empty">ویدئوی منتشرشده‌ای برای نمایش وجود ندارد.</p>{{/videos}}
+      <nav class="filter-row media-pagination" aria-label="صفحه‌بندی ویدئوها">
+        {{#previousMediaUrl}}<a class="filter-chip" href="{{.}}" rel="prev">صفحه قبل</a>{{/previousMediaUrl}}
+        {{#nextMediaUrl}}<a class="filter-chip" href="{{.}}" rel="next">صفحه بعد</a>{{/nextMediaUrl}}
+      </nav>
     </div></section>
 
     <section class="container cta-banner"><div class="cta-rainbow" aria-hidden="true"></div><div><span class="section-kicker">یک موضوع را عمیق‌تر دنبال کنید</span><h2>برای مطالعه نکته‌ها و راهکارهای بیشتر، به مجله مسیر رشد سر بزنید.</h2></div><a class="btn btn-primary" href="/articles">رفتن به خبرها و مقالات <span>←</span></a><span class="cta-cloud cloud-a" aria-hidden="true">☁</span><span class="cta-cloud cloud-b" aria-hidden="true">☁</span></section>
@@ -62,8 +58,7 @@
       <div class="video-modal-top"><h2 id="video-modal-title">پخش ویدئو</h2><button class="video-modal-close" type="button" data-video-close aria-label="بستن">×</button></div>
       <div class="video-stage">
         <video id="media-player" controls playsinline preload="metadata" hidden></video>
-        <iframe id="media-embed" title="ویدئوی آموزشی مسیر رشد" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
-        <div class="video-empty" id="video-empty"><span>▶</span><b>فایل ویدئو هنوز اضافه نشده است</b><p>برای فعال‌شدن پخش، فایل مربوط را با نام درج‌شده در راهنمای پروژه داخل مسیر <code>src/main/resources/static/videos/</code> قرار دهید؛ یا نشانی Embed ویدئو را در کارت مربوط ثبت کنید.</p></div>
+        <div class="video-empty" id="video-empty" role="status" hidden><span aria-hidden="true">▶</span><b>این ویدئو در حال حاضر قابل پخش نیست.</b></div>
       </div>
       <p class="video-modal-hint">ویدئوهای این بخش محتوای آموزشی عمومی هستند و جایگزین مشاوره تخصصی فردی نیستند.</p>
     </section>

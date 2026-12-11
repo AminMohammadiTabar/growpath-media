@@ -1,9 +1,10 @@
-/** Read-only demo library and bounded local file queue; no network upload or storage. */
+/** Media listing, preview and upload queue shared by the demo and connected library. */
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
   const grid = $('media-grid');
   if (!grid) return;
+  const csrf = grid.dataset.csrf;
   const cards = [...grid.querySelectorAll('.library-card')];
   const fmt = new Intl.NumberFormat('fa-IR');
   const size = bytes => bytes >= 1024 ** 2 ? `${(bytes / 1024 ** 2).toFixed(2)} MiB` : `${(bytes / 1024).toFixed(1)} KiB`;
@@ -32,12 +33,12 @@
     $('detail-empty').hidden = Boolean(card);
     $('clear-selection').disabled = !card;
     if (!card) { $('detail-download').removeAttribute('href'); return; }
-    // URLs originate exclusively from the server's bundled allowlist, not user filenames.
+    // The server generates same-origin URLs for both bundled and scoped DMS media.
     const {name, kind, url, seconds, bytes} = card.dataset;
     $('detail-name').textContent = name;
-    $('detail-kind').textContent = kind === 'video' ? 'ویدئو (MP4)' : 'تصویر (WebP)';
+    $('detail-kind').textContent = card.dataset.mime || (kind === 'video' ? 'ویدئو (MP4)' : 'تصویر (WebP)');
     $('detail-size').textContent = size(Number(bytes));
-    $('detail-duration-row').hidden = kind !== 'video';
+    $('detail-duration-row').hidden = kind !== 'video' || !seconds;
     $('detail-duration').textContent = `00:${String(seconds).padStart(2, '0')}`;
     image.hidden = kind !== 'image'; video.hidden = kind !== 'video';
     if (kind === 'image') image.src = url;
@@ -77,9 +78,10 @@
   render(); select(cards.find(card => card.dataset.kind === 'image') || null);
 
   const dialog = $('upload-dialog'), input = $('upload-input'), drop = $('upload-drop');
-  const maxBytes = 500 * 1024 ** 2, maxFiles = 10;
+  const maxBytes = (csrf ? 50 : 500) * 1024 ** 2, maxFiles = 10;
   const allowed = new Map([['jpg','image/jpeg'],['jpeg','image/jpeg'],['png','image/png'],['webp','image/webp'],['mp4','video/mp4'],['pdf','application/pdf']]);
-  let queue = [], checked = false;
+  if (csrf) { allowed.delete('webp'); allowed.set('webm', 'video/webm'); }
+  let queue = [], checked = false, uploading = false, uploaded = false;
 
   /** Browser checks are UX only; actual signature, authorization and size enforcement belong to DMS. */
   function rejection(file) {
@@ -106,6 +108,7 @@
     $('queue-clear').disabled = queue.length === 0; $('upload-prepare').disabled = !queue.length || checked;
   }
   function add(files) {
+    if (uploading) return;
     const errors = [];
     for (const file of files) { const reason = rejection(file); if (reason) errors.push(`${file.name}: ${reason}`); else queue.push(file); }
     checked = false; $('upload-feedback').textContent = errors.join('\n'); renderQueue();
@@ -113,13 +116,42 @@
   function resetQueue() { queue = []; checked = false; input.value = ''; $('upload-feedback').textContent = ''; renderQueue(); }
   $('open-upload').addEventListener('click', () => { resetQueue(); dialog.showModal(); });
   dialog.querySelectorAll('[data-upload-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
-  dialog.addEventListener('close', () => { resetQueue(); $('open-upload').focus(); });
+  dialog.addEventListener('cancel', event => { if (uploading) event.preventDefault(); });
+  dialog.addEventListener('close', () => { if (uploaded) location.reload(); resetQueue(); $('open-upload').focus(); });
   input.addEventListener('change', () => { add(input.files); input.value = ''; });
   drop.addEventListener('dragover', event => { event.preventDefault(); drop.classList.add('dragging'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('dragging'));
   drop.addEventListener('drop', event => { event.preventDefault(); drop.classList.remove('dragging'); add(event.dataTransfer.files); });
   $('queue-clear').addEventListener('click', resetQueue);
-  $('upload-prepare').addEventListener('click', () => {
-    checked = true; renderQueue(); $('upload-feedback').textContent = 'بررسی اولیه انجام شد. هیچ فایلی ارسال یا ذخیره نشده است؛ اتصال DMS هنوز فعال نیست.';
+  $('upload-prepare').addEventListener('click', async () => {
+    if (!csrf) {
+      checked = true; renderQueue();
+      $('upload-feedback').textContent = 'بررسی اولیه انجام شد. هیچ فایلی ارسال یا ذخیره نشده است؛ اتصال DMS هنوز فعال نیست.';
+      return;
+    }
+    if (uploading) return;
+    const buttons = [...dialog.querySelectorAll('button')];
+    uploading = true;
+    buttons.forEach(button => { button.disabled = true; });
+    const failed = [];
+    $('upload-feedback').textContent = 'در حال بارگذاری فایل‌ها…';
+    for (const file of queue) {
+      const body = new FormData();
+      body.append('file', file);
+      try {
+        const response = await fetch('/admin/media/upload', {
+          method: 'POST', body, headers: {'X-GrowthPath-CSRF': csrf}
+        });
+        if (response.status === 201) uploaded = true; else failed.push(file);
+      } catch {
+        failed.push(file);
+      }
+    }
+    uploading = false;
+    buttons.forEach(button => { button.disabled = false; });
+    queue = failed;
+    if (!queue.length) { dialog.close(); return; }
+    renderQueue();
+    $('upload-feedback').textContent = 'فایل‌های باقی‌مانده بارگذاری نشدند. نوع و حجم آن‌ها یا وضعیت اتصال را بررسی کنید.';
   });
 })();

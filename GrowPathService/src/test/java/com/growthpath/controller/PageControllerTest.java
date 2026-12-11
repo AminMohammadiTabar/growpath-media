@@ -1,6 +1,8 @@
 package com.growthpath.controller;
 
 import com.growthpath.dto.request.ArticleSearchRequest;
+import com.growthpath.dto.request.MediaSearchRequest;
+import com.growthpath.dto.response.MediaListing;
 
 import com.growthpath.dto.response.PublicSiteSettings;
 
@@ -11,6 +13,7 @@ import com.growthpath.dto.response.ArticleListing;
 import com.growthpath.domain.type.ConsultationType;
 
 import com.growthpath.service.ContactService;
+import com.growthpath.service.MediaService;
 import com.growthpath.service.ContentService;
 import com.growthpath.service.SiteSettingsService;
 import org.junit.jupiter.api.Test;
@@ -30,18 +33,21 @@ import static org.mockito.Mockito.when;
 class PageControllerTest {
     private final ContentService content = mock(ContentService.class);
     private final SiteSettingsService siteSettings = mock(SiteSettingsService.class);
-    private final PageController controller = new PageController(content, siteSettings, mock(ContactService.class));
+    private final MediaService media = mock(MediaService.class);
+    private final PageController controller = new PageController(content, siteSettings, mock(ContactService.class), media);
     private record Page(String view, String flag, Function<ExtendedModelMap, String> handler) {}
 
     @Test
     void allPublicPagesExposeMetadataAndExactlyOneActiveLink() {
         when(content.getPublishedArticles(new ArticleSearchRequest("", null, 1))).thenReturn(
                 new ArticleListing(List.of(), List.of(), "", 1, 0, false, false));
+        when(media.getPublishedVideos(new MediaSearchRequest(null, 1))).thenReturn(
+                new MediaListing(List.of(), List.of(), 1, false, false));
         // Arrange: cover all five public handlers, not just the homepage.
         var pages = List.of(new Page("home", "isHome", controller::home),
                 new Page("services", "isServices", controller::services),
                 new Page("articles", "isArticles", model -> controller.articles("", null, 1, model)),
-                new Page("media", "isMedia", controller::media),
+                new Page("media", "isMedia", model -> controller.media(null, 1, model)),
                 new Page("contact", "isContact", model -> controller.contact("", model)));
         for (var page : pages) {
             var model = new ExtendedModelMap();

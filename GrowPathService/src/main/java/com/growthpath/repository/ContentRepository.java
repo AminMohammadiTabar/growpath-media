@@ -21,6 +21,26 @@ public interface ContentRepository extends JpaRepository<Content, Long> {
 
     Optional<Content> findBySlug(String slug);
 
+    /** Finds an admin record of the expected content type. */
+    Optional<Content> findByIdAndContentType(long id, ContentType type);
+
+    /** Loads categories with the video table rows for the shared admin filters. */
+    @EntityGraph(attributePaths = "category")
+    List<Content> findAllByContentTypeOrderByUpdatedAtDescIdDesc(ContentType type);
+
+    /** The public asset routes only resolve content that is still published and of the expected type. */
+    Optional<Content> findByIdAndContentTypeAndStatus(long id, ContentType type, ContentStatus status);
+
+    /** Pages the published video gallery without loading any DMS file data. */
+    @EntityGraph(attributePaths = "category")
+    @Query("""
+            SELECT c FROM Content c
+            WHERE c.contentType = com.growthpath.domain.entity.Content.ContentType.VIDEO
+              AND c.status = com.growthpath.domain.entity.Content.ContentStatus.PUBLISHED
+              AND (:categoryId IS NULL OR c.category.id = :categoryId)
+            """)
+    Page<Content> findPublishedVideos(@Param("categoryId") Long categoryId, Pageable pageable);
+
     /** Locks the row so a concurrent edit cannot replace the video during publication validation. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT c FROM Content c WHERE c.id = :id")

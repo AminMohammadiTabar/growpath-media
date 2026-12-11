@@ -1,5 +1,6 @@
 package com.growthpath.controller.admin;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 /** Renders the approved media library UI using bundled, read-only demonstration assets. */
 @Controller
+@ConditionalOnProperty(name = "growthpath.admin-media.enabled", havingValue = "false", matchIfMissing = true)
 @RequestMapping("/admin/media")
 public class AdminMediaController {
     /** No upload endpoint exists until the real DMS API contract has been reviewed. */

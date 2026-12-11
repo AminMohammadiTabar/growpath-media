@@ -55,32 +55,19 @@
   window.addEventListener('hashchange', openArticleFragment);
   openArticleFragment();
 
-  // Instagram-inspired media grid filters.
-  const mediaCards = Array.from(document.querySelectorAll('[data-media-card]'));
-  const mediaFilterButtons = Array.from(document.querySelectorAll('[data-media-filter]'));
-  const mediaEmpty = document.querySelector('#media-empty');
-  mediaFilterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const category = button.dataset.mediaFilter;
-      let visible = 0;
-      mediaCards.forEach((card) => {
-        const show = category === 'all' || card.dataset.category === category;
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      mediaFilterButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-      if (mediaEmpty) mediaEmpty.hidden = visible !== 0;
-    });
+  // Replace a revoked or unavailable DMS cover with the bundled gallery image.
+  document.querySelectorAll('[data-cover-fallback]').forEach((image) => {
+    const useFallback = () => { image.src = image.dataset.coverFallback; };
+    image.addEventListener('error', useFallback, { once: true });
+    if (image.complete && !image.naturalWidth) {
+      image.removeEventListener('error', useFallback);
+      useFallback();
+    }
   });
 
-  // Video modal: supports local MP4 files and trusted iframe embed URLs.
+  // Play the public MP4 in the existing dialog and release it when the dialog closes.
   const videoModal = document.querySelector('#video-modal');
   const videoPlayer = document.querySelector('#media-player');
-  const videoEmbed = document.querySelector('#media-embed');
   const videoEmpty = document.querySelector('#video-empty');
   const videoTitle = document.querySelector('#video-modal-title');
   let lastVideoTrigger = null;
@@ -95,11 +82,7 @@
       videoPlayer.load();
       videoPlayer.hidden = true;
     }
-    if (videoEmbed) {
-      videoEmbed.src = 'about:blank';
-      videoEmbed.hidden = true;
-    }
-    if (videoEmpty) videoEmpty.hidden = false;
+    if (videoEmpty) videoEmpty.hidden = true;
     lastVideoTrigger?.focus();
   };
 
@@ -108,16 +91,11 @@
       if (!videoModal) return;
       lastVideoTrigger = trigger;
       const src = trigger.dataset.videoSrc || '';
-      const kind = trigger.dataset.videoKind || 'local';
       if (videoTitle) videoTitle.textContent = trigger.dataset.videoTitle || 'پخش ویدئو';
       videoModal.hidden = false;
       document.body.classList.add('modal-open');
-      if (videoEmpty) videoEmpty.hidden = false;
-      if (kind === 'embed' && src && videoEmbed) {
-        videoEmbed.src = src;
-        videoEmbed.hidden = false;
-        if (videoEmpty) videoEmpty.hidden = true;
-      } else if (src && videoPlayer) {
+      if (videoEmpty) videoEmpty.hidden = true;
+      if (videoPlayer && src) {
         videoPlayer.hidden = false;
         videoPlayer.onerror = () => {
           videoPlayer.hidden = true;

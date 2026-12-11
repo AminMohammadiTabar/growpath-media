@@ -3,7 +3,7 @@ package com.growthpath.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.StringUtils;
 
-/** Connection and exact ownership scope for the publication metadata check. */
+/** Connection and exact ownership scope for publication and public media delivery. */
 @ConfigurationProperties("growthpath.dms")
 public record DmsProperties(String baseUrl, String username, String password, String subsystem,
                        String ownerType, String ownerReference) {

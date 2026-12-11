@@ -56,6 +56,19 @@ article_fixture = dict(pageTitle='articles', metaDescription='Test', isArticles=
                        articleCategories=[dict(label='یادگیری', url='/articles?category=2#articles-list')],
                        articles=[dict(id=1, title='عنوان نمونه', category='یادگیری', summary='خلاصه', body='متن نمونه')])
 pages['/articles']=render('pages/articles', article_fixture)
+media_cards = [
+    dict(id=1, title='عادت‌های مطالعه', category='یادگیری', summary='نمونه اول', duration='04:10', hasCover=True),
+    dict(id=2, title='تمرکز هنگام مطالعه', category='یادگیری', summary='نمونه دوم'),
+    dict(id=3, title='گفت‌وگوی خانوادگی', category='خانواده', summary='نمونه سوم'),
+]
+media_categories = [dict(label='یادگیری', url='/media?category=2#video-gallery'),
+                    dict(label='خانواده', url='/media?category=3#video-gallery')]
+media_fixture = dict(pageTitle='media', metaDescription='Test', isMedia=True,
+                     allVideoCategories=True, videoCategories=media_categories, videos=media_cards)
+pages['/media'] = render('pages/media', media_fixture)
+filtered_media = render('pages/media', dict(media_fixture, allVideoCategories=False,
+                        videoCategories=[dict(media_categories[0], active=True), media_categories[1]],
+                        videos=media_cards[:2]))
 source=(root/'src/main/java/com/growthpath/controller/admin/AdminDashboardController.java').read_text()
 model=dict(pageTitle='داشبورد',heading='داشبورد مدیریتی',adminName='مدیر سایت',dashboardActive=True,commentTotal='۱۳۶')
 for key,method,fields in [('metrics','metric',['label','value','icon','color','detail']),('activities','activity',['title','detail','time','icon','color']),('messages','recent',['name','subject','time','status','state']),('comments','recent',['name','subject','time','status','state'])]:
@@ -156,7 +169,8 @@ class BrowserRegressionTest(unittest.TestCase):
         self.page.on('pageerror',lambda error:self.errors.append(str(error)))
         self.page.set_default_timeout(4000)
         url=urlsplit(path);self.current_path=url.path
-        soup=BeautifulSoup(pages[url.path],'html.parser')
+        document = filtered_media if url.path == '/media' and url.query == 'category=2' else pages[url.path]
+        soup=BeautifulSoup(document,'html.parser')
         # Keep original markup for link/asset assertions; inline only for this fixture.
         scripts=[tag['src'] for tag in soup.find_all('script',src=True)]
         for tag in soup.find_all('script'):tag.decompose()
@@ -511,6 +525,9 @@ class BrowserRegressionTest(unittest.TestCase):
                 if url.fragment: self.assertIn(f'id="{url.fragment}"',pages[dest],href)
             for tag in BeautifulSoup(pages[path],'html.parser').select('img[src],video[src],script[src],link[href]'):
                 asset=tag.get('src') or tag.get('href')
+                if tag.has_attr('data-cover-fallback'):
+                    self.assertRegex(asset, r'^/media/[1-9][0-9]*/cover$')
+                    asset = tag['data-cover-fallback']
                 if asset.startswith('/'): self.assertTrue((static/asset.lstrip('/')).is_file(),asset)
             self.assertTrue(self.page.evaluate('document.fonts.check("16px Vazirmatn")'))
     def test_service_contact_form(self):
@@ -544,11 +561,21 @@ class BrowserRegressionTest(unittest.TestCase):
         self.page.locator('a[href="#article-1"]').click()
         expect(self.page.locator('#article-1')).to_have_attribute('open','')
     def test_media_gallery(self):
-        """Missing video shows its placeholder; Escape closes it and restores focus."""
-        self.go('/media');self.page.locator('[data-media-filter=learning]').click()
+        """Follow the category URL and verify playback error handling and focus restoration."""
+        self.go('/media')
+        expect(self.page.locator('[data-media-card]:visible')).to_have_count(3)
+        self.follow(self.page.locator('.media-filter-row a[href*="category=2"]'), '/media?category=2#video-gallery')
+        expect(self.page.locator('.media-filter-row [aria-current="true"]')).to_have_text('یادگیری')
         expect(self.page.locator('[data-media-card]:visible')).to_have_count(2)
-        trigger=self.page.locator('[data-video-open]:visible').first;trigger.click()
-        expect(self.page.locator('#video-modal')).to_be_visible();expect(self.page.locator('#video-empty')).to_be_visible()
+        trigger=self.page.locator('[data-video-open]:visible').first
+        cover = trigger.locator('img')
+        cover.dispatch_event('error')
+        expect(cover).to_have_attribute('src', '/images/hero-kids.webp')
+        expect(trigger).to_have_attribute('data-video-src', '/media/1/video')
+        trigger.click()
+        expect(self.page.locator('#video-modal')).to_be_visible()
+        self.page.locator('#media-player').dispatch_event('error')
+        expect(self.page.locator('#video-empty')).to_be_visible()
         self.page.keyboard.press('Escape');expect(self.page.locator('#video-modal')).to_be_hidden();expect(trigger).to_be_focused()
     def test_social_placeholders(self):
         """Unconfigured social accounts do not navigate to false destinations."""

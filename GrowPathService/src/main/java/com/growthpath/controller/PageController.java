@@ -2,6 +2,7 @@ package com.growthpath.controller;
 
 import com.growthpath.dto.request.ArticleSearchRequest;
 import com.growthpath.dto.request.ContactMessageRequest;
+import com.growthpath.dto.request.MediaSearchRequest;
 import com.growthpath.exception.InvalidContactSubmissionException;
 
 import com.growthpath.domain.type.ConsultationType;
@@ -9,6 +10,8 @@ import com.growthpath.domain.type.ConsultationType;
 import com.growthpath.service.ContactService;
 import com.growthpath.service.ContentService;
 import com.growthpath.service.SiteSettingsService;
+import com.growthpath.service.MediaService;
+import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,16 +29,12 @@ import java.util.Map;
  * Home and services share public site settings. Home also shows published highlights.
  */
 @Controller
+@RequiredArgsConstructor
 public class PageController {
     private final ContentService content;
-    private final ContactService contactService;
     private final SiteSettingsService siteSettings;
-
-    public PageController(ContentService content, SiteSettingsService siteSettings, ContactService contactService) {
-        this.contactService = contactService;
-        this.content = content;
-        this.siteSettings = siteSettings;
-    }
+    private final ContactService contactService;
+    private final MediaService mediaService;
 
     /** Renders the public home page, including its legacy HTML alias. */
     @GetMapping({"/", "/index.html"})
@@ -96,11 +95,36 @@ public class PageController {
         return url.encode().buildAndExpand(Map.of("query", query)).toUriString();
     }
 
-    /** Renders the public media page, including its legacy HTML alias. */
+    /** Renders the published video gallery and category navigation on both public media routes. */
     @GetMapping({"/media", "/media.html"})
-    public String media(Model model) {
+    public String media(@RequestParam(name = "category", required = false) Long categoryId,
+                        @RequestParam(name = "page", defaultValue = "1") int pageNumber, Model model) {
+        var listing = mediaService.getPublishedVideos(new MediaSearchRequest(categoryId, pageNumber));
+        model.addAttribute("videos", listing.cards());
+        model.addAttribute("allVideoCategories", categoryId == null);
+        model.addAttribute("videoCategories", listing.categories().stream().map(category -> Map.of(
+                "label", category.label(), "active", Long.valueOf(category.id()).equals(categoryId),
+                "url", mediaUrl(category.id(), 1))).toList());
+        if (listing.previous()) {
+            model.addAttribute("previousMediaUrl", mediaUrl(categoryId, listing.page() - 1));
+        }
+        if (listing.next()) {
+            model.addAttribute("nextMediaUrl", mediaUrl(categoryId, listing.page() + 1));
+        }
+        model.addAttribute("publicSite", siteSettings.getPublicSettings());
         return page(model, "pages/media", "بلاگ ویدئویی | مسیر رشد",
                 "ویدئوهای آموزشی مسیر رشد درباره فرزندپروری، مهارت‌های یادگیری و رشد کودک.", "media");
+    }
+
+    private static String mediaUrl(Long categoryId, int pageNumber) {
+        var url = UriComponentsBuilder.fromPath("/media").fragment("video-gallery");
+        if (categoryId != null) {
+            url.queryParam("category", categoryId);
+        }
+        if (pageNumber > 1) {
+            url.queryParam("page", pageNumber);
+        }
+        return url.build().toUriString();
     }
 
     /** Renders the public contact page, including its legacy HTML alias. */

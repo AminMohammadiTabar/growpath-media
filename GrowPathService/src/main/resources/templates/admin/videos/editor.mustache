@@ -10,9 +10,9 @@
     <div class="dashboard-content article-content">
       <div class="article-breadcrumb"><a href="/admin/dashboard">مدیریت</a><span>/</span><a href="/admin/videos">بلاگ چندرسانه‌ای</a><span>/</span><span>{{heading}}</span></div>
       <section class="article-heading"><div><h2>{{heading}}</h2><p>اطلاعات ویدئو و تنظیمات انتشار را تکمیل کنید.</p></div><a class="article-secondary" href="/admin/videos" data-back-list>بازگشت به فهرست</a></section>
-      <p class="article-demo">نسخه طراحی · ذخیره در نشست آزمایشی؛ فایل‌های انتخابی از دستگاه فقط در همین ویرایشگر پخش می‌شوند و به DMS ارسال نمی‌شوند.</p>
+      {{^liveMedia}}<p class="article-demo">نسخه طراحی · ذخیره در نشست آزمایشی؛ فایل‌های انتخابی از دستگاه فقط در همین ویرایشگر پخش می‌شوند و به DMS ارسال نمی‌شوند.</p>{{/liveMedia}}
       {{#error}}<p class="article-error" role="alert">{{error}}</p>{{/error}}
-      <form class="article-editor" id="video-editor" action="/admin/videos/save" method="post">
+      <form class="article-editor" id="video-editor" action="/admin/videos/save" method="post"{{#liveMedia}} data-live-media{{/liveMedia}}>{{>admin/partials/media-csrf}}
         {{#item}}<input type="hidden" name="id" value="{{id}}">{{/item}}
         {{! Main text and selection panels use the approved shared two-column editor layout. }}
         <div class="editor-grid">
@@ -25,23 +25,23 @@
           </section>
           <aside class="panel editor-settings"><div class="panel-heading"><h3>رسانه و تنظیمات انتشار</h3><svg class="icon"><use href="#i-video"/></svg></div>
             {{#item}}
-            <div class="editor-field media-field"><span>فایل ویدئو</span><label class="cover-drop" id="video-drop"><svg class="icon"><use href="#i-upload"/></svg><strong>انتخاب فایل MP4 یا کشیدن فایل</strong><small>پیش‌نمایش محلی · حداکثر ۱ گیگابایت آزمایشی</small><input type="file" id="video-file" accept="video/mp4,.mp4" aria-label="انتخاب فایل ویدئو"></label>
+            <div class="editor-field media-field"><span>فایل ویدئو</span>{{^liveMedia}}<label class="cover-drop" id="video-drop"><svg class="icon"><use href="#i-upload"/></svg><strong>انتخاب فایل MP4 یا کشیدن فایل</strong><small>پیش‌نمایش محلی · حداکثر ۱ گیگابایت آزمایشی</small><input type="file" id="video-file" accept="video/mp4,.mp4" aria-label="انتخاب فایل ویدئو"></label>{{/liveMedia}}
               <input type="hidden" name="videoKey" id="video-key" value="{{videoKey}}"><input type="hidden" name="videoName" id="video-name" value="{{videoName}}"><input type="hidden" name="duration" id="duration" value="{{duration}}">
               <button type="button" class="article-secondary media-library-open" data-pick="video"><svg class="icon"><use href="#i-video"/></svg>انتخاب از کتابخانه رسانه</button>
               <video id="video-preview" controls playsinline preload="metadata" {{#videoUrl}}src="{{videoUrl}}"{{/videoUrl}}{{^videoUrl}} hidden{{/videoUrl}}></video>
-              <small id="video-info" class="field-hint" aria-live="polite">{{videoName}}{{#videoUrl}} · کلیپ آزمایشی{{/videoUrl}}</small><small id="video-duration" class="field-hint">مدت: {{durationLabel}}</small><button type="button" id="remove-video" class="article-secondary">حذف انتخاب ویدئو</button>
+              <small id="video-info" class="field-hint" aria-live="polite">{{videoName}}{{^liveMedia}}{{#videoUrl}} · کلیپ آزمایشی{{/videoUrl}}{{/liveMedia}}</small><small id="video-duration" class="field-hint">مدت: {{durationLabel}}</small><button type="button" id="remove-video" class="article-secondary">حذف انتخاب ویدئو</button>
             </div>
-            <div class="editor-field media-field"><span>تصویر کاور</span><label class="cover-drop" id="cover-drop"><svg class="icon"><use href="#i-image"/></svg><strong>انتخاب تصویر یا کشیدن فایل</strong><small>JPG، PNG، WebP · حداکثر ۵ مگابایت</small><input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp" aria-label="انتخاب کاور"></label>
+            <div class="editor-field media-field"><span>تصویر کاور</span>{{^liveMedia}}<label class="cover-drop" id="cover-drop"><svg class="icon"><use href="#i-image"/></svg><strong>انتخاب تصویر یا کشیدن فایل</strong><small>JPG، PNG، WebP · حداکثر ۵ مگابایت</small><input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp" aria-label="انتخاب کاور"></label>{{/liveMedia}}
               <input type="hidden" name="coverKey" id="cover-key" value="{{coverKey}}"><input type="hidden" name="coverName" id="cover-name" value="{{coverName}}">
               <button type="button" class="article-secondary media-library-open" data-pick="image"><svg class="icon"><use href="#i-image"/></svg>انتخاب از کتابخانه رسانه</button><img id="cover-preview" alt="کاور انتخاب‌شده" {{#coverUrl}}src="{{coverUrl}}"{{/coverUrl}}{{^coverUrl}} hidden{{/coverUrl}}><small id="cover-info" class="field-hint" aria-live="polite">{{coverName}}</small><button type="button" id="remove-cover" class="article-secondary">حذف انتخاب تصویر</button>
             </div>
             <div class="editor-current-status"><span>وضعیت فعلی</span><span class="article-status state-{{status}}">{{statusLabel}}</span></div>
             {{/item}}
             <label class="editor-field">دسته‌بندی <span class="required-mark">*</span><select name="category" required><option value="">انتخاب دسته‌بندی</option>{{#categories}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/categories}}</select></label>
-            <p class="field-hint">فقط وضعیت «منتشر شده» برای نمایش عمومی آینده در نظر گرفته می‌شود. در این نسخه انتشار عمومی فعال نیست.</p>
+            {{#liveMedia}}<p class="field-hint">برای انتشار یک فایل MP4 از کتابخانه رسانه انتخاب کنید.</p>{{/liveMedia}}{{^liveMedia}}<p class="field-hint">فقط وضعیت «منتشر شده» برای نمایش عمومی آینده در نظر گرفته می‌شود. در این نسخه انتشار عمومی فعال نیست.</p>{{/liveMedia}}
           </aside>
         </div>
-        <div class="editor-actions"><button type="submit" name="status" value="PUBLISHED" class="article-primary"><svg class="icon"><use href="#i-check"/></svg>انتشار آزمایشی ویدئو</button><button type="submit" name="status" value="DRAFT" class="article-draft">ذخیره پیش‌نویس</button><a class="article-secondary" href="/admin/videos" data-back-list>انصراف</a></div>
+        <div class="editor-actions"><button type="submit" name="status" value="PUBLISHED" class="article-primary"><svg class="icon"><use href="#i-check"/></svg>{{#liveMedia}}انتشار ویدئو{{/liveMedia}}{{^liveMedia}}انتشار آزمایشی ویدئو{{/liveMedia}}</button><button type="submit" name="status" value="DRAFT" class="article-draft">ذخیره پیش‌نویس</button><a class="article-secondary" href="/admin/videos" data-back-list>انصراف</a></div>
       </form>
       <footer class="dashboard-footer">Growthpath · پنل مدیریت مسیر رشد <span>نسخه طراحی رابط کاربری</span></footer>
     </div>

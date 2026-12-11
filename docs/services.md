@@ -25,7 +25,9 @@
 | `VideoService` | پست‌های ویدئویی | `findPublished`, `search`, `getBySlug`, `getById`, `saveDraft`, `publish`, `archive`, `delete`, `countByStatus` |
 | `CategoryService` | دسته‌بندی مشترک محتوا | `list`, `create`, `update`, `delete` (با کنترل وابستگی) |
 | `TagService` | برچسب‌های مقالات، در صورت استفاده | `list`, `create`, `update`, `delete` |
-| `MediaService` | انتخاب و ارجاع به فایل، هماهنگی با DMS | `searchFiles`, `upload`, `getMetadata`, `openContent`, `deleteIfUnused` |
+| `MediaService` | گالری عمومی و تحویل فایل از DMS | `getPublishedVideos`، `streamVideo` و `streamCover` |
+| `AdminMediaService` | کتابخانه و انتخابگر مدیر | فهرست و متادیتای فعال در محدوده، بارگذاری و تحویل فایل |
+| `AdminVideoService` | مدیریت ویدئو | فهرست و آمار، ذخیره، دستهٔ مشترک، تغییر وضعیت و انتشار از طریق `ContentPublicationService` |
 | `ConsultationType` (Enum موجود، نه Service) | فهرست ثابت شش خدمت | `catalogue`؛ بدون CRUD یا جدول |
 | `CommentService` | دیدگاه‌های مقاله، خبر و ویدئو | `listApproved`, `submit`, `search`, `approve`, `reject`, `delete`, `countPending` |
 | `InteractionService` | لایک و شمارش بازدید | `recordView`, `like`, `unlike`, `isLiked`, `getCounts` |
@@ -44,7 +46,7 @@
 | خدمات `/services` | ConsultationType, SiteSettingsService | فهرست ثابت و جزئیات، لینک ارسال پیام با موضوع خدمت |
 | تماس `/contact` | SiteSettingsService, ConsultationType, ContactService, UserService (اختیاری) | اطلاعات تماس، فهرست خدمات، اعتبارسنجی و ثبت پیام، نتیجه ثبت؛ پر کردن اطلاعات حساب در صورت ورود و نیاز |
 | اخبار و مقالات `/articles` | `ContentService.getPublishedArticles()` و `SiteSettingsService.getPublicSettings()` | نمایش خبر و مقاله منتشرشده، جست‌وجوی عنوان و خلاصه، دسته و صفحه‌بندی. کاور فعلاً ثابت است. |
-| بلاگ چندرسانه‌ای `/media` | VideoService, CategoryService, InteractionService, MediaService | گالری ویدئوها، فیلتر، کاور، شمارنده‌ها و لینک مشاهده |
+| بلاگ چندرسانه‌ای `/media` | `MediaService` و `SiteSettingsService` | گالری ویدئوهای منتشرشده، فیلتر دسته، صفحه‌بندی شش‌تایی، پخش MP4، کاور اختیاری و فوتر عمومی |
 
 ### صفحات وابسته عمومی و هویت
 

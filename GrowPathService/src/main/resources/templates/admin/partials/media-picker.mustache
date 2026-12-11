@@ -1,7 +1,7 @@
 {{! Reusable single-selection media dialog; caller supplies typed, allowlisted assets. }}
 <dialog id="media-picker" class="article-dialog media-picker" aria-labelledby="media-picker-title">
   <div class="dialog-header"><h2 id="media-picker-title">انتخاب از کتابخانه رسانه</h2><button type="button" class="article-icon-button" data-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button></div>
-  <p class="field-hint">کتابخانه آزمایشی · تصاویر پروژه و کلیپ‌های سه‌ثانیه‌ای؛ اتصال DMS هنوز انجام نشده است. <a href="/admin/media" target="_blank" rel="noopener" class="media-library-link">مشاهده کتابخانه در زبانه جدید</a></p>
+  <p class="field-hint">{{^liveMedia}}کتابخانه آزمایشی · تصاویر پروژه و کلیپ‌های سه‌ثانیه‌ای؛ اتصال DMS هنوز انجام نشده است. {{/liveMedia}}<a href="/admin/media" target="_blank" rel="noopener" class="media-library-link">مشاهده کتابخانه در زبانه جدید</a></p>
   <div class="picker-tools"><strong id="picker-kind"></strong><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="picker-search" placeholder="جست‌وجو در نام فایل‌ها..." aria-label="جست‌وجوی فایل"></label></div>
   <div class="picker-grid" role="group" aria-label="فایل‌های قابل انتخاب">
     {{#library}}<button type="button" class="picker-card" data-tooltip="انتخاب فایل از کتابخانه رسانه" data-media-key="{{key}}" data-kind="{{kind}}" data-name="{{name}}" data-url="{{url}}" data-seconds="{{seconds}}" aria-pressed="false"><span class="picker-thumb"><img src="{{thumb}}" alt="" loading="lazy">{{#seconds}}<span class="picker-duration">۰۰:۰۳</span>{{/seconds}}</span><strong dir="auto">{{name}}</strong><small>{{kindLabel}}</small></button>{{/library}}

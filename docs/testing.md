@@ -12,10 +12,13 @@ mvn -f Auth/pom.xml clean verify
 mvn -f DMS/pom.xml clean verify
 ```
 
-JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۴۰ تست واحد، ۱۷ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
+JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۴۲ تست واحد، ۲۲ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
 
 | کلاس | نوع | تعداد متد تست | پوشش |
 |---|---|---:|---|
+| `MediaServiceTest` | واحد | ۲ | تنظیم صفحه خارج از محدوده، ساخت کارت و جلوگیری از تماس با DMS برای محتوای غیرعمومی |
+| `PublicMediaHttpTest` | HTTP | ۳ | PostgreSQL و DMS آزمایشی روی loopback. گالری، فیلتر، صفحه‌بندی، فایل کامل و تک‌بازه، کاور، HEAD و پاسخ‌های خطا |
+| `ConnectedAdminMediaHttpTest` | HTTP | ۲ | Auth و DMS آزمایشی روی loopback و PostgreSQL موقت. مجوز مدیر و CSRF، بارگذاری، انتخاب، انتشار، پخش و آرشیو |
 | PageControllerTest | Unit | 4 | مسیر و SEO، منوی فعال، فهرست ثابت خدمات و مدل صفحه‌های خانه و خدمات |
 | ContentServiceTest | Unit | 3 | عناوین خانه، حالت محتوای خالی و محدودسازی جست‌وجوی فهرست عمومی مقاله |
 | SiteSettingsServiceTest | Unit | 3 | اطلاعات عمومی، اعتبار پیوندهای اجتماعی و حالت تنظیمات خالی |

@@ -1,6 +1,6 @@
 package com.growthpath.service;
 
-import com.growthpath.client.dms.DmsVideoPublicationCheck;
+import com.growthpath.client.dms.DmsFileClient;
 
 import com.growthpath.domain.entity.Content.ContentStatus;
 import com.growthpath.domain.entity.Content.ContentType;
@@ -19,7 +19,7 @@ import java.util.UUID;
 public class ContentPublicationService {
 
     private final ContentRepository contents;
-    private final DmsVideoPublicationCheck videos;
+    private final DmsFileClient videos;
 
     /**
      * Publishes saved content for an already authorized actor and preserves its first publication date.

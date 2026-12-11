@@ -100,6 +100,7 @@
   // Editor state holds browser-only object URLs. Only names and allowlisted IDs are submitted.
   const editor = $('video-editor');
   if (editor) {
+    const liveMedia = editor.hasAttribute('data-live-media');
     const body = $('video-body'), summary = $('summary'), preview = $('editor-preview'), toggle = $('toggle-preview');
     let dirty = false;
     const markDirty = () => { dirty = true; };
@@ -130,8 +131,8 @@
     }
     function select(kind, {key='', name, url, seconds=0, local=false}) {
       const m=media[kind]; clearSource(kind);
-      m.key.value=key; m.name.value=name; m.info.textContent=name+(local?' · فقط پیش‌نمایش محلی':' · فایل نمونه کتابخانه');
-      if(!local) m.input.value=''; else m.url=url;
+      m.key.value=key; m.name.value=name; m.info.textContent=name+(local?' · فقط پیش‌نمایش محلی':liveMedia?'':' · فایل نمونه کتابخانه');
+      if(local) m.url=url; else if(m.input) m.input.value='';
       if(kind==='video') setDuration(seconds);
       m.view.src=url; m.view.hidden=false; markDirty();
     }
@@ -145,15 +146,17 @@
       select(kind,{name:file.name,url:URL.createObjectURL(file),local:true});
     }
     for (const [kind,m] of Object.entries(media)) {
-      m.input.addEventListener('change',()=>localFile(kind,m.input.files[0]));
-      m.drop.addEventListener('dragover',e=>{e.preventDefault();m.drop.classList.add('dragging');});
-      m.drop.addEventListener('dragleave',()=>m.drop.classList.remove('dragging'));
-      m.drop.addEventListener('drop',e=>{e.preventDefault();m.drop.classList.remove('dragging');localFile(kind,e.dataTransfer.files[0]);});
-      $(kind==='video'?'remove-video':'remove-cover').addEventListener('click',()=>{clearSource(kind);m.key.value=m.name.value=m.input.value=m.info.textContent='';if(kind==='video')setDuration(0);markDirty();});
+      if (m.input) {
+        m.input.addEventListener('change',()=>localFile(kind,m.input.files[0]));
+        m.drop.addEventListener('dragover',e=>{e.preventDefault();m.drop.classList.add('dragging');});
+        m.drop.addEventListener('dragleave',()=>m.drop.classList.remove('dragging'));
+        m.drop.addEventListener('drop',e=>{e.preventDefault();m.drop.classList.remove('dragging');localFile(kind,e.dataTransfer.files[0]);});
+      }
+      $(kind==='video'?'remove-video':'remove-cover').addEventListener('click',()=>{clearSource(kind);m.key.value=m.name.value=m.info.textContent='';if(m.input)m.input.value='';if(kind==='video')setDuration(0);markDirty();});
       m.view.addEventListener('error',()=>{ if(m.view.hasAttribute('src')) m.info.textContent='پیش‌نمایش فایل در این مرورگر ممکن نیست؛ فایل دیگری انتخاب کنید.'; });
     }
     // The local duration is advisory metadata, not trusted DMS metadata.
-    media.video.view.addEventListener('loadedmetadata',()=>{if(media.video.url)setDuration(media.video.view.duration);});
+    media.video.view.addEventListener('loadedmetadata',()=>{if(media.video.url || liveMedia && Number($('duration').value) === 0) setDuration(media.video.view.duration);});
     // The picker enforces the requested type, with explicit confirmation and no unsafe HTML insertion.
     const picker=$('media-picker'), cards=[...picker.querySelectorAll('[data-media-key]')], search=$('picker-search'), confirm=$('picker-confirm');
     let kind, chosen;
@@ -169,7 +172,7 @@
     cards.forEach(card=>card.addEventListener('click',()=>{if(card.hidden||card.dataset.kind!==kind)return;chosen=card;showCards();}));
     confirm.addEventListener('click',()=>{if(!chosen||chosen.dataset.kind!==kind)return;const d=chosen.dataset;select(kind,{key:d.mediaKey,name:d.name,url:d.url,seconds:Number(d.seconds)});picker.close();});
     // Draft may omit a video; publish must have a selection. Server repeats the validation.
-    editor.addEventListener('submit',event=>{if(event.submitter?.value==='PUBLISHED'&&!media.video.name.value){event.preventDefault();media.video.info.textContent='برای انتشار آزمایشی یک فایل ویدئو انتخاب کنید.';media.video.input.focus();return;}dirty=false;});
+    editor.addEventListener('submit',event=>{if(event.submitter?.value==='PUBLISHED'&&!(liveMedia?media.video.key.value:media.video.name.value)){event.preventDefault();media.video.info.textContent='برای انتشار یک فایل ویدئو انتخاب کنید.';(media.video.input || document.querySelector('[data-pick="video"]')).focus();return;}dirty=false;});
     document.querySelectorAll('a[href^="/"]').forEach(link=>link.addEventListener('click',event=>{if(!dirty||link.id==='discard-confirm'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target==='_blank')return;event.preventDefault();$('discard-confirm').href=link.href;dialogOpen($('discard-dialog'));}));
     $('discard-confirm').addEventListener('click',()=>{dirty=false;});
     window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});

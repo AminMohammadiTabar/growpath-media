@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /** Hybrid video-management UI. Session metadata is demonstrative; no upload or public publication occurs. */
 @Controller
+@ConditionalOnProperty(name = "growthpath.admin-media.enabled", havingValue = "false", matchIfMissing = true)
 @RequestMapping("/admin/videos")
 public class AdminVideosController {
     private static final String KEY = "growthPathVideoDemo";
