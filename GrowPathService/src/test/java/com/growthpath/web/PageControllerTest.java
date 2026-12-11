@@ -1,5 +1,6 @@
 package com.growthpath.web;
 
+import com.growthpath.service.ContactService;
 import com.growthpath.service.ContentService;
 import com.growthpath.service.SiteSettingsService;
 import org.junit.jupiter.api.Test;
@@ -15,7 +16,7 @@ import static org.mockito.Mockito.when;
 class PageControllerTest {
     private final ContentService content = mock(ContentService.class);
     private final SiteSettingsService siteSettings = mock(SiteSettingsService.class);
-    private final PageController controller = new PageController(content, siteSettings);
+    private final PageController controller = new PageController(content, siteSettings, mock(ContactService.class));
     private record Page(String view, String flag, Function<ExtendedModelMap, String> handler) {}
 
     @Test
@@ -25,7 +26,7 @@ class PageControllerTest {
                 new Page("services", "isServices", controller::services),
                 new Page("articles", "isArticles", controller::articles),
                 new Page("media", "isMedia", controller::media),
-                new Page("contact", "isContact", controller::contact));
+                new Page("contact", "isContact", model -> controller.contact("", model)));
         for (var page : pages) {
             var model = new ExtendedModelMap();
             // Act and assert: route, SEO metadata, and exactly one active navigation flag.
@@ -75,13 +76,15 @@ class PageControllerTest {
         var contact = new ExtendedModelMap();
         controller.home(home);
         controller.services(services);
-        controller.contact(contact);
+        controller.contact("", contact);
         var catalogue = ConsultationType.catalogue();
         assertEquals(6, catalogue.size());
         assertEquals(6, catalogue.stream().map(item -> item.get("anchor")).distinct().count());
         assertEquals(6, catalogue.stream().map(item -> item.get("label")).distinct().count());
         assertEquals(catalogue, home.get("serviceTypes"));
         assertEquals(catalogue, services.get("serviceTypes"));
-        assertEquals(catalogue, contact.get("serviceTypes"));
+        var contactOptions = (List<?>) contact.get("serviceTypes");
+        assertEquals(catalogue.stream().map(item -> item.get("label")).toList(),
+                contactOptions.stream().map(item -> ((java.util.Map<?, ?>) item).get("label")).toList());
     }
 }

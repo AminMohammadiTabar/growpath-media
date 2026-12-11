@@ -43,27 +43,6 @@
     }
   }
 
-  // Demo-only contact message interaction: no message is stored or sent to a server.
-  const form = document.querySelector('#contact-message-form');
-  const status = document.querySelector('#form-status');
-  if (form && status) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      status.textContent = 'فرم در نسخه نمایشی بررسی شد. برای دریافت واقعی پیام‌ها، باید فرم به بک‌اند یا سرویس فرم متصل شود.';
-      form.reset();
-      if (subjectSelect) {
-        const params = new URLSearchParams(window.location.search);
-        const requestedSubject = params.get('subject');
-        if (requestedSubject) {
-          const option = Array.from(subjectSelect.options).find((item) => item.text.trim() === requestedSubject.trim());
-          if (option) subjectSelect.value = option.value || option.text;
-        }
-      }
-    });
-  }
-
-
   // Article search and category filters.
   const articleCards = Array.from(document.querySelectorAll('[data-article-card]'));
   const articleSearch = document.querySelector('#article-search');

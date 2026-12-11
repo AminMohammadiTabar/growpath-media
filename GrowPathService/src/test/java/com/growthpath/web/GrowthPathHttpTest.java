@@ -255,7 +255,43 @@ class GrowthPathHttpTest {
         assertTrue(get(client, "/admin/dashboard").body().contains("href=\"/admin/comments\""));
         assertEquals(200, get(client, "/js/admin-comments.js").statusCode());
     }
-    /** The prototype exposes its view and assets, never a real message submission or mutation endpoint. */
+    @Test
+    void validContactMessagePersistsAndRefreshKeepsOneRow() throws Exception {
+        var client = client();
+        String email = java.util.UUID.randomUUID() + "@example.invalid";
+        String subject = ConsultationType.PARENTING.label();
+        try {
+            assertTrue(get(client, "/contact.html?subject=" + URLEncoder.encode(subject, StandardCharsets.UTF_8))
+                    .body().contains("<option selected>" + subject + "</option>"));
+            var result = post(client, "/contact", Map.of("name", "نام آزمایشی", "phone", "۰۹۱۲۱۲۳۴۵۶۷",
+                    "subject", subject, "email", email, "message", "متن آزمایشی"));
+            assertEquals(302, result.statusCode());
+            assertEquals("/contact#contact-form", result.headers().firstValue("Location").orElseThrow());
+            assertTrue(get(client, "/contact").body().contains("پیام شما ثبت شد."));
+            assertFalse(get(client, "/contact").body().contains("پیام شما ثبت شد."));
+            var row = jdbc.queryForMap("SELECT subject_code, status, phone_number FROM contact_messages WHERE email = ?", email);
+            assertEquals("PARENTING", row.get("subject_code"));
+            assertEquals("NEW", row.get("status"));
+            assertEquals("09121234567", row.get("phone_number"));
+        } finally {
+            jdbc.update("DELETE FROM contact_messages WHERE email = ?", email);
+        }
+    }
+
+    @Test
+    void invalidContactMessageReturnsFormWithEscapedValuesAndNoNewRow() throws Exception {
+        String email = java.util.UUID.randomUUID() + "@example.invalid";
+        var result = post(client(), "/contact", Map.of("name", "نام", "phone", "09121234567",
+                "subject", "UNKNOWN", "email", email, "message", "<test>"));
+        assertEquals(400, result.statusCode());
+        assertEquals("no-store", result.headers().firstValue("Cache-Control").orElseThrow());
+        assertTrue(result.body().contains("موضوع پیام را از فهرست انتخاب کنید."));
+        assertTrue(result.body().contains("&lt;test&gt;"));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM contact_messages WHERE email = ?",
+                Integer.class, email));
+    }
+
+    /** Inbox management still exposes its prototype view and assets. */
     @Test
     void contactInboxRouteAndNavigation() throws Exception {
         var client = client();

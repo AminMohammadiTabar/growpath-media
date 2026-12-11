@@ -508,7 +508,7 @@ class BrowserRegressionTest(unittest.TestCase):
                 if asset.startswith('/'): self.assertTrue((static/asset.lstrip('/')).is_file(),asset)
             self.assertTrue(self.page.evaluate('document.fonts.check("16px Vazirmatn")'))
     def test_service_contact_form(self):
-        """Follow service links and confirm the selected subject survives demo submission."""
+        """Follow service links and confirm the browser submits the selected subject to the server."""
         self.go('/services')
         hrefs=self.page.locator('a[href^="/contact?subject="]').evaluate_all('(nodes)=>nodes.map(n=>n.getAttribute("href"))')
         self.assertEqual(6,len(hrefs))
@@ -517,10 +517,16 @@ class BrowserRegressionTest(unittest.TestCase):
             subject=self.page.evaluate('new URLSearchParams(location.search).get("subject")')
             expect(self.page.locator('#subject-select')).to_have_value(subject)
         self.page.locator('[name=name]').fill('والد آزمایشی');self.page.locator('[name=phone]').fill('09123456789');self.page.locator('[name=message]').fill('پیام آزمایشی')
+        # Let production listeners run, then capture the native submit in the offline fixture.
+        self.page.evaluate("""() => window.addEventListener('submit', event => {
+            const form = event.target;
+            window.contactSubmit = {method:form.method, action:form.getAttribute('action'),
+                subject:new FormData(form).get('subject'), cancelled:event.defaultPrevented};
+            event.preventDefault();
+        })""")
         self.page.locator('#contact-message-form button[type=submit]').click()
-        expect(self.page.locator('#form-status')).to_contain_text('نسخه نمایشی')
-        expect(self.page.locator('[name=name]')).to_have_value('')
-        expect(self.page.locator('#subject-select')).to_have_value(subject)
+        self.assertEqual(dict(method='post',action='/contact',subject=subject,cancelled=False),
+                         self.page.evaluate('window.contactSubmit'))
     def test_public_articles(self):
         """Exercise category and text filters, empty state and expandable content."""
         self.go('/articles');expect(self.page.locator('[data-article-card]:visible')).to_have_count(6)

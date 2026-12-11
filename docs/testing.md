@@ -12,7 +12,7 @@ mvn -f Auth/pom.xml clean verify
 mvn -f DMS/pom.xml clean verify
 ```
 
-JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۳۲ تست واحد، ۱۴ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
+JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۳۹ تست واحد، ۱۶ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
 
 | کلاس | نوع | تعداد متد تست | پوشش |
 |---|---|---:|---|
@@ -27,7 +27,8 @@ JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می
 | AdminContactsControllerTest | Unit | 1 | View صندوق پیام مراجعین بدون داده واقعی |
 | AdminUsersControllerTest | Unit | 1 | View مدیریت حساب و پرچم‌های مشترک |
 | AdminSettingsControllerTest | Unit | 1 | چهار گروه تنظیمات و عدم وجود مدل/ذخیره واقعی |
-| GrowthPathHttpTest | Integration | 14 | اجرای Spring Boot روی پورت تصادفی، رندر واقعی Mustache، مسیرها، فایل‌ها، درخواست‌های POST، جداسازی نشست و تنظیمات GET-only |
+| ContactServiceTest | Unit | 7 | ثبت پیام، ارقام فارسی، موضوع ثابت، ایمیل اختیاری و رد ورودی نامعتبر |
+| GrowthPathHttpTest | Integration | 16 | اجرای Spring Boot روی پورت تصادفی، رندر واقعی Mustache، مسیرها، فایل‌ها، درخواست‌های POST، جداسازی نشست و تنظیمات GET-only |
 | ContentLikeRepositoryTest | Integration | 1 | شمارش لایک هر محتوا و بازیابی لایک بر اساس هر دو بخش کلید مرکب در PostgreSQL |
 | GrowthPathDatabaseMigrationTest | Integration | 1 | ثبت نسخه‌های ۱ و ۲ در تاریخچه Flyway و وجود ۹ جدول دامنه |
 | UiDataModelAlignmentTest | Integration | 11 | جست‌وجو و فیلتر، سقف فیلدهای فرم، قواعد انتشار و اعتبارسنجی گیرنده در JPA و PostgreSQL |

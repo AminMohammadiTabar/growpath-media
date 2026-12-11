@@ -1,4 +1,4 @@
-{{! Contact details and demo contact message form; no actual submission endpoint. }}
+{{! Public contact settings and the server-submitted contact form. }}
 {{>partials/head}}
 <body>
 {{>partials/header}}
@@ -9,22 +9,22 @@
       <div class="page-hero-image"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/family-counseling.webp" alt="خانواده در اتاق مشاوره در حال گفت‌وگو با مشاور"><div class="rainbow-corner" aria-hidden="true"></div></div>
     </div></section>
 
-    {{! Contact placeholders and demonstration form. }}
+    {{! Contact settings with placeholders until the center provides public details. }}
     <section class="section contact-main" id="contact-details"><div class="container contact-layout">
       <div class="contact-info-column">
         <div class="section-heading align-right"><span class="section-kicker">راه‌های ارتباطی</span><h2>در تماس با <span class="text-gradient">ما</span></h2><p>اطلاعات تماس مجموعه را در این بخش قرار دهید.</p></div>
-        <div class="contact-info-card info-purple"><span class="info-icon">☎</span><div><h3>تماس تلفنی</h3><p>شماره تماس مجموعه</p><b>شماره تماس درج شود</b></div></div>
-        <div class="contact-info-card info-green"><span class="info-icon">◉</span><div><h3>پیام‌رسان</h3><p>برای هماهنگی و پرسش‌های اولیه</p><b>شماره پیام‌رسان درج شود</b></div></div>
-        <div class="contact-info-card info-orange"><span class="info-icon">⌖</span><div><h3>آدرس مرکز</h3><p>نشانی دقیق پس از نهایی‌شدن اطلاعات مجموعه درج می‌شود.</p></div></div>
+        <div class="contact-info-card info-purple"><span class="info-icon">☎</span><div><h3>تماس تلفنی</h3><p>شماره تماس مجموعه</p><b>{{#publicSite.phone}}{{.}}{{/publicSite.phone}}{{^publicSite.phone}}شماره تماس درج شود{{/publicSite.phone}}</b></div></div>
+        <div class="contact-info-card info-green"><span class="info-icon">◉</span><div><h3>پیام‌رسان</h3><p>برای هماهنگی و پرسش‌های اولیه</p>{{#publicSite.whatsappUrl}}<a href="{{.}}">ارتباط در واتساپ</a>{{/publicSite.whatsappUrl}}{{^publicSite.whatsappUrl}}<b>راه ارتباط از طریق پیام‌رسان درج شود</b>{{/publicSite.whatsappUrl}}</div></div>
+        <div class="contact-info-card info-orange"><span class="info-icon">⌖</span><div><h3>آدرس مرکز</h3><p>{{#publicSite.address}}{{.}}{{/publicSite.address}}{{^publicSite.address}}نشانی دقیق پس از نهایی‌شدن اطلاعات مجموعه درج می‌شود.{{/publicSite.address}}</p></div></div>
         <div class="contact-info-card info-blue"><span class="info-icon">◷</span><div><h3>ساعات پاسخ‌گویی</h3><p>روزها و ساعت‌های کاری را اینجا وارد کنید.</p></div></div>
-        <div class="contact-info-card info-pink"><span class="info-icon">◎</span><div><h3>شبکه‌های اجتماعی</h3><p>پیوند شبکه‌های اجتماعی مجموعه را اضافه کنید.</p><div class="social-links" aria-label="شبکه‌های اجتماعی">
-          <a class="social-whatsapp" href="#" aria-disabled="true" tabindex="-1" data-unconfigured-social aria-label="واتساپ" title="واتساپ" data-tooltip="واتساپ؛ پیوند هنوز تنظیم نشده است">
+        <div class="contact-info-card info-pink"><span class="info-icon">◎</span><div><h3>شبکه‌های اجتماعی</h3><p>صفحه‌های رسمی مجموعه را دنبال کنید.</p><div class="social-links" aria-label="شبکه‌های اجتماعی">
+          <a class="social-whatsapp" {{#publicSite.whatsappUrl}}href="{{.}}" data-tooltip="واتساپ"{{/publicSite.whatsappUrl}}{{^publicSite.whatsappUrl}}href="#" aria-disabled="true" tabindex="-1" data-unconfigured-social data-tooltip="واتساپ؛ پیوند هنوز تنظیم نشده است"{{/publicSite.whatsappUrl}} aria-label="واتساپ" title="واتساپ">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 22.8 11.8c0-3.1-1.2-6.1-3.4-8.3ZM12 20a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6.9 1-3.5-.3-.4A9.8 9.8 0 1 1 12 20Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4Z" fill="currentColor"/></svg>
           </a>
-          <a class="social-telegram" href="#" aria-disabled="true" tabindex="-1" data-unconfigured-social aria-label="تلگرام" title="تلگرام" data-tooltip="تلگرام؛ پیوند هنوز تنظیم نشده است">
+          <a class="social-telegram" {{#publicSite.telegramUrl}}href="{{.}}" data-tooltip="تلگرام"{{/publicSite.telegramUrl}}{{^publicSite.telegramUrl}}href="#" aria-disabled="true" tabindex="-1" data-unconfigured-social data-tooltip="تلگرام؛ پیوند هنوز تنظیم نشده است"{{/publicSite.telegramUrl}} aria-label="تلگرام" title="تلگرام">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2 11 13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 2-7 20-4-9-9-4 20-7Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="social-instagram" href="#" aria-disabled="true" tabindex="-1" data-unconfigured-social aria-label="اینستاگرام" title="اینستاگرام" data-tooltip="اینستاگرام؛ پیوند هنوز تنظیم نشده است">
+          <a class="social-instagram" {{#publicSite.instagramUrl}}href="{{.}}" data-tooltip="اینستاگرام"{{/publicSite.instagramUrl}}{{^publicSite.instagramUrl}}href="#" aria-disabled="true" tabindex="-1" data-unconfigured-social data-tooltip="اینستاگرام؛ پیوند هنوز تنظیم نشده است"{{/publicSite.instagramUrl}} aria-label="اینستاگرام" title="اینستاگرام">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="18" cy="6.2" r="1.25" fill="currentColor"/></svg>
           </a>
         </div></div></div>
@@ -33,17 +33,16 @@
       <div class="form-card" id="contact-form">
         <div class="form-heading"><span class="form-icon">✉</span><div><h2>فرم ارتباط با ما</h2><p>پرسش یا پیام خود را برای مجموعه بنویسید.</p></div></div>
         <form id="contact-message-form" method="post" action="/contact">
-          <noscript>این فرم نمایشی است و برای بررسی محلی به JavaScript نیاز دارد.</noscript>
           <div class="form-grid">
-            <label>نام و نام خانوادگی <em>*</em><input type="text" name="name" placeholder="مثلاً: سارا احمدی" autocomplete="name" required></label>
-            <label>شماره تماس <em>*</em><input type="tel" name="phone" placeholder="مثلاً: ۰۹۱۲۱۲۳۴۵۶۷" autocomplete="tel" inputmode="tel" required></label>
-            <label>موضوع پیام <em>*</em><select name="subject" id="subject-select" required><option value="">انتخاب کنید</option>{{#serviceTypes}}<option>{{label}}</option>{{/serviceTypes}}<option>سایر موارد</option></select></label>
-            <label>ایمیل (اختیاری)<input type="email" name="email" autocomplete="email" placeholder="name@example.com"></label>
-            <label class="full-field">پیام شما <em>*</em><textarea name="message" rows="5" required placeholder="کمی درباره موضوعی که مایلید مطرح کنید بنویسید..."></textarea></label>
+            <label>نام و نام خانوادگی <em>*</em><input type="text" name="name" placeholder="مثلاً: سارا احمدی" autocomplete="name" maxlength="100" value="{{#contactName}}{{.}}{{/contactName}}" required></label>
+            <label>شماره تماس <em>*</em><input type="tel" name="phone" placeholder="مثلاً: ۰۹۱۲۱۲۳۴۵۶۷" autocomplete="tel" inputmode="tel" maxlength="40" value="{{#contactPhone}}{{.}}{{/contactPhone}}" required></label>
+            <label>موضوع پیام <em>*</em><select name="subject" id="subject-select" required><option value="">انتخاب کنید</option>{{#serviceTypes}}<option{{#selected}} selected{{/selected}}>{{label}}</option>{{/serviceTypes}}<option{{#otherSubjectSelected}} selected{{/otherSubjectSelected}}>سایر موارد</option></select></label>
+            <label>ایمیل (اختیاری)<input type="email" name="email" autocomplete="email" maxlength="320" value="{{#contactEmail}}{{.}}{{/contactEmail}}" placeholder="name@example.com"></label>
+            <label class="full-field">پیام شما <em>*</em><textarea name="message" rows="5" maxlength="3000" required placeholder="کمی درباره موضوعی که مایلید مطرح کنید بنویسید...">{{#contactMessage}}{{.}}{{/contactMessage}}</textarea></label>
           </div>
           <button class="btn btn-primary form-submit" type="submit">ارسال پیام <span>←</span></button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <p class="form-privacy">اطلاعات شما فقط برای پیگیری همین پیام در نظر گرفته شده است. برای ارسال واقعی فرم، اتصال به سرویس سمت سرور لازم است.</p>
+          <p class="form-status{{#contactError}} form-status-error{{/contactError}}" id="form-status" role="status" aria-live="polite">{{#contactSent}}پیام شما ثبت شد.{{/contactSent}}{{#contactError}}{{.}}{{/contactError}}</p>
+          <p class="form-privacy">اطلاعات شما فقط برای پیگیری همین پیام در نظر گرفته شده است.</p>
         </form>
       </div>
     </div></section>
@@ -57,7 +56,7 @@
     {{! Expandable frequently asked questions. }}
     <section class="section faq-section"><div class="container"><div class="section-heading"><span class="section-kicker">پیش از تماس</span><h2>سوالات <span class="text-gradient">متداول</span></h2><p>پاسخ چند پرسش رایج درباره ارتباط و خدمات مشاوره.</p></div>
       <div class="faq-list">
-        <details class="faq-item"><summary>چگونه می‌توانم با مجموعه ارتباط بگیرم؟<span>＋</span></summary><p>فرم همین صفحه را تکمیل کنید. پس از اتصال فرم به سامانه دریافت پیام، اطلاعات برای بررسی و هماهنگی ارسال خواهد شد.</p></details>
+        <details class="faq-item"><summary>چگونه می‌توانم با مجموعه ارتباط بگیرم؟<span>＋</span></summary><p>فرم همین صفحه را تکمیل کنید. پیام شما برای بررسی و هماهنگی ثبت می‌شود.</p></details>
         <details class="faq-item"><summary>آیا امکان برگزاری جلسه آنلاین وجود دارد؟<span>＋</span></summary><p>در صورت ارائه این خدمت توسط مجموعه، می‌توانید هنگام ارسال پیام، تمایل خود به جلسه آنلاین را در بخش پیام بنویسید.</p></details>
         <details class="faq-item"><summary>چه اطلاعاتی برای شروع لازم است؟<span>＋</span></summary><p>نام و راه ارتباطی شما و توضیح کوتاهی درباره موضوع پیام برای شروع هماهنگی کافی است. از ارسال اطلاعات حساس غیرضروری خودداری کنید.</p></details>
       </div>
