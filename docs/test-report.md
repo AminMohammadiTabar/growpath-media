@@ -1,5 +1,27 @@
 # گزارش کنترل کیفیت مسیر رشد
 
+## صفحه خدمات — ۲۰۲۶-۱۲-۱۱
+
+مسیرهای `/services` و `/services.html` از `SiteSettingsService.getPublicSettings()` با JavaDoc و لاگ DEBUG موجود استفاده می‌کنند. تست واحد اتصال مدل و تست HTTP شش کارت، لینک موضوع فرم تماس، ایمیل عمومی، پیوند مجاز و غیرفعال‌ماندن پیوند نامعتبر را بررسی کردند.
+
+| اجرا | نتیجه |
+| --- | --- |
+| `mvn -B -f GrowPathService/pom.xml clean verify` | ۶۸/۶۸ موفق با JDK 25 و PostgreSQL 17 موقت |
+| `python -X utf8 -m unittest discover -s tests -p test_ui.py -v` | ۴۰/۴۰ موفق در Chrome، شامل انتقال موضوع از کارت خدمات به فرم تماس |
+
+در اجرای نخست، تست HTTP رشتهٔ escapeشدهٔ HTML را با نشانی فرم مقایسه کرد و یک assertion ناموفق شد. مقایسه پس از decode استاندارد HTML انجام شد و اجرای کامل بعدی موفق بود.
+
+## سرویس‌های صفحه خانه — ۲۰۲۶-۱۲-۱۱
+
+هر دو متد خواندنی خانه JavaDoc و لاگ DEBUG دارند. لاگ فقط وجود تنظیمات یا محتوا را ثبت می‌کند. برای مشاهده آن در اجرای محلی، `LOGGING_LEVEL_COM_GROWTHPATH_SERVICE=DEBUG` را تنظیم کنید.
+
+| اجرا | نتیجه |
+| --- | --- |
+| `mvn -B -f GrowPathService/pom.xml clean verify` | ۶۶/۶۶ موفق با JDK 25 و PostgreSQL 17 موقت. هفت سناریوی جدید شامل نتیجه عادی، داده خالی، لینک نامعتبر، انتقال مدل و رندر دو مسیر خانه هستند. |
+| `python -X utf8 -m unittest discover -s tests -p test_ui.py -v` | ۴۰/۴۰ موفق در Chrome. |
+
+تست HTTP درج داده آزمایشی واقعی در PostgreSQL، نمایش عنوان منتشرشده، escape عنوان، پنهان‌ماندن پیش‌نویس و نمایش ایمیل عمومی را روی `/` و `/index.html` بررسی می‌کند.
+
 <a id="ui-data-alignment-2026-12-09"></a>
 ## تطبیق مدل داده و رابط کاربری — ۲۰۲۶-۱۲-۰۹
 

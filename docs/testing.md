@@ -12,11 +12,13 @@ mvn -f Auth/pom.xml clean verify
 mvn -f DMS/pom.xml clean verify
 ```
 
-JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۲۵ تست واحد، ۱۲ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
+JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می‌کند. تست‌های Growth Path شامل ۳۲ تست واحد، ۱۴ تست HTTP و ۲۲ تست یکپارچه برای Repository، مهاجرت و اعتبارسنجی انتشار هستند.
 
 | کلاس | نوع | تعداد متد تست | پوشش |
 |---|---|---:|---|
-| PageControllerTest | Unit | 2 | هر پنج صفحه، SEO، وضعیت فعال منو و فهرست ثابت خدمات |
+| PageControllerTest | Unit | 4 | مسیر و SEO، منوی فعال، فهرست ثابت خدمات و مدل صفحه‌های خانه و خدمات |
+| ContentServiceTest | Unit | 2 | عناوین منتشرشده در کارت‌های خانه و حالت محتوای خالی |
+| SiteSettingsServiceTest | Unit | 3 | اطلاعات عمومی، اعتبار پیوندهای اجتماعی و حالت تنظیمات خالی |
 | AdminDashboardControllerTest | Unit | 3 | Redirect، مدل چهار شاخص و جمع وضعیت‌های دیدگاه |
 | AdminArticlesControllerTest | Unit | 6 | ایجاد/ویرایش/انتشار، پیش‌نمایش، اعتبارسنجی، بایگانی/حذف، شناسه نامعتبر، دسته‌بندی و جداسازی نشست |
 | AdminVideosControllerTest | Unit | 7 | ایجاد/ویرایش/انتشار آزمایشی، شناسه و نوع رسانه، نام فایل، اعتبارسنجی، عملیات کوتاه و جداسازی نشست |
@@ -25,7 +27,7 @@ JUnit Jupiter از وابستگی `spring-boot-starter-test` استفاده می
 | AdminContactsControllerTest | Unit | 1 | View صندوق پیام مراجعین بدون داده واقعی |
 | AdminUsersControllerTest | Unit | 1 | View مدیریت حساب و پرچم‌های مشترک |
 | AdminSettingsControllerTest | Unit | 1 | چهار گروه تنظیمات و عدم وجود مدل/ذخیره واقعی |
-| GrowthPathHttpTest | Integration | 12 | اجرای Spring Boot روی پورت تصادفی، رندر واقعی Mustache، مسیرها، فایل‌ها، درخواست‌های POST، جداسازی نشست و تنظیمات GET-only |
+| GrowthPathHttpTest | Integration | 14 | اجرای Spring Boot روی پورت تصادفی، رندر واقعی Mustache، مسیرها، فایل‌ها، درخواست‌های POST، جداسازی نشست و تنظیمات GET-only |
 | ContentLikeRepositoryTest | Integration | 1 | شمارش لایک هر محتوا و بازیابی لایک بر اساس هر دو بخش کلید مرکب در PostgreSQL |
 | GrowthPathDatabaseMigrationTest | Integration | 1 | ثبت نسخه‌های ۱ و ۲ در تاریخچه Flyway و وجود ۹ جدول دامنه |
 | UiDataModelAlignmentTest | Integration | 11 | جست‌وجو و فیلتر، سقف فیلدهای فرم، قواعد انتشار و اعتبارسنجی گیرنده در JPA و PostgreSQL |

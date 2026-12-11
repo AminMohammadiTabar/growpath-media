@@ -54,6 +54,10 @@ public interface ContentRepository extends JpaRepository<Content, Long> {
     List<Content> findTop6ByContentTypeAndStatusOrderByPublishedAtDesc(
             ContentType type, ContentStatus status);
 
+    /** Latest item across the given types, with a deterministic tie-break for equal publication times. */
+    Optional<Content> findFirstByContentTypeInAndStatusOrderByPublishedAtDescIdDesc(
+            List<ContentType> contentTypes, ContentStatus status);
+
     /** بررسی یکتایی slug پیش از ذخیره. */
     boolean existsBySlug(String slug);
 }

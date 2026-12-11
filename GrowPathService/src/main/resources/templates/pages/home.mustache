@@ -112,8 +112,8 @@
     <section class="section home-magazine-links section-tint"><div class="container">
       <div class="section-heading"><span class="section-kicker">مسیر رشد در دنیای محتوا</span><h2>بیشتر <span class="text-gradient">بدانیم و ببینیم</span></h2><p>مطالب آموزشی را بخوانید یا نکته‌های کوتاه را در قالب ویدئو دنبال کنید.</p></div>
       <div class="magazine-link-grid">
-        <a class="magazine-link-card" href="/articles"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان در حال مطالعه"><span><b>خبرها و مقالات</b><small>نکته‌ها و راهکارهای کاربردی برای والدین و دانش‌آموزان</small><strong>مطالعه مطالب ←</strong></span></a>
-        <a class="magazine-link-card" href="/media"><img width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" src="/images/hero-kids.webp" alt="کودکان شاد در حال بازی"><span><b>بلاگ ویدئویی</b><small>ویدئوهای کوتاه درباره رشد کودک، فرزندپروری و یادگیری</small><strong>تماشای ویدئوها ←</strong></span></a>
+        <a class="magazine-link-card" href="/articles"><img width="1672" height="941" loading="lazy" decoding="async" src="/images/students-study.webp" alt="دانش‌آموزان در حال مطالعه"><span><b>خبرها و مقالات</b><small>{{#homeHighlights.articleTitle}}{{.}}{{/homeHighlights.articleTitle}}{{^homeHighlights.articleTitle}}نکته‌ها و راهکارهای کاربردی برای والدین و دانش‌آموزان{{/homeHighlights.articleTitle}}</small><strong>مطالعه مطالب ←</strong></span></a>
+        <a class="magazine-link-card" href="/media"><img width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" src="/images/hero-kids.webp" alt="کودکان شاد در حال بازی"><span><b>بلاگ ویدئویی</b><small>{{#homeHighlights.videoTitle}}{{.}}{{/homeHighlights.videoTitle}}{{^homeHighlights.videoTitle}}ویدئوهای کوتاه درباره رشد کودک، فرزندپروری و یادگیری{{/homeHighlights.videoTitle}}</small><strong>تماشای ویدئوها ←</strong></span></a>
       </div>
     </div></section>
 

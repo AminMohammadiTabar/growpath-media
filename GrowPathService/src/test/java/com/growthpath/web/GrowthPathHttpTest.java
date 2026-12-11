@@ -1,6 +1,9 @@
 package com.growthpath.web;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.util.HtmlUtils;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import java.net.CookieManager;
@@ -22,6 +25,9 @@ class GrowthPathHttpTest {
     @LocalServerPort
     private int port;
 
+    @Autowired
+    private JdbcTemplate jdbc;
+
     /** Each client owns a cookie jar to model a separate browser session. */
     private HttpClient client() {
         return HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL))
@@ -41,6 +47,69 @@ class GrowthPathHttpTest {
                 + "=" + URLEncoder.encode(e.getValue(), StandardCharsets.UTF_8)).collect(Collectors.joining("&"));
         return client.send(HttpRequest.newBuilder(uri(path)).header("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
                 .POST(HttpRequest.BodyPublishers.ofString(body)).build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void homeRendersPublishedHighlightsAndPublicFooterOnBothRoutes() throws Exception {
+        String key = java.util.UUID.randomUUID().toString();
+        Long categoryId = jdbc.queryForObject("INSERT INTO categories(name) VALUES (?) RETURNING id",
+                Long.class, key);
+        String previousEmail = jdbc.queryForObject("SELECT contact_email FROM site_settings WHERE id = 1", String.class);
+        try {
+            jdbc.update("UPDATE site_settings SET contact_email = ? WHERE id = 1", "home@example.invalid");
+            jdbc.update("""
+                    INSERT INTO contents(category_id, content_type, status, title, slug, published_at)
+                    VALUES (?, 'NEWS', 'PUBLISHED', ?, ?, CURRENT_TIMESTAMP)
+                    """, categoryId, "Home <published> " + key, key + "-published");
+            jdbc.update("""
+                    INSERT INTO contents(category_id, content_type, status, title, slug)
+                    VALUES (?, 'ARTICLE', 'DRAFT', ?, ?)
+                    """, categoryId, "Hidden draft " + key, key + "-draft");
+
+            for (String path : List.of("/", "/index.html")) {
+                var response = get(client(), path);
+                assertEquals(200, response.statusCode());
+                assertTrue(response.body().contains("Home &lt;published&gt; " + key));
+                assertFalse(response.body().contains("Hidden draft " + key));
+                assertTrue(response.body().contains("home@example.invalid"));
+            }
+        } finally {
+            jdbc.update("UPDATE site_settings SET contact_email = ? WHERE id = 1", previousEmail);
+            jdbc.update("DELETE FROM contents WHERE category_id = ?", categoryId);
+            jdbc.update("DELETE FROM categories WHERE id = ?", categoryId);
+        }
+    }
+
+    @Test
+    void servicesRendersCatalogueAndPublicFooterOnBothRoutes() throws Exception {
+        var previous = jdbc.queryForMap("""
+                SELECT contact_email, whatsapp_url, telegram_url FROM site_settings WHERE id = 1
+                """);
+        try {
+            jdbc.update("""
+                    UPDATE site_settings SET contact_email = ?, whatsapp_url = ?, telegram_url = ? WHERE id = 1
+                    """, "services@example.invalid", "https://wa.me/123", "https://t.me.example.invalid");
+
+            for (String path : List.of("/services", "/services.html")) {
+                var response = get(client(), path);
+                assertEquals(200, response.statusCode());
+                String body = response.body();
+                String decoded = HtmlUtils.htmlUnescape(body);
+                for (var service : ConsultationType.catalogue()) {
+                    assertTrue(body.contains("id=\"" + service.get("anchor") + "\""));
+                    assertTrue(decoded.contains("href=\"" + service.get("contactUrl") + "\""),
+                            () -> "Missing contact link for " + service.get("anchor"));
+                }
+                assertTrue(body.contains("services@example.invalid"));
+                assertTrue(body.contains("href=\"https://wa.me/123\""));
+                assertTrue(body.contains("class=\"social-telegram\" href=\"#\" aria-disabled=\"true\""));
+                assertFalse(body.contains("https://t.me.example.invalid"));
+            }
+        } finally {
+            jdbc.update("""
+                    UPDATE site_settings SET contact_email = ?, whatsapp_url = ?, telegram_url = ? WHERE id = 1
+                    """, previous.get("contact_email"), previous.get("whatsapp_url"), previous.get("telegram_url"));
+        }
     }
 
     @Test
